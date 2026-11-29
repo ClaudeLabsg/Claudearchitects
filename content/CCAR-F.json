@@ -7473,9 +7473,9 @@
    }
   ],
   "correct": [
-   "B"
+   "A"
   ],
-  "explanation": "The Claude Agent SDK does not have a fork_session feature, making option A incorrect. Option B is correct because restoring last week's session preserves all the accumulated context about the payment processing module analysis, and exploring both strategies sequentially within the same conversation allows the agent to maintain coherent understanding and make meaningful comparisons between the approaches. Options C and D are inefficient as they either split the analysis unnecessarily or require manual context reconstruction, losing the benefits of the SDK's session persistence capabilities.",
+  "explanation": "The Claude Agent SDK does support forking. Resuming a session with fork_session=True (forkSession: true in TypeScript) alongside resume starts a new session from a copy of the original's history: the fork gets its own session id and the original is left untouched, so either can be resumed afterwards. The SDK's own guidance names this case in as many words — try an alternative approach without losing the original, fork the session.\n\nThat is the shape of this task. Both proposals need last week's accumulated analysis of the payment module, and neither should be coloured by the other. Two forks give each strategy the full prior context and a branch of its own, and last week's session survives as the shared baseline both were measured from.\n\nOption B keeps both strategies in one conversation, so the second is drafted by an agent that has just spent its turns making the case for the first. The comparison it produces is shaped by that order, which is the one thing a comparative analysis has to avoid. Option C discards the context it just restored and rebuilds it by hand for the second strategy. Option D abandons the session altogether and reconstructs it from summaries twice — the most work, and the least faithful to what the agent actually found.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 4
@@ -11517,9 +11517,9 @@
    }
   ],
   "correct": [
-   "A"
+   "B"
   ],
-  "explanation": "Option A is correct because using a centralized cache with prompt caching is the most efficient approach for transferring substantial analysis results between agents in a multi-agent workflow. This method allows the report-generation agent to access the complete findings without bloating its system prompt, enables reuse of cached content across multiple agent invocations, and maintains clean separation of concerns. Option B would embed potentially large amounts of data directly in the system prompt, which is inefficient and hits token limits. Option C introduces unnecessary complexity with asynchronous querying when the analyses are already complete. Option D is not a viable approach as agents don't automatically inherit context without explicit transfer mechanisms.",
+  "explanation": "Subagents do not inherit the coordinator's conversation. Threads in a multi-agent session share a filesystem, but not history or tools, so anything the report-generation agent needs has to be stated in the message that launches it. Embedding the finished research and fact-checking results in its prompt does exactly that, in one step, with nothing to look up and nothing that can go stale between the write and the read.\n\nOption A is the trap, and its appeal rests on a conflation worth naming. Prompt caching reuses an identical token prefix across requests to cut cost; it is not somewhere agents read each other's output from. A “centralized cache where the agents stored their findings” is an ordinary data store, and reaching for one here buys a write, a read, an identifier scheme and a new failure mode — for results the coordinator is already holding. Writing to shared storage is a legitimate pattern when a payload is genuinely too large to pass inline, and at that size it is the better answer; nothing in this scenario says it is. Option C queries agents that have already finished, which is complexity in exchange for nothing. Option D assumes a context inheritance that does not exist.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
