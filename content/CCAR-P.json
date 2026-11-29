@@ -7470,9 +7470,9 @@
    }
   ],
   "correct": [
-   "A"
+   "C"
   ],
-  "explanation": "In configuration management systems, the standard priority hierarchy follows the principle that more specific and immediate settings override broader defaults. Command-line arguments have the highest priority as they represent explicit user intent at runtime, followed by increasingly broader scopes: local configuration (project-specific), project configuration (shared project settings), user profile (user-wide settings), and finally managed defaults (system-wide fallbacks). This hierarchy ensures that developers can override any setting at runtime while maintaining sensible defaults at each scope level.",
+  "explanation": "The documented precedence runs, highest first: managed settings, then command line, then project local, then shared project, then user. Managed settings sit at the top precisely because they are the organization's policy — deployed by MDM or a managed settings file, and not overridable by anything beneath them.\n\nOption A has the local-beats-broad intuition right everywhere except the one place it does not hold, demoting managed defaults to a last-resort fallback. That is the opposite of what an enterprise policy layer exists to do. Options B and D scramble the order further, B leaving command-line arguments the weakest of all.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 2

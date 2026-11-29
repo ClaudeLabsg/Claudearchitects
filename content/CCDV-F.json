@@ -5446,9 +5446,9 @@
    }
   ],
   "correct": [
-   "A"
+   "B"
   ],
-  "explanation": "The core problem is that the skill is reproducing too much exploratory analysis, surfacing irrelevant issues, and missing code-change-specific problems. Option A directly addresses this by instructing the skill to focus only on verified findings from the actual code diff, which eliminates the noise from exploratory notes while maintaining the ability to perform initial analysis. Option B references \"context: fork\" which is not a real Claude feature or API capability. Options C and D don't address the fundamental issue of filtering output to focus on relevant code changes - C merely standardizes parameters, and D adds documentation complexity without solving the output quality problem.",
+  "explanation": "context: fork is a real field in a skill's frontmatter. It runs the skill in a separate subagent whose context does not include the conversation, so the dependency, test-history and annotation analysis happens out of the way and only its summary comes back. That is precisely the trade the question asks for: the exploratory capability is kept, and its notes stop crowding the review.\n\nOption A discards the analysis rather than isolating it, and leans on the model to police its own output — the same context that is already leaking notes into the review. Option C standardizes how each review starts without changing what it carries. Option D asks contributors to work around the problem by hand.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
@@ -6346,9 +6346,9 @@
    }
   ],
   "correct": [
-   "D"
+   "B"
   ],
-  "explanation": "Claude Code (also known as the Claude CLI) does not have a `--resume` or `--continue` flag for resuming previous sessions. The `-p` flag is used for providing a prompt in a new conversation, not for resuming existing ones. To resume a previous conversation, you must launch the Claude CLI interactively, provide the session identifier when prompted, and then continue the conversation. Option D correctly describes this workflow: launching `claude`, inputting the session ID, and then typing the follow-up question at the prompt.",
+  "explanation": "claude -p \"...\" --resume \"$session_id\" is the command. --resume takes a specific session id and -p supplies the follow-up prompt in the same invocation, which is what the question asks for.\n\nThe old premise — that Claude Code has no resume flag — is wrong. --continue in option C exists too, but it picks up the most recent conversation in the directory, which need not be yesterday's planning session; the developer saved an id precisely because they want that one. Option A puts the id inside the prompt text, where it is a string the model reads rather than an instruction to the CLI. Option D abandons the single-invocation requirement.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 2
@@ -6874,9 +6874,9 @@
    }
   ],
   "correct": [
-   "B"
+   "A"
   ],
-  "explanation": "The /status command in Claude Code displays the \"Setting sources\" line which shows the hierarchy and paths of all configuration files being loaded, making it the correct diagnostic tool to verify whether instruction files are properly loaded. While /memory shows conversation context and instructions that have been applied, it doesn't provide the systematic view of configuration file paths and loading hierarchy that /status offers. Options C and D are implementation steps rather than diagnostic steps, and should only be taken after diagnosing the actual problem.",
+  "explanation": "The standards in question live in CLAUDE.md, which is memory rather than settings. /memory lists the memory files in scope across user and project level, so it answers what was actually asked: is this engineer's session loading the same instruction files the seniors' sessions are.\n\nOption B diagnoses the wrong hierarchy. /status reports a Setting sources line listing the settings files Claude Code loaded, and settings files are not where error-handling and naming conventions are written. Options C and D are both fixes applied before anything has been diagnosed, and D copies a personal file into another engineer's home directory, leaving the team two copies to drift apart. (Claude Code also has /context all, whose Memory files section confirms what actually loaded; it is not among the options here.)",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
@@ -11314,9 +11314,9 @@
    }
   ],
   "correct": [
-   "A"
+   "D"
   ],
-  "explanation": "Option A is correct because Anthropic's API returns actual token counts in the usage field of every response, and setting max_tokens to 1 minimizes cost while still providing accurate input token measurement. Option D is incorrect because Anthropic does not provide a separate \"token counting endpoint\" - there is no dedicated API endpoint solely for counting tokens. Option B fails because the question explicitly states that character-count multipliers (which would include the ~4 chars/token ratio) produce estimates deviating by up to 35%. Option C is unreliable as it uses historical medians rather than measuring the specific document in question.",
+  "explanation": "The token counting endpoint exists: POST /v1/messages/count_tokens, reached as client.messages.count_tokens. It returns the exact input token count for a request without running inference and without being charged for it, which is the measurement a forecast needs.\n\nOption A does measure real tokens, but by sending the document to the model — it pays for the input it is counting, which defeats the point of forecasting before submission. Option B is the character ratio the stem already reports as being out by up to 35 percent. Option C substitutes other documents' sizes for this one's, and the stem's range runs from a few paragraphs to several hundred pages, so a median predicts almost nothing about the next document.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 2
@@ -15017,9 +15017,9 @@
   ],
   "correct": [
    "A",
-   "D"
+   "B"
   ],
-  "explanation": "Option A is correct because max_uses is a real request-level parameter in Claude's tool use API that limits the number of times a tool can be invoked within a single conversation turn, directly addressing the cost control requirement. Option D is correct because system prompts are the standard way to provide behavioral constraints to Claude, and instructing the model to prefer approved sources is a legitimate request-level configuration that helps enforce the data source policy. Option B is incorrect because there is no built-in \"allowed_sources\" parameter in Claude's API—source restrictions must be implemented through prompt instructions or tool-side validation. Option C is incorrect because temperature controls output randomness, not tool usage patterns or data source selection.",
+  "explanation": "Both halves of the policy have to be enforced by the request itself, which is what rules the system prompt out. max_uses caps how many times the tool may be invoked within a single request — the cost control the CFO asked for. An allowed-sources list, as allowed_domains does on Claude's server-side retrieval tools, restricts which providers can be reached at all — the policy control.\n\nOption D is an instruction, not a configuration. The model will usually follow it, and nothing stops it when it does not, which is not what a mandate means in a compliance setting. Option C changes output sampling and has no bearing on which sources a tool reaches or how often it runs.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
@@ -15049,9 +15049,9 @@
    }
   ],
   "correct": [
-   "D"
+   "B"
   ],
-  "explanation": "Option D provides true defense-in-depth by implementing a fail-secure default: any tool call not explicitly approved by existing validation rules is automatically rejected. This directly addresses the auditor's concern about \"rule coverage gaps or configuration errors\" by ensuring that gaps in PreToolUse validation cannot allow unintended operations through. Option B (container sandboxing) provides infrastructure-level isolation but doesn't address validation gaps in the tool-use approval logic itself. Options A and C rely on the LLM's compliance rather than enforcing technical controls, making them insufficient for security-critical scenarios.",
+  "explanation": "The auditor's concern is that the PreToolUse rules themselves may have gaps or be misconfigured. A catch-all deny rule is more of that same layer: another PreToolUse rule, loaded by the same configuration, so a configuration error that disables or misorders the rules takes the catch-all down with them. Defense-in-depth means a layer that still holds when the first one fails, and container sandboxing is one — filesystem and network isolation enforced by the OS kernel, outside the agent's reach and outside the hook configuration entirely.\n\nDeny-by-default is still worth having, and is good practice inside the hook layer; it simply is not a second layer. Options A and C are advisory, and both depend on the model choosing to comply — no control at all in the case where validation has already failed to stop a call.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 4
@@ -19395,9 +19395,9 @@
    }
   ],
   "correct": [
-   "B"
+   "C"
   ],
-  "explanation": "When using Claude's streaming API with tool use, the tool input parameters are streamed incrementally across multiple content_block_delta events, but the complete, parseable JSON object is only available in specific events. The correct approach is to extract parameters from the content_block_stop event (or the final event for that content block), which contains the complete tool input object ready for parsing. Option C is incorrect because manually collecting and concatenating JSON fragments is unnecessary and error-prone when the API already provides the complete object in the final event. Options A and D describe non-existent or incorrect API behaviors.",
+  "explanation": "Tool inputs arrive as a run of input_json_delta events, each carrying a partial_json fragment of the argument object. A single fragment is almost never valid JSON by itself, which is the symptom described. The fragments are accumulated and parsed once, as the content block ends.\n\nOption B assumes a final event carrying the complete argument object; no event does. The finished logs look right not because a last event held the whole thing, but because something downstream had already reassembled the pieces. Option A asks the model to repair a client-side assembly bug. Option D describes a separate argument stream the API does not have.\n\nIn practice the SDK stream helpers do this accumulation and hand back the finished message with inputs assembled. Where eager input streaming is enabled the accumulated JSON can still be cut short by max_tokens, so the parse wants guarding either way.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 4
@@ -22288,9 +22288,9 @@
    }
   ],
   "correct": [
-   "C"
+   "D"
   ],
-  "explanation": "Option C is correct because switching to a smaller, faster model like Claude Haiku or Sonnet directly addresses the latency issue while accepting the stated trade-off of potentially sacrificing some analytical depth. Option A is incorrect because the Message Batches API is designed for asynchronous batch processing, not reducing real-time latency. Option B is incorrect because extended thinking mode (when available) increases processing time rather than reducing it. Option D is incorrect because Anthropic does not offer different \"inference tiers\" for the same model - there is no \"fastest inference tier\" that delivers Opus-level performance with accelerated generation.",
+  "explanation": "Fast mode is a real premium tier: the same model, requested with speed: \"fast\", generating up to around two and a half times the output tokens per second at roughly double the per-token price. The stem's constraints point straight at it — keep the model's reasoning, treat latency as the priority and spend as secondary.\n\nOption C surrenders the capability leadership explicitly asked to preserve. Option A optimizes the opposite axis: the Message Batches API trades latency away for throughput and a lower rate, which is backwards for an interactive session. Option B lengthens the wait, since more deliberation before output is more time before output.",
   "grounded": true,
   "adjudicated": true,
   "id": "CCDV-F-0715",

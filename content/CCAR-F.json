@@ -1793,9 +1793,9 @@
    }
   ],
   "correct": [
-   "C"
+   "D"
   ],
-  "explanation": "MCP prompts are exposed as resources that can be referenced using the @ mention syntax in Claude Code, similar to how files and other resources are referenced. When you @-mention an MCP prompt, its content is loaded and appended to your message as additional context. They are not automatically injected (A), not registered as tools in the tool catalog (B), and do not appear as slash commands (D) - those mechanisms are for different MCP primitives like tools and commands respectively.",
+  "explanation": "Claude Code surfaces the three MCP primitives differently, and the question turns on telling them apart. A server's prompts become slash commands, named /mcp__servername__promptname, which you run directly and can pass arguments to after the command. Its resources are what the @ syntax reaches, alongside files and code snippets. Its tools go into the tool catalogue for the model to call when it judges them relevant.\n\nOption C describes the resource mechanism and attaches it to prompts. Option B describes the tool mechanism: a prompt is invoked by the person, not selected by the model. Option A describes nothing the protocol does — a server's prompts sit inert until someone invokes one.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 2
@@ -4466,9 +4466,9 @@
    }
   ],
   "correct": [
-   "D"
+   "B"
   ],
-  "explanation": "The command-execution tool running a grep search is the most appropriate approach for searching content across a large codebase. While option B mentions a \"pattern-matching tool,\" Claude's built-in capabilities and standard MCP tools do not include a dedicated pattern-matching tool that can search across an entire codebase in a single operation. Option A would be inefficient, requiring sequential file reads. Option C is impractical for comprehensive security auditing. Option D leverages standard Unix tools through command execution, which is a real capability available through MCP, making it the correct practical solution.",
+  "explanation": "The stem lists the toolset in play: file reading, file writing, command execution, pattern matching, and file discovery — Read, Write, Bash, Grep, Glob. Searching file contents for a regular expression is exactly what the pattern-matching tool is for, in one pass over the tree, so md5\\( is a single call.\n\nThe old explanation claimed no pattern-matching tool exists, which the question's own list contradicts. Option D shells out to find | xargs grep to reproduce what that tool already does, inheriting the shell's quoting and argument-length problems for nothing. Option A matches file names only — Glob cannot see inside a file, so it has to be followed by reading every candidate. Option C cannot be exhaustive, which is the one thing a security audit has to be.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 2
@@ -10303,9 +10303,9 @@
    }
   ],
   "correct": [
-   "C"
+   "A"
   ],
-  "explanation": "Before automating any decision that bypasses human review, you must first confirm that the error rate is acceptable for the business context. A 98% accuracy rate means 2% of invoices will have errors—this could be catastrophic for financial compliance, audit requirements, or vendor relationships depending on the system's tolerance. Only after confirming that 98% accuracy meets all downstream requirements (option C) does it make sense to investigate segmentation issues (A), optimize thresholds (B), or run trials (D). Without this fundamental validation, you risk deploying a system that performs well statistically but fails to meet critical business and regulatory needs.",
+  "explanation": "Aggregate accuracy over a mixed population can hide a segment performing far below the headline, and the stem plants the word: 98 percent is what high-confidence extractions achieve in aggregate, across four months of invoices differing by vendor, layout, language and field. If one category sits well under that while the average holds — a particular vendor's template, handwritten totals, multi-page line items — automating on the aggregate ships exactly those errors unreviewed, and they are the cases a confidence score is least calibrated on.\n\nOption C matters, and in a regulated setting it has to be answered; but it is a question about requirements rather than a validation of the evidence, and it can only be answered once you know the error rate actually applies to the cases you intend to stop reviewing. Option B tunes a threshold whose aggregate basis is the thing in doubt. Option D is a reasonable way to roll the change out, but that is deployment, not the validation to do beforehand.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 4
