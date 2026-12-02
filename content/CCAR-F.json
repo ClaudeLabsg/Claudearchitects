@@ -2910,9 +2910,9 @@
    }
   ],
   "correct": [
-   "C"
+   "A"
   ],
-  "explanation": "The CLAUDE.md file is specifically designed for project-level context and standardized workflows that should be consistently available across all interactions. Placing the checklist in CLAUDE.md ensures it's automatically loaded into every conversation within that project, eliminating manual work while maintaining consistency. Slash commands (option A) are not a standard Claude feature for custom workflow automation. Creating a specialized subagent (option B) adds unnecessary complexity for what is essentially static reference content. Plan mode (option D) is for multi-step task planning, not for making checklists available.",
+  "explanation": "A checklist that gets pasted in before each review is task-scoped, and that is what decides where it belongs. CLAUDE.md is read at the start of every session, so anything parked there is paid for on every unrelated task too — and this team also uses Claude for code generation, debugging and documentation. A /review command holds the checklist and brings it in when a review actually starts. Anthropic's guidance names this situation directly: reach for a command or skill when you keep pasting the same instructions or checklist into chat, because its body loads only when used.\n\nOption C makes the ten-area checklist always-on, which is the cost this workflow has no reason to pay. Option B would deliver the checklist on demand as well, but a subagent brings a separate context window and its own tool configuration — machinery that static reference content does not need. Option D changes how Claude plans work, not what reference material is at hand.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
@@ -3113,7 +3113,7 @@
   "options": [
    {
     "id": "A",
-    "text": "Create a CONFIG.md file in your repository root specifying exclusion rules for style checks handled by pre-commit, compiled and vendor directories, and a requirement that utility-pattern findings must reference a specific code location showing the actual problem."
+    "text": "Create a REVIEW.md file in your repository root specifying exclusion rules for style checks handled by pre-commit, compiled and vendor directories, and a requirement that utility-pattern findings must reference a specific code location showing the actual problem."
    },
    {
     "id": "B",
@@ -3131,7 +3131,7 @@
   "correct": [
    "A"
   ],
-  "explanation": "The correct answer identifies the most direct and effective mechanism: a repository-level configuration file (REVIEW.md equivalent) that works with Claude's GitHub App integration to define skip rules and evidence standards. This approach centralizes noise-reduction logic where the review tool can apply it consistently. Option B fragments the solution across multiple workflows, adding complexity. Option C relies on a GitHub Actions parameter that doesn't provide the same level of control for the review tool itself. Option D documents context but doesn't actively enforce filtering rules during review execution.",
+  "explanation": "REVIEW.md at the repository root is the file that tailors managed Code Review to a repository. It carries skip rules for paths and classes of finding, recalibrated severity, and evidence requirements before a class of finding is posted — which is each of the three noise sources here in turn. The agents that find issues and the agents that verify them both receive its contents as the repository's review instructions.\n\nOption B fragments one review into several workflows and adds coordination for nothing. Option C reaches for the self-managed GitHub Actions integration, a separate thing from the managed service this team has enabled. Option D describes project documentation, which gives a review context to reason with but no instruction to withhold a finding; exclusions have to be written where the service reads them.",
   "grounded": true,
   "difficulty": 3
  },
@@ -7131,9 +7131,9 @@
    }
   ],
   "correct": [
-   "C"
+   "A"
   ],
-  "explanation": "The Claude GitHub App uses CLAUDE.md as its configuration file to customize review behavior. By documenting architectural patterns, code generation practices, and noting that formatting is handled separately in CLAUDE.md, you provide context that helps Claude's managed Code Review service understand what to ignore and what represents genuine issues. Option A's REVIEW.md is not a recognized configuration file for the Claude GitHub App. Option B incorrectly suggests using a GitHub Actions workflow with a prompt parameter, but the question states the organization is using Claude's managed Code Review via the Claude GitHub App, not a custom GitHub Actions integration.",
+  "explanation": "Code Review reads two files from the repository and they do different jobs. CLAUDE.md carries project context, and a review flags changes that violate it — it adds rules rather than removing findings. REVIEW.md governs reviews alone: it is where a repository says what to skip, at what severity, and what evidence a class of finding needs before it is posted. All three noise sources here are exclusion or evidence problems, which is REVIEW.md's job exactly. The documented example file skips anything CI already enforces, skips generated paths, and requires a file:line citation before a behavior claim is reported.\n\nOption C would give the review more context to reason about, but context does not suppress a finding; recording that src/templates/ is generated does not tell a review to stop reporting it, and exclusions have to be written where the service looks for them. Option B describes the self-managed GitHub Actions integration, whose prompt input configures that workflow. The stem puts this team on the managed Code Review service through the Claude GitHub App, which is configured by files committed to the repository instead.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
@@ -7629,9 +7629,9 @@
    }
   ],
   "correct": [
-   "C"
+   "A"
   ],
-  "explanation": "CLAUDE.md is specifically designed to provide project-wide context and standards that Claude automatically reads at the start of every conversation, making it the ideal location for a comprehensive review rubric that needs to be consistently applied across all code reviews. A slash command (A) would require manual invocation each time and adds unnecessary friction, while a specialized subagent (B) is overkill for simply providing reference documentation and would fragment the workflow. Plan mode (D) is an interaction style for complex multi-step tasks, not a mechanism for embedding review standards.",
+  "explanation": "The rubric is wanted during reviews and at no other time, so it should load then and not before. CLAUDE.md is read at the start of every session; putting nine criteria there spends context on this team's feature work, bug fixes and test writing, none of which consult the rubric. A /review command keeps the shared document's contents and produces them the moment a review begins, which is the same on-demand loading a skill gives.\n\nOption B would also load on demand, and a review subagent is a reasonable thing to build; it is heavier than this calls for, since a separate context window and tool configuration buy nothing when the need is to stop retyping a rubric. Option C is the always-on choice the scenario argues against. Option D changes how Claude proposes work rather than which criteria it checks.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
@@ -11856,9 +11856,9 @@
    }
   ],
   "correct": [
-   "B"
+   "A"
   ],
-  "explanation": "The GitHub Actions workflow's prompt parameter is the correct mechanism for customizing Claude's review behavior in the Claude GitHub App. While CLAUDE.md can provide context about the codebase, it is not designed as a configuration file for filtering or excluding specific types of findings. REVIEW.md is not a standard configuration file for the Claude GitHub App. The prompt parameter in the GitHub Actions workflow allows direct instruction to Claude about what to focus on and what to exclude, making it the most efficient approach for filtering noise while maintaining bug detection.",
+  "explanation": "The stem puts this team on the managed Code Review service, which the Claude GitHub App runs on every pull request, and that decides which lever applies. A GitHub Actions prompt input configures the self-managed action, which is a separate thing from the managed service, so it would not change these reviews. The managed service takes its instructions from files in the repository: CLAUDE.md for project context, and REVIEW.md for the reviews themselves.\n\nWhat this team needs is all REVIEW.md's territory — skipping what the linter already reports, skipping a generated directory, and demanding evidence before a class of finding is posted. Option C supplies context rather than instructions; knowing build/ is generated does not stop a review commenting on it. Note also that only a REVIEW.md read from a protected branch is honored for exclusions and nit caps, so the file has to be merged before it takes effect.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
