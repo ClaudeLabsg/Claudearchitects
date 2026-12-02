@@ -4123,9 +4123,9 @@
    }
   ],
   "correct": [
-   "C"
+   "A"
   ],
-  "explanation": "Claude automatically discovers and loads CLAUDE.md files from the directory hierarchy, starting from the file being edited and walking up to the root. Placing separate CLAUDE.md files in /app/, /services/, and /database/ subdirectories ensures that only contextually relevant rules are loaded when editing files in those locations, directly solving the token consumption problem. Option A describes a non-existent YAML-based path-scoping feature that Claude does not support. Option B improves organization but doesn't prevent all rules from loading. Option D references @include directives that are not a feature of Claude's CLAUDE.md system.",
+  "explanation": "Rules under .claude/rules/ take YAML frontmatter with a paths field, and a rule so scoped loads only when Claude reads, writes or edits a file matching one of its glob patterns. That is the mechanism this scenario asks for: paths: [\"database/**/*.sql\"] puts the migration guidance in context when someone opens a schema file and leaves it out otherwise. Anthropic's own guidance for a CLAUDE.md that has outgrown a couple of hundred lines is to move whatever matters to only part of the codebase into path-scoped rules.\n\nOption C is a real mechanism and not a bad one — a CLAUDE.md in a subdirectory does load on demand — but it ties scoping to where a file sits rather than what it is, so guidance for a file type that appears in several directories has to be duplicated into each. Option B reorganizes an 800-line file without making it smaller; every section still loads. Option D's imports exist, written as @path/to/file, but they do not help here: an imported file is expanded into context alongside the CLAUDE.md that references it, so the token cost is unchanged.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
