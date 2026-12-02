@@ -7833,7 +7833,7 @@
   "options": [
    {
     "id": "A",
-    "text": "Establish a CONFIG.yaml file in the repository root that lists exclusions for hook-verified issues and the build/ directory, and require that architectural-pattern findings include a code snippet showing the specific line that violates your project's conventions."
+    "text": "Establish a REVIEW.md file in the repository root that lists exclusions for hook-verified issues and the build/ directory, and require that architectural-pattern findings include a code snippet showing the specific line that violates your project's conventions."
    },
    {
     "id": "B",
@@ -7849,9 +7849,9 @@
    }
   ],
   "correct": [
-   "C"
+   "A"
   ],
-  "explanation": "Option C correctly uses the GitHub Actions workflow configuration to directly control Claude's behavior through the action's config parameter, which is the proper mechanism for customizing the Claude GitHub App's review behavior. Option A incorrectly assumes a CONFIG.yaml file would be recognized by the Claude GitHub App (no such standard configuration exists), while Option B's multiple GitHub Actions jobs approach is unnecessarily complex and doesn't align with how the Claude GitHub App is configured. Option D only documents conventions without actually configuring Claude to filter findings, so it would not eliminate the false positives described in the scenario.",
+  "explanation": "The managed Code Review service reads its instructions from files committed to the repository, and REVIEW.md is the one that governs reviews: skip rules for paths and classes of finding, recalibrated severity, and evidence requirements before a class of finding is posted. That covers all three categories here — what the pre-commit hooks already report, the build/ directory, and architectural-pattern findings that should have to cite the offending line.\n\nOption C reaches for a workflow input, but the stem has this team on the managed service rather than a workflow they maintain, and the self-managed action's input is a prompt in any case. Option B splits one review across three jobs and buys coordination work instead of quieter reviews. Option D writes the conventions down somewhere a review does not read for exclusions; project context belongs in CLAUDE.md, and even there it adds rules rather than withdrawing findings.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
