@@ -74,13 +74,37 @@ export const EXAMS: ExamMeta[] = [
     validity: "~12 months",
   },
   {
+    id: "CCDV-P",
+    code: "CCDV-P",
+    name: "Claude Certified Developer — Professional",
+    level: "Professional",
+    track: "Developer",
+    difficulty: "Advanced",
+    difficultyRank: 4,
+    tagline: "Running Claude in production: reliability, observability & guardrails.",
+    description:
+      "The advanced developer certification, for operating Claude applications and agents in production at scale. Covers multi-agent orchestration, reliability and retrieval grounding, observability, incident response, evaluation engineering, cost and latency, runtime guardrails, and fleet operations for software delivery.",
+    passingScore: 72,
+    mockCount: 70,
+    mockMinutes: 120,
+    accent: "from-[#065f46] to-[#047857]",
+    neon: "#34d399",
+    deep: "#065f46",
+    // We hold no badge asset for this credential.
+    badge: null,
+    priceUsd: "$175 USD",
+    delivery: "Pearson VUE (proctored)",
+    validity: "~12 months",
+    note: "Blueprint and exam facts only — this site has no practice bank for CCDV-P yet.",
+  },
+  {
     id: "CCAR-P",
     code: "CCAR-P",
     name: "Claude Certified Architect — Professional",
     level: "Professional",
     track: "Architect",
     difficulty: "Advanced",
-    difficultyRank: 4,
+    difficultyRank: 5,
     tagline: "Advanced architecture: complex agents, scale, evaluation & safety.",
     description:
       "The advanced architect certification. Covers designing complex multi-agent systems, production scale and reliability, evaluation strategy, cost and performance trade-offs, and enterprise governance.",
@@ -100,12 +124,26 @@ export const EXAMS: ExamMeta[] = [
   },
 ];
 
-const BANKS: Record<ExamId, Question[]> = {
+// Partial: EXAMS documents the whole programme, and an exam we have not
+// written questions for simply has no entry here. getQuestions falls back
+// to an empty bank, and PRACTICE_EXAMS filters those exams out.
+const BANKS: Partial<Record<ExamId, Question[]>> = {
   "CCAO-F": ccaof as Question[],
   "CCAR-F": ccarf as Question[],
   "CCAR-P": ccarp as Question[],
   "CCDV-F": ccdvf as Question[],
 };
+
+/**
+ * The exams this site can actually drill. EXAMS documents the whole published
+ * programme, including credentials we have not written questions for; anything
+ * that renders a quiz, a mock paper or a per-exam route must use this instead,
+ * or it will offer an empty paper. Derived from the banks rather than a flag,
+ * so adding content/<id>.json is all it takes to turn an exam on.
+ */
+export const PRACTICE_EXAMS: ExamMeta[] = EXAMS.filter(
+  (e) => (BANKS[e.id]?.length ?? 0) > 0,
+);
 
 export function getExam(id: string): ExamMeta | undefined {
   return EXAMS.find((e) => e.id === id);
@@ -173,6 +211,16 @@ export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
     { domain: "Claude Code Configuration & Workflows", weight: 20 },
     { domain: "Prompt Engineering & Structured Output", weight: 20 },
     { domain: "Context Management & Reliability", weight: 15 },
+  ],
+  "CCDV-P": [
+    { domain: "Advanced Agent Architecture and Orchestration", weight: 17 },
+    { domain: "Production Integration, Reliability, and Knowledge Grounding", weight: 20 },
+    { domain: "Observability and Production Monitoring", weight: 12 },
+    { domain: "Advanced Debugging and Incident Response", weight: 10 },
+    { domain: "Evaluation Engineering and Quality Assurance", weight: 12 },
+    { domain: "Cost and Latency Optimization at Scale", weight: 8 },
+    { domain: "Runtime Guardrails and Production Security", weight: 11 },
+    { domain: "Agent Fleet Operations for Software Delivery", weight: 10 },
   ],
   "CCAR-P": [
     { domain: "Solution Design & Architecture", weight: 18 },

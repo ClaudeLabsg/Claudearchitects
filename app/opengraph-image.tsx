@@ -1,14 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { EXAMS, examStats } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats } from "@/lib/exams";
 
 export const alt =
   "Claude Architects — get Claude certified, with free practice questions";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const total = EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
+const total = PRACTICE_EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
 
 /**
  * The social card. Without one, every share on Telegram / LinkedIn / WhatsApp

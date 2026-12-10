@@ -10,7 +10,7 @@ import {
   website,
 } from "@/lib/seo";
 import ExamBadge from "@/components/ExamBadge";
-import { EXAMS, examStats } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats } from "@/lib/exams";
 
 function difficultyClasses(d: string) {
   switch (d) {
@@ -32,7 +32,7 @@ export const metadata = pageMetadata({
   title: "Mock Exams",
   ogTitle: "Free Claude certification mock exams and practice questions",
   description:
-    "Free mock exams and practice questions for all four Claude certifications — practice mode with explanations, untimed study sets, timed quizzes and full score-report mock exams.",
+    "Free mock exams and practice questions for four of the five Claude certifications — practice mode with explanations, untimed study sets, timed quizzes and full score-report mock exams.",
 });
 
 export default function MockExams() {
@@ -46,7 +46,7 @@ export default function MockExams() {
             path: "/mockexams",
             name: "Claude certification mock exams",
             description:
-              "Free practice questions and full timed mock exams for all four Claude certifications.",
+              "Free practice questions and full timed mock exams for four of the five Claude certifications.",
           }),
           breadcrumbs([
             { name: "Home", path: "/" },
@@ -80,7 +80,7 @@ export default function MockExams() {
 
       {/* Exam cards */}
       <section className="grid gap-5 sm:grid-cols-2 pb-6">
-        {EXAMS.map((exam) => {
+        {PRACTICE_EXAMS.map((exam) => {
           const stats = examStats(exam.id);
           return (
             <Link

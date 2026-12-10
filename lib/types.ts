@@ -1,4 +1,4 @@
-export type ExamId = "CCAO-F" | "CCAR-F" | "CCAR-P" | "CCDV-F";
+export type ExamId = "CCAO-F" | "CCAR-F" | "CCAR-P" | "CCDV-F" | "CCDV-P";
 
 export interface Option {
   id: string; // "A" | "B" | ...

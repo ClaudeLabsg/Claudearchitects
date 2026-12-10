@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
-import { EXAMS } from "@/lib/exams";
+import { PRACTICE_EXAMS } from "@/lib/exams";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://claudearchitects.org";
 
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // An exam page changes when its question bank does, which is the edit a
   // crawler actually cares about.
-  const examRoutes = EXAMS.map((e) => ({
+  const examRoutes = PRACTICE_EXAMS.map((e) => ({
     url: `${SITE_URL}/mockexams/${e.id}`,
     lastModified: lastModified([`content/${e.id}.json`, "app/mockexams/[exam]/page.tsx"]),
   }));

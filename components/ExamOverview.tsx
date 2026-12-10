@@ -49,7 +49,7 @@ export default function ExamOverview({
         </h2>
         <p className="mt-3 max-w-3xl text-[var(--muted)]">{exam.description}</p>
         <p className="mt-3 max-w-3xl text-sm text-[var(--muted)]">
-          {exam.name} is one of Anthropic&rsquo;s four role-based Claude
+          {exam.name} is one of Anthropic&rsquo;s five role-based Claude
           certifications. It is sat proctored through Pearson VUE and earns a
           Credly digital badge on passing. Registration goes through Anthropic
           Partner Academy.

@@ -493,5 +493,91 @@
     "official": true
    }
   ]
+ },
+ "CCDV-P": {
+  "level": "Professional",
+  "domains": [
+   {
+    "name": "Advanced Agent Architecture and Orchestration",
+    "weight": 17,
+    "questions": 0,
+    "objectives": [
+     "Evaluate orchestration patterns for production multi-agent designs and inter-agent failures, including supervisor/worker hierarchies, parallel subagent dispatch, context-isolation boundaries, and human-in-the-loop approval flows.",
+     "Apply session persistence, checkpointing, resumability and memory architecture to long-running agents that must survive interruption, restart and model version change.",
+     "Evaluate production cost, reliability and quality data to decide whether to evolve a running system between workflow and agentic patterns, and select the agent harness and framework standards a team should adopt.",
+     "Evaluate context-policy options for agents approaching context limits or cost ceilings, including compaction and editing, persistent memory, cache-safe mid-conversation instruction changes, and keeping large tool catalogs out of the context window."
+    ]
+   },
+   {
+    "name": "Production Integration, Reliability, and Knowledge Grounding",
+    "weight": 20,
+    "questions": 0,
+    "objectives": [
+     "Evaluate resilience patterns for production Claude integrations, including retry and backoff design, circuit breakers, graceful degradation, and cross-model, cross-region and cross-platform fallbacks that distinguish rate limits from safety refusals from context-window stops.",
+     "Analyze rate-limit strategy, queueing and backpressure, batch pipeline design, multi-tenant quota and isolation, and capacity planning, and identify whether rate limits, token throughput or batch economics is the binding constraint.",
+     "Apply production MCP operation and change-management practice to server deployments, model version migrations and prompt updates, including remote MCP authentication, tool and schema versioning, and progressive rollout with rollback.",
+     "Evaluate retrieval architecture for knowledge-grounded applications, including agentic search versus RAG trade-offs, chunking and embedding strategy, hybrid search and reranking, and design grounding practices such as source citation and uncertainty declaration."
+    ]
+   },
+   {
+    "name": "Observability and Production Monitoring",
+    "weight": 12,
+    "questions": 0,
+    "objectives": [
+     "Apply instrumentation to production Claude systems under debuggability and privacy requirements, including distributed traces for agent loops and tool calls, token and cost metrics, cache-performance diagnostics, and content capture under zero-data-retention constraints.",
+     "Analyze production signals from LLM-backed services to define SLIs and SLOs, design alerting and dashboards, and detect quality drift, behavioral regressions and anomalous usage, including drift after model updates.",
+     "Analyze high-volume trace data using sampling strategies, aggregation and failure-cohort analysis to surface systemic issues that are not visible in individual traces."
+    ]
+   },
+   {
+    "name": "Advanced Debugging and Incident Response",
+    "weight": 10,
+    "questions": 0,
+    "objectives": [
+     "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
+     "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings."
+    ]
+   },
+   {
+    "name": "Evaluation Engineering and Quality Assurance",
+    "weight": 12,
+    "questions": 0,
+    "objectives": [
+     "Design offline evaluation systems for Claude applications, including golden sets, regression suites, behavioral checks, CI/CD evaluation gates, retrieval precision and groundedness metrics, and release criteria for prompt, model and agent changes.",
+     "Analyze LLM-as-judge evaluator quality against human-labeled data, including calibration, rubric design, bias and position effects, inter-rater reliability, and judge drift across model versions.",
+     "Analyze quality on live production traffic using live-traffic sampling, A/B testing, feedback loops, and metric selection matched to task type."
+    ]
+   },
+   {
+    "name": "Cost and Latency Optimization at Scale",
+    "weight": 8,
+    "questions": 0,
+    "objectives": [
+     "Evaluate fleet-level optimization strategies using usage and cost data, including cost modeling and forecasting, model routing and cascades across the Claude model family, caching strategy and cache diagnostics, batch-versus-realtime economics, and per-tenant budget enforcement.",
+     "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning."
+    ]
+   },
+   {
+    "name": "Runtime Guardrails and Production Security",
+    "weight": 11,
+    "questions": 0,
+    "objectives": [
+     "Evaluate layered guardrail architectures against a production agent's risk profile, including input/output filtering, PII redaction, hook-based policy enforcement, destructive-action prevention, sandboxing, approval gates, deterministic enforcement for irreversible actions, and false-positive tuning.",
+     "Analyze the attack surface of tool-using agents that process untrusted content, including prompt injection, tool and memory poisoning, data exfiltration paths, and the high-risk combination of private data access, untrusted input and external communication, drawing on the OWASP Top 10 for LLM Applications and the NIST AI Risk Management Framework.",
+     "Apply enterprise identity and secrets practice to production deployments, including agent identity, workload identity federation replacing static API keys, least-privilege tool permissioning, and audit logging of security-relevant agent actions."
+    ]
+   },
+   {
+    "name": "Agent Fleet Operations for Software Delivery",
+    "weight": 10,
+    "questions": 0,
+    "objectives": [
+     "Evaluate parallel fan-out patterns for large engineering tasks, including parallel agents on isolated worktrees, task decomposition, and merge and conflict strategy, and diagnose fleet-level failure modes from fleet telemetry.",
+     "Analyze verification operations in delivery pipelines where generation outpaces review, including AI code review introduced in shadow mode, calibration against human review before merge gating, and human oversight design.",
+     "Apply unattended-operation patterns to goal- or schedule-driven engineering tasks, including event-driven responders such as CI/CD incident first response, with checkpointing, notification and escalation design.",
+     "Apply enterprise configuration for organizations adopting coding agents, including managed settings and policies, MCP allowlists, telemetry, gateway routing, and governance for sharing prompts, Skills and MCP servers across teams."
+    ]
+   }
+  ]
  }
 }

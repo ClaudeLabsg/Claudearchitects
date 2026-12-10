@@ -1,4 +1,4 @@
-import { EXAMS, examStats } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats } from "@/lib/exams";
 import { COMMUNITY, SITE } from "@/lib/site";
 
 /**
@@ -16,9 +16,9 @@ import { COMMUNITY, SITE } from "@/lib/site";
 export const dynamic = "force-static";
 
 export function GET() {
-  const total = EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
+  const total = PRACTICE_EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
 
-  const exams = EXAMS.map((e) => {
+  const exams = PRACTICE_EXAMS.map((e) => {
     const stats = examStats(e.id);
     return [
       `- ${e.code} — ${e.name} (${e.level})`,
@@ -32,7 +32,7 @@ export function GET() {
 
 ${SITE.brand} is an independent, community-run study resource for Anthropic's
 Claude certification program, published by the Claude Singapore Community. It
-offers ${total.toLocaleString()} original practice questions across the four
+offers ${total.toLocaleString()} original practice questions across four of the five
 certifications, each with a written explanation, plus full timed mock exams
 that mirror the published exam blueprints. Everything on the site is free,
 needs no account, and runs entirely in the browser.
@@ -59,11 +59,11 @@ not involved in registration.
 ## Key pages
 
 - ${SITE.url}/ — overview of the program and the practice material
-- ${SITE.url}/certification — the four tracks, fees, exam format and objectives
+- ${SITE.url}/certification — the five tracks, fees, exam format and objectives
 - ${SITE.url}/mockexams — all practice exams and study modes
 - ${SITE.url}/resources — exam domains and objectives, study guide, FAQ, glossary
 - ${SITE.url}/about — who runs the site and why
-${EXAMS.map((e) => `- ${SITE.url}/mockexams/${e.id} — ${e.code} practice questions and mock exam`).join("\n")}
+${PRACTICE_EXAMS.map((e) => `- ${SITE.url}/mockexams/${e.id} — ${e.code} practice questions and mock exam`).join("\n")}
 
 ## Contact
 

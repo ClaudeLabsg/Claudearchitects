@@ -14,7 +14,7 @@ import RotatingWord from "@/components/arc/RotatingWord";
 import ShaderCanvas from "@/components/arc/ShaderCanvas";
 import SpotlightCard from "@/components/arc/SpotlightCard";
 import TryQuestion, { type Deck } from "@/components/arc/TryQuestion";
-import { EXAMS, examStats, getDomains, getQuestions } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats, getDomains, getQuestions } from "@/lib/exams";
 import { COMMUNITY, PDFS } from "@/lib/site";
 import type { Question } from "@/lib/types";
 
@@ -23,16 +23,16 @@ import type { Question } from "@/lib/types";
 /* -------------------------------------------------------------------------- */
 
 
-const totalQuestions = EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
+const totalQuestions = PRACTICE_EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
 const allDomains = [
-  ...new Set(EXAMS.flatMap((e) => getDomains(e.id).map((d) => d.name))),
+  ...new Set(PRACTICE_EXAMS.flatMap((e) => getDomains(e.id).map((d) => d.name))),
 ];
 
 /** Three real, compact single-answer questions per exam for the live demo. */
 const weight = (q: Question) =>
   q.question.length + q.options.reduce((n, o) => n + o.text.length, 0);
 
-const decks: Deck[] = EXAMS.map((exam) => {
+const decks: Deck[] = PRACTICE_EXAMS.map((exam) => {
   const picks = getQuestions(exam.id)
     .filter((q) => q.type === "single" && q.options.length === 4)
     .sort((a, b) => weight(a) - weight(b))
@@ -84,7 +84,7 @@ const MODES = [
 export const metadata = pageMetadata({
   path: "/",
   ogTitle: "Claude Architects — Get Claude certified",
-  description: `How to get Claude certified, a deep resource library, and ${totalQuestions.toLocaleString()} free practice questions across all four certifications. A Claude SG community project.`,
+  description: `How to get Claude certified, a deep resource library, and ${totalQuestions.toLocaleString()} free practice questions across four of the five certifications. A Claude SG community project.`,
 });
 
 export default function Home() {
@@ -98,7 +98,7 @@ export default function Home() {
             path: "/",
             name: "Claude Architects — Get Claude certified",
             description:
-              "Community hub for Anthropic's Claude certification program: how to get certified, exam objectives for all four tracks, and free practice questions with explanations.",
+              "Community hub for Anthropic's Claude certification program: how to get certified, exam objectives for all five tracks, and free practice questions with explanations.",
           }),
         )}
       />
@@ -189,7 +189,7 @@ export default function Home() {
                 Or jump straight to an exam
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {EXAMS.map((exam) => (
+                {PRACTICE_EXAMS.map((exam) => (
                   <Link
                     key={exam.id}
                     href={`/mockexams/${exam.id}`}
@@ -356,7 +356,7 @@ export default function Home() {
         </Reveal>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {EXAMS.map((exam, i) => {
+          {PRACTICE_EXAMS.map((exam, i) => {
             const stats = examStats(exam.id);
             const neon = exam.neon;
             const deep = exam.deep;

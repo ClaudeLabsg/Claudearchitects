@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import { EXAMS, examStats, getExam, getQuestions, getDomains } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats, getExam, getQuestions, getDomains } from "@/lib/exams";
 import {
   breadcrumbs,
   examQuiz,
@@ -15,7 +15,7 @@ import ExamRunner from "@/components/ExamRunner";
 import ExamOverview from "@/components/ExamOverview";
 
 export function generateStaticParams() {
-  return EXAMS.map((e) => ({ exam: e.id }));
+  return PRACTICE_EXAMS.map((e) => ({ exam: e.id }));
 }
 
 export async function generateMetadata({

@@ -8,12 +8,12 @@ import {
   webPage,
   website,
 } from "@/lib/seo";
-import { EXAMS, examStats } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats } from "@/lib/exams";
 import { COMMUNITY } from "@/lib/site";
 
 // Derived, never typed out. This number moves whenever the banks grow, and a
 // figure written into prose here quietly contradicted them for weeks.
-const TOTAL_QS = EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
+const TOTAL_QS = PRACTICE_EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
 
 export const metadata = pageMetadata({
   path: "/about",
@@ -66,7 +66,7 @@ export default function About() {
         <ul className="mt-3 space-y-2.5 text-[var(--muted)]">
           <li>
             <strong className="text-[var(--fg)]">Free practice exams</strong> —{" "}
-            {TOTAL_QS.toLocaleString()} original questions across all four certifications, with
+            {TOTAL_QS.toLocaleString()} original questions across four of the five certifications, with
             explanations, timed quizzes and full mock exams.{" "}
             <Link
               href="/mockexams"
@@ -89,12 +89,12 @@ export default function About() {
           </li>
           <li>
             <strong className="text-[var(--fg)]">A map of the exams</strong> —
-            what each of the four credentials covers, its format and its fee.{" "}
+            what each of the five credentials covers, its format and its fee.{" "}
             <Link
               href="/certification"
               className="text-[#5b3fe0] hover:underline"
             >
-              The four tracks
+              The five tracks
             </Link>
             .
           </li>

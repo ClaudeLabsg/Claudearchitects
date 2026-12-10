@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { EXAMS, examStats } from "./exams";
+import { EXAMS, PRACTICE_EXAMS, examStats } from "./exams";
 import { COMMUNITY, SITE } from "./site";
 import type { ExamMeta } from "./types";
 
@@ -148,12 +148,13 @@ export function examQuiz(exam: ExamMeta, domains: string[]) {
   };
 }
 
-/** Every exam as one list, for the /mockexams index. */
+/** Every practisable exam as one list, for the /mockexams index. Exams we
+ *  document but hold no bank for have no mock route to point at. */
 export function examList() {
   return {
     "@type": "ItemList",
     name: "Claude certification mock exams",
-    itemListElement: EXAMS.map((e, i) => ({
+    itemListElement: PRACTICE_EXAMS.map((e, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: `${e.code} — ${e.name}`,

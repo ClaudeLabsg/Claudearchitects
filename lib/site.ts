@@ -97,12 +97,27 @@ const ARCH = {
   delivery: c("claude-architect", "delivery-methodology", "Delivery Methodology"),
 };
 
+// CCDV-P's prep path is laid out by exam domain, not by course, so each entry
+// is a domain section of https://.../path/claude-certified-developer-professional.
+const DEVP_PATH = "claude-certified-developer-professional";
+const DEVP = {
+  agents: c(DEVP_PATH, "advanced-agent-architecture-and-orchestration", "Advanced Agent Architecture and Orchestration"),
+  integration: c(DEVP_PATH, "production-integration-reliability-and-knowledge-grounding", "Production Integration, Reliability, and Knowledge Grounding"),
+  observability: c(DEVP_PATH, "observability-and-production-monitoring", "Observability and Production Monitoring"),
+  debugging: c(DEVP_PATH, "advanced-debugging-and-incident-response", "Advanced Debugging and Incident Response"),
+  evaluation: c(DEVP_PATH, "evaluation-engineering-and-quality-assurance", "Evaluation Engineering and Quality Assurance"),
+  cost: c(DEVP_PATH, "cost-and-latency-optimization-at-scale", "Cost and Latency Optimization at Scale"),
+  guardrails: c(DEVP_PATH, "runtime-guardrails-and-production-security", "Runtime Guardrails and Production Security"),
+  fleet: c(DEVP_PATH, "agent-fleet-operations-for-software-delivery", "Agent Fleet Operations for Software Delivery"),
+};
+
 // The official path for each exam, in the order the Academy lists it.
 export const CURRICULUM: Record<string, Course[]> = {
   "CCAO-F": [ASSOC.aiCaps, ASSOC.claude101, ASSOC.foundations, ASSOC.prompting, ASSOC.evaluating, ASSOC.cowork, ASSOC.workflow, ASSOC.governance],
   "CCDV-F": [DEV.aiCaps, DEV.fluency, DEV.foundations, DEV.platform101, DEV.code101, DEV.codeInAction, DEV.mcp, DEV.skills, DEV.subagents],
   "CCAR-F": [ARCH.aiCaps, ARCH.fluency, ARCH.foundations, ARCH.platform101, ARCH.code101, ARCH.mcp, ARCH.subagents, ARCH.product, ARCH.deployment, ARCH.delivery],
   "CCAR-P": [ARCH.aiCaps, ARCH.fluency, ARCH.foundations, ARCH.platform101, ARCH.code101, ARCH.mcp, ARCH.subagents, ARCH.product, ARCH.deployment, ARCH.delivery],
+  "CCDV-P": [DEVP.agents, DEVP.integration, DEVP.observability, DEVP.debugging, DEVP.evaluation, DEVP.cost, DEVP.guardrails, DEVP.fleet],
 };
 
 // Which official course teaches each exam domain. The domain keys match the
@@ -149,11 +164,22 @@ export const DOMAIN_COURSES: Record<string, Record<string, Course[]>> = {
     "Stakeholder Communication & Lifecycle Management": [ARCH.delivery],
     "Developer Productivity & Operational Enablement": [ARCH.delivery, DEV.codeInAction],
   },
+  // Each CCDV-P domain has its own section in the official prep path.
+  "CCDV-P": {
+    "Advanced Agent Architecture and Orchestration": [DEVP.agents],
+    "Production Integration, Reliability, and Knowledge Grounding": [DEVP.integration],
+    "Observability and Production Monitoring": [DEVP.observability],
+    "Advanced Debugging and Incident Response": [DEVP.debugging],
+    "Evaluation Engineering and Quality Assurance": [DEVP.evaluation],
+    "Cost and Latency Optimization at Scale": [DEVP.cost],
+    "Runtime Guardrails and Production Security": [DEVP.guardrails],
+    "Agent Fleet Operations for Software Delivery": [DEVP.fleet],
+  },
 };
 
 // For the pages that show one generic list. The site's flagship is the
 // Architect track, so that is the path shown; CURRICULUM has the correct,
-// different list for each of the four exams.
+// different list for each of the five exams.
 export const PREP_COURSES: Course[] = CURRICULUM["CCAR-F"];
 
 
@@ -185,6 +211,13 @@ export const CERT_CARDS: Record<
       "For partners who design Claude solutions end to end. Foundations is the hands-on level — it tests whether you can build the thing.",
     focus:
       "Multi-agent orchestration, agentic workflows, Claude Code tooling, context and session management, tool use, MCP integration.",
+  },
+  "CCDV-P": {
+    short: "Developer · Professional",
+    audience:
+      "For engineers accountable for Claude applications and agents already running in production — it tests whether you can keep the thing up, observable and safe at scale.",
+    focus:
+      "Multi-agent orchestration, reliability and retrieval grounding, observability, incident response, evaluation engineering, cost and latency, runtime guardrails, agent fleet operations.",
   },
   "CCAR-P": {
     short: "Architect · Professional",

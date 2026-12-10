@@ -3,11 +3,11 @@ import LiteBackdrop from "@/components/LiteBackdrop";
 import PWARegister from "@/components/PWARegister";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { EXAMS, examStats } from "@/lib/exams";
+import { PRACTICE_EXAMS, examStats } from "@/lib/exams";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const TOTAL_QUESTIONS = EXAMS.reduce((n, e) => n + examStats(e.id).total, 0).toLocaleString();
+const TOTAL_QUESTIONS = PRACTICE_EXAMS.reduce((n, e) => n + examStats(e.id).total, 0).toLocaleString();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

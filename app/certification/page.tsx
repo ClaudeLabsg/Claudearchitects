@@ -15,9 +15,9 @@ import { PDFS, PREP_COURSES, OFFICIAL, CERT_CARDS } from "@/lib/site";
 export const metadata = pageMetadata({
   path: "/certification",
   title: "Certification",
-  ogTitle: "The four Claude certifications — tracks, fees and exam format",
+  ogTitle: "The five Claude certifications — tracks, fees and exam format",
   description:
-    "The four Claude certifications — tracks, pricing, exam format, domain objectives, prep courses, and the official exam documents.",
+    "The five Claude certifications — tracks, pricing, exam format, domain objectives, prep courses, and the official exam documents.",
 });
 
 export default function Certification() {
@@ -30,7 +30,7 @@ export default function Certification() {
           website(),
           webPage({
             path: "/certification",
-            name: "The four Claude certifications",
+            name: "The five Claude certifications",
             description:
               "Tracks, fees and exam format for the Claude Certified Associate, Developer and Architect credentials.",
           }),
@@ -43,7 +43,7 @@ export default function Certification() {
       <header className="max-w-2xl">
         <h1 className="text-3xl sm:text-4xl font-bold">Claude certification</h1>
         <p className="mt-3 text-[var(--muted)]">
-          Anthropic&rsquo;s role-based certification program has four
+          Anthropic&rsquo;s role-based certification program has five
           credentials, delivered proctored via Pearson VUE with a Credly digital
           badge on passing. Below is each track, what it covers, and the
           official documents.
@@ -85,15 +85,21 @@ export default function Certification() {
                 </div>
                 <p className="mt-3 text-sm text-[var(--muted)]">{card.audience}</p>
                 <p className="mt-3 text-sm">{card.focus}</p>
-                <Link
-                  href={`/mockexams/${exam.id}`}
-                  className="group mt-auto flex items-center justify-between border-t border-[var(--border)] pt-4 text-sm font-medium"
-                >
-                  <span>Practice {exam.code}</span>
-                  <span className="text-[var(--muted)] transition-transform group-hover:translate-x-1">
-                    &rarr;
-                  </span>
-                </Link>
+                {examStats(exam.id).total > 0 ? (
+                  <Link
+                    href={`/mockexams/${exam.id}`}
+                    className="group mt-auto flex items-center justify-between border-t border-[var(--border)] pt-4 text-sm font-medium"
+                  >
+                    <span>Practice {exam.code}</span>
+                    <span className="text-[var(--muted)] transition-transform group-hover:translate-x-1">
+                      &rarr;
+                    </span>
+                  </Link>
+                ) : (
+                  <p className="mt-auto border-t border-[var(--border)] pt-4 text-sm text-[var(--muted)]">
+                    No practice bank yet
+                  </p>
+                )}
               </div>
             );
           })}
@@ -167,8 +173,12 @@ export default function Certification() {
                 },
                 {
                   label: "Practice questions",
+                  // An exam we document but hold no bank for shows a dash
+                  // rather than a zero, which reads as "we have none" twice.
                   get: (e: (typeof EXAMS)[number]) =>
-                    examStats(e.id).total.toLocaleString(),
+                    examStats(e.id).total
+                      ? examStats(e.id).total.toLocaleString()
+                      : "—",
                 },
               ].map((row, i) => (
                 <tr key={row.label} className={i % 2 ? "bg-white/40" : ""}>
@@ -220,12 +230,19 @@ export default function Certification() {
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <Link
-                href={`/mockexams/${exam.id}`}
-                className="lite-btn-ghost rounded-xl px-4 py-2 text-sm font-medium"
-              >
-                Practice this exam
-              </Link>
+              {examStats(exam.id).total > 0 ? (
+                <Link
+                  href={`/mockexams/${exam.id}`}
+                  className="lite-btn-ghost rounded-xl px-4 py-2 text-sm font-medium"
+                >
+                  Practice this exam
+                </Link>
+              ) : (
+                <p className="text-sm text-[var(--muted)]">
+                  We have not written a practice bank for this exam yet — the
+                  blueprint above is taken from the official exam guide.
+                </p>
+              )}
             </div>
           </div>
         ))}

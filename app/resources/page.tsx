@@ -9,7 +9,7 @@ import {
   webPage,
   website,
 } from "@/lib/seo";
-import { BLUEPRINT, EXAMS, examStats } from "@/lib/exams";
+import { BLUEPRINT, EXAMS, PRACTICE_EXAMS, examStats } from "@/lib/exams";
 import type { ExamId } from "@/lib/types";
 import { PDFS, OFFICIAL, PREP_COURSES } from "@/lib/site";
 import objectivesData from "@/data/objectives.json";
@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   title: "Resources & Wiki",
   ogTitle: "Claude certification resources — objectives, study guide and FAQ",
   description:
-    "The community knowledge base for the Claude certifications — exam domains and objectives for all four tracks, a study guide, FAQ, glossary, and official downloads.",
+    "The community knowledge base for the Claude certifications — exam domains and objectives for all five tracks, a study guide, FAQ, glossary, and official downloads.",
 });
 
 type Domain = { name: string; weight?: number; questions?: number; official?: boolean; objectives: string[] };
@@ -57,7 +57,7 @@ const GLOSSARY: { term: string; def: string }[] = [
  * because here it is repeated verbatim by anything that reads the markup.
  * ------------------------------------------------------------------ */
 
-const TOTAL_QS = EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
+const TOTAL_QS = PRACTICE_EXAMS.reduce((n, e) => n + examStats(e.id).total, 0);
 const exam = (id: ExamId) => EXAMS.find((e) => e.id === id)!;
 
 /** The `n` heaviest domains of an exam, as "Name (27%)", biggest first. */
@@ -76,7 +76,7 @@ function topDomains(id: ExamId, n: number): string {
 const FAQ: { q: string; a: string }[] = [
   {
     q: "How do I get Claude certified?",
-    a: `Anthropic offers four role-based credentials, sat proctored through Pearson VUE with a Credly badge on passing. Registration runs through Anthropic Partner Academy, which does not accept personal email addresses, so a partner-network address is required. Exam fees run ${exam("CCAO-F").priceUsd} to ${exam("CCAR-P").priceUsd} and are paid to Anthropic. This site is a free study resource for those exams — it does not handle registration.`,
+    a: `Anthropic offers five role-based credentials, sat proctored through Pearson VUE with a Credly badge on passing. Registration runs through Anthropic Partner Academy, which does not accept personal email addresses, so a partner-network address is required. Exam fees run ${exam("CCAO-F").priceUsd} to ${exam("CCAR-P").priceUsd} and are paid to Anthropic. This site is a free study resource for those exams — it does not handle registration.`,
   },
   {
     q: "Is the Claude certification free?",
@@ -108,7 +108,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What is the passing score for the Claude certification exams?",
-    a: "Score reports use a 100–1000 scale with 720 to pass, roughly 72%, and that applies across all four exams. Mock exams on this site report on the same scale with the same pass line, but treat it as a site default rather than a published vendor cut score — Anthropic does not publish the exact scoring model.",
+    a: "Score reports use a 100–1000 scale with 720 to pass, roughly 72%, and that applies across all five exams. Mock exams on this site report on the same scale with the same pass line, but treat it as a site default rather than a published vendor cut score — Anthropic does not publish the exact scoring model.",
   },
   {
     q: "How long is a Claude certification valid?",
@@ -120,7 +120,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How many free Claude practice questions are on this site?",
-    a: `${TOTAL_QS.toLocaleString()} across the four certifications — ${EXAMS.map((e) => `${examStats(e.id).total.toLocaleString()} for ${e.code}`).join(", ")}. Every question has a written explanation, answer positions are randomised on each run, and full timed mock exams report a per-domain breakdown. Free, no sign-up, and your progress stays in your own browser.`,
+    a: `${TOTAL_QS.toLocaleString()} across the four we have written — ${PRACTICE_EXAMS.map((e) => `${examStats(e.id).total.toLocaleString()} for ${e.code}`).join(", ")}. Every question has a written explanation, answer positions are randomised on each run, and full timed mock exams report a per-domain breakdown. Free, no sign-up, and your progress stays in your own browser.`,
   },
 ];
 
@@ -135,7 +135,7 @@ export default function Resources() {
             path: "/resources",
             name: "Claude certification resources and wiki",
             description:
-              "Exam domains and objectives for all four Claude certifications, plus a study guide, FAQ and glossary.",
+              "Exam domains and objectives for all five Claude certifications, plus a study guide, FAQ and glossary.",
           }),
           breadcrumbs([
             { name: "Home", path: "/" },
@@ -150,7 +150,7 @@ export default function Resources() {
         <h1 className="text-3xl sm:text-4xl font-bold">Resources &amp; Wiki</h1>
         <p className="mt-3 text-[var(--muted)]">
           The community knowledge base for the Claude certification program —
-          the exam domains and objectives for all four tracks, how to prepare, a
+          the exam domains and objectives for all five tracks, how to prepare, a
           glossary, an FAQ, and the official documents.
         </p>
       </header>
@@ -210,7 +210,9 @@ export default function Resources() {
               <Fact label="Format">
                 ~{exam.mockCount} items · ~{exam.mockMinutes} min
               </Fact>
-              <Fact label="Practice bank">{stats.total} questions</Fact>
+              <Fact label="Practice bank">
+                {stats.total ? `${stats.total} questions` : "Not written yet"}
+              </Fact>
               <Fact label="Delivery">Pearson VUE</Fact>
             </div>
 
@@ -271,12 +273,19 @@ export default function Resources() {
             ) : null}
 
             <div className="mt-5 flex flex-wrap gap-2">
-              <Link
-                href={`/mockexams/${exam.id}`}
-                className={`rounded-lg bg-gradient-to-br ${exam.accent} px-4 py-2 text-sm font-semibold text-white`}
-              >
-                Practice {exam.code} →
-              </Link>
+              {stats.total > 0 ? (
+                <Link
+                  href={`/mockexams/${exam.id}`}
+                  className={`rounded-lg bg-gradient-to-br ${exam.accent} px-4 py-2 text-sm font-semibold text-white`}
+                >
+                  Practice {exam.code} →
+                </Link>
+              ) : (
+                <p className="text-sm text-[var(--muted)]">
+                  We have not written a practice bank for {exam.code} yet — the
+                  blueprint above comes from the official exam guide.
+                </p>
+              )}
             </div>
           </section>
         );
