@@ -103,7 +103,7 @@
   "domains": [
    {
     "name": "Agents and Workflows",
-    "weight": 14.7,
+    "weight": 17,
     "questions": 173,
     "objectives": [
      "Design a multi-agent system architecture where a coordinator agent delegates specialized tasks to subagents and orchestrates their contributions toward a unified goal.",
@@ -130,7 +130,7 @@
    },
    {
     "name": "Applications and Integration",
-    "weight": 33.1,
+    "weight": 20,
     "questions": 67,
     "objectives": [
      "Integrate Claude into CI/CD pipelines to analyze code submissions and provide structured feedback on pull requests using tool use and the Messages API.",
@@ -169,7 +169,7 @@
    },
    {
     "name": "Claude Code",
-    "weight": 3.1,
+    "weight": 8,
     "questions": 92,
     "objectives": [
      "Build code assistance agents using the Claude Agent SDK that integrate with MCP services and execute tools like file reading, writing, code search, and test execution.",
@@ -188,7 +188,7 @@
    },
    {
     "name": "Eval, Testing, and Debugging",
-    "weight": 2.6,
+    "weight": 10,
     "questions": 132,
     "objectives": [
      "Implement validation layers that check extracted or generated output against business rules, JSON schemas, and domain-specific constraints to catch semantic errors that pass syntactic validation.",
@@ -207,7 +207,7 @@
    },
    {
     "name": "Model Selection and Optimization",
-    "weight": 16.8,
+    "weight": 12,
     "questions": 57,
     "objectives": [
      "Select between Claude models based on task complexity, latency requirements, and cost constraints to optimize system performance.",
@@ -239,7 +239,7 @@
    },
    {
     "name": "Prompt and Context Engineering",
-    "weight": 11,
+    "weight": 15,
     "questions": 107,
     "objectives": [
      "Design prompts that extract structured data from unstructured documents and validate outputs against formal schemas.",
@@ -265,7 +265,7 @@
    },
    {
     "name": "Security and Safety",
-    "weight": 8.1,
+    "weight": 8,
     "questions": 63,
     "objectives": [
      "Implement access controls and tool permissions to restrict agent capabilities to only necessary functions and prevent unauthorized operations on sensitive systems.",
@@ -296,7 +296,7 @@
    },
    {
     "name": "Tools and MCPs",
-    "weight": 10.6,
+    "weight": 10,
     "questions": 40,
     "objectives": [
      "Configure and authenticate custom MCP servers with Claude agents, including bearer token authentication and API credential management.",
@@ -410,7 +410,7 @@
   "domains": [
    {
     "name": "Solution Design & Architecture",
-    "weight": 17,
+    "weight": 18,
     "questions": 54,
     "objectives": [
      "Translate business problems into Claude-based AI solutions",
@@ -437,7 +437,7 @@
    },
    {
     "name": "Integration",
-    "weight": 19,
+    "weight": 21,
     "questions": 25,
     "objectives": [
      "Evaluate connection protocols and select the appropriate integration mechanism"
@@ -446,7 +446,7 @@
    },
    {
     "name": "Evaluation, Testing & Optimization",
-    "weight": 16,
+    "weight": 17,
     "questions": 83,
     "objectives": [
      "Evaluate accuracy-latency tradeoffs and justify configuration decisions",
@@ -462,7 +462,7 @@
    },
    {
     "name": "Governance, Safety & Risk Management",
-    "weight": 14,
+    "weight": 16,
     "questions": 89,
     "objectives": [
      "Analyze authentication and authorization requirements to identify security gaps",
@@ -476,7 +476,7 @@
    },
    {
     "name": "Stakeholder Communication & Lifecycle Management",
-    "weight": 14,
+    "weight": 7,
     "questions": 54,
     "objectives": [
      "Conduct structured discovery and requirement gathering",
@@ -489,7 +489,7 @@
    },
    {
     "name": "Developer Productivity & Operational Enablement",
-    "weight": 7,
+    "weight": 8,
     "questions": 41,
     "objectives": [
      "Configure Claude tools and environments for teams (e.g., Claude Code)",

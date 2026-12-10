@@ -140,8 +140,13 @@ export function examStats(id: ExamId) {
  * The real score report is broken down by these domains, so a mock sitting is
  * only a fair rehearsal if its question mix matches them. Our banks are
  * uneven — CCDV-F holds ~9% of its questions in a domain the exam weights at
- * 33% — so sampling straight from the pool would misrepresent the exam.
+ * 20% — so sampling straight from the pool would misrepresent the exam.
  * buildQuiz uses these to allocate slots instead.
+ *
+ * CCAO-F, CCDV-F and CCAR-P follow the guides effective 7 December 2026
+ * (each "Version 1.1 · Effective December 7, 2026", Section 6). CCAR-F is a
+ * different Version 1.1, "Effective November 2026", and was not part of that
+ * update — so check a guide's effective date, never its version number.
  */
 export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
   "CCAO-F": [
@@ -154,14 +159,14 @@ export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
     { domain: "Troubleshooting and Optimization", weight: 10 },
   ],
   "CCDV-F": [
-    { domain: "Agents and Workflows", weight: 14.7 },
-    { domain: "Applications and Integration", weight: 33.1 },
-    { domain: "Claude Code", weight: 3.1 },
-    { domain: "Eval, Testing, and Debugging", weight: 2.6 },
-    { domain: "Model Selection and Optimization", weight: 16.8 },
-    { domain: "Prompt and Context Engineering", weight: 11.0 },
-    { domain: "Security and Safety", weight: 8.1 },
-    { domain: "Tools and MCPs", weight: 10.6 },
+    { domain: "Agents and Workflows", weight: 17 },
+    { domain: "Applications and Integration", weight: 20 },
+    { domain: "Claude Code", weight: 8 },
+    { domain: "Eval, Testing, and Debugging", weight: 10 },
+    { domain: "Model Selection and Optimization", weight: 12 },
+    { domain: "Prompt and Context Engineering", weight: 15 },
+    { domain: "Security and Safety", weight: 8 },
+    { domain: "Tools and MCPs", weight: 10 },
   ],
   "CCAR-F": [
     { domain: "Agentic Architecture & Orchestration", weight: 27 },
@@ -171,12 +176,12 @@ export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
     { domain: "Context Management & Reliability", weight: 15 },
   ],
   "CCAR-P": [
-    { domain: "Solution Design & Architecture", weight: 17 },
+    { domain: "Solution Design & Architecture", weight: 18 },
     { domain: "Claude Models, Prompting & Context Engineering", weight: 13 },
-    { domain: "Integration", weight: 19 },
-    { domain: "Evaluation, Testing & Optimization", weight: 16 },
-    { domain: "Governance, Safety & Risk Management", weight: 14 },
-    { domain: "Stakeholder Communication & Lifecycle Management", weight: 14 },
-    { domain: "Developer Productivity & Operational Enablement", weight: 7 },
+    { domain: "Integration", weight: 21 },
+    { domain: "Evaluation, Testing & Optimization", weight: 17 },
+    { domain: "Governance, Safety & Risk Management", weight: 16 },
+    { domain: "Stakeholder Communication & Lifecycle Management", weight: 7 },
+    { domain: "Developer Productivity & Operational Enablement", weight: 8 },
   ],
 };
