@@ -150,13 +150,12 @@ export function examStats(id: ExamId) {
  */
 export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
   "CCAO-F": [
-    { domain: "Prompting and Task Execution", weight: 14 },
-    { domain: "Output Evaluation and Validation", weight: 21 },
-    { domain: "Product and Model Selection", weight: 12 },
-    { domain: "Workflow Integration and Solution Design", weight: 16 },
-    { domain: "Configuration and Knowledge Management", weight: 12 },
-    { domain: "Governance, Risk, and Responsible Use", weight: 15 },
-    { domain: "Troubleshooting and Optimization", weight: 10 },
+    { domain: "Task Definition and Prompting", weight: 15 },
+    { domain: "Output Evaluation and Quality Control", weight: 20 },
+    { domain: "Capability, Model, and Context Selection", weight: 15 },
+    { domain: "Workflow Design and Integration", weight: 18 },
+    { domain: "Configuration and Knowledge Management", weight: 15 },
+    { domain: "Responsible Use, Data Protection, and Governance", weight: 17 },
   ],
   "CCDV-F": [
     { domain: "Agents and Workflows", weight: 17 },

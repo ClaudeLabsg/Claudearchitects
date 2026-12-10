@@ -116,13 +116,12 @@ export const CURRICULUM: Record<string, Course[]> = {
 // there rather than an empty list.
 export const DOMAIN_COURSES: Record<string, Record<string, Course[]>> = {
   "CCAO-F": {
-    "Prompting and Task Execution": [ASSOC.prompting],
-    "Output Evaluation and Validation": [ASSOC.evaluating],
-    "Product and Model Selection": [ASSOC.foundations],
-    "Workflow Integration and Solution Design": [ASSOC.workflow],
+    "Task Definition and Prompting": [ASSOC.prompting],
+    "Output Evaluation and Quality Control": [ASSOC.evaluating],
+    "Capability, Model, and Context Selection": [ASSOC.foundations],
+    "Workflow Design and Integration": [ASSOC.workflow],
     "Configuration and Knowledge Management": [ASSOC.cowork, ASSOC.claude101],
-    "Governance, Risk, and Responsible Use": [ASSOC.governance],
-    "Troubleshooting and Optimization": [ASSOC.evaluating, ASSOC.foundations],
+    "Responsible Use, Data Protection, and Governance": [ASSOC.governance],
   },
   "CCDV-F": {
     "Agents and Workflows": [DEV.subagents, DEV.platform101],

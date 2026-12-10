@@ -3,48 +3,53 @@
   "level": "Foundation",
   "domains": [
    {
-    "name": "Prompting and Task Execution",
-    "weight": 14,
-    "questions": 64,
+    "name": "Task Definition and Prompting",
+    "weight": 15,
+    "questions": 79,
     "objectives": [
      "Identify and apply iterative prompt refinement techniques to improve output quality when initial responses are partially correct or incomplete.",
      "Decompose complex, ambiguous requests into appropriately-scoped subtasks that balance granularity with coherence in Claude's responses.",
      "Select and apply prompting methodologies (such as chain-of-thought, structured formats, or role-based prompting) that align with specific task characteristics and desired output types.",
      "Clarify vague or underspecified requests through follow-up questioning to uncover actual user needs before sending prompts to Claude.",
      "Revise prompts to include sufficient context, constraints, and examples that enable Claude to produce complete, accurate responses across all requested elements.",
-     "Maintain conversation productivity and clarity across extended multi-turn interactions by using organizational techniques such as summarization or context management."
+     "Maintain conversation productivity and clarity across extended multi-turn interactions by using organizational techniques such as summarization or context management.",
+     "Execute structured troubleshooting diagnostics by developing targeted hypotheses about prompt components and testing them methodically.",
+     "Recognize diminishing returns in iterative optimization and determine when to pivot strategy or escalate for redesign.",
+     "Identify and isolate specific prompt components responsible for output deficiencies such as incomplete responses or format deviations."
     ]
    },
    {
-    "name": "Output Evaluation and Validation",
-    "weight": 21,
-    "questions": 73,
+    "name": "Output Evaluation and Quality Control",
+    "weight": 20,
+    "questions": 75,
     "objectives": [
      "Verify factual accuracy and detect potential hallucinations in Claude-generated content before distribution or use.",
      "Assess structural completeness and requirement alignment in Claude outputs to identify gaps or missing components.",
      "Evaluate and revise Claude-generated content to align with organizational style guides, terminology standards, and editorial requirements.",
      "Select appropriate output formats and structures that optimize clarity, scannability, and usability for intended stakeholders.",
      "Establish quality assurance protocols by defining evaluation criteria and completing prerequisite activities before validating Claude outputs.",
-     "Apply the AI Fluency Framework's Discernment and Diligence competencies to systematically review and validate Claude-generated deliverables."
+     "Apply the AI Fluency Framework's Discernment and Diligence competencies to systematically review and validate Claude-generated deliverables.",
+     "Apply systematic feedback loops and iterative refinement processes to improve Claude output quality across multiple attempts."
     ]
    },
    {
-    "name": "Product and Model Selection",
-    "weight": 12,
-    "questions": 31,
+    "name": "Capability, Model, and Context Selection",
+    "weight": 15,
+    "questions": 35,
     "objectives": [
      "Identify use cases that align with Claude's core capabilities and strengths for organizational deployment.",
      "Select the appropriate Claude model tier based on task complexity, reasoning requirements, and processing volume.",
      "Evaluate model-to-task alignment decisions to determine whether selected models match specific capability and performance requirements.",
      "Characterize the three Claude model tiers accurately in terms of their capabilities, performance characteristics, and appropriate use cases.",
      "Determine prerequisite activities and foundational work required before benchmarking and evaluating Claude models for critical applications.",
-     "Match model selection to operational requirements including response latency, throughput, and reasoning complexity for specific workflows."
+     "Match model selection to operational requirements including response latency, throughput, and reasoning complexity for specific workflows.",
+     "Optimize context management by filtering and prioritizing relevant information from large reference materials to improve Claude efficiency."
     ]
    },
    {
-    "name": "Workflow Integration and Solution Design",
-    "weight": 16,
-    "questions": 50,
+    "name": "Workflow Design and Integration",
+    "weight": 18,
+    "questions": 59,
     "objectives": [
      "Identify which tasks and process stages in knowledge work are most suitable for Claude integration based on impact potential and workflow characteristics.",
      "Conduct foundational planning activities including process mapping and stakeholder analysis before implementing Claude into operational workflows.",
@@ -52,13 +57,15 @@
      "Evaluate and select workflow activities for Claude assistance by analyzing which steps are genuinely well-suited for AI support versus those requiring human judgment.",
      "Design Claude-assisted workflows by leveraging existing process documentation and performance metrics to identify optimization opportunities and appropriate delegation points.",
      "Prepare organizational change management for Claude integration by developing communication materials that address leadership and departmental stakeholder concerns.",
-     "Validate Claude integration readiness by confirming prerequisites such as data platform compatibility and security requirements before authorizing implementation."
+     "Validate Claude integration readiness by confirming prerequisites such as data platform compatibility and security requirements before authorizing implementation.",
+     "Conduct baseline assessment and performance analysis of existing Claude workflows before implementing optimization changes.",
+     "Analyze multi-stage workflows to locate performance bottlenecks and determine appropriate corrective actions."
     ]
    },
    {
     "name": "Configuration and Knowledge Management",
-    "weight": 12,
-    "questions": 53,
+    "weight": 15,
+    "questions": 57,
     "objectives": [
      "Configure custom instructions to establish tone, style, and output requirements for Project-specific use cases.",
      "Organize and structure reference documents within Projects to enable effective source attribution and information retrieval.",
@@ -66,12 +73,13 @@
      "Establish system-level instructions as the foundational step before implementing document-review workflows and other Project processes.",
      "Integrate Skills with Projects to enhance workflow effectiveness and support ongoing operational processes.",
      "Select and configure appropriate Project components—including custom instructions, documents, and Skills—to address specific business requirements.",
-     "Utilize Project Memory to maintain context and configuration across multiple conversations without requiring reconfiguration."
+     "Utilize Project Memory to maintain context and configuration across multiple conversations without requiring reconfiguration.",
+     "Diagnose a Project whose output quality has drifted from current standards by attributing the change to its instructions, knowledge sources, or accumulated memory, and restore it."
     ]
    },
    {
-    "name": "Governance, Risk, and Responsible Use",
-    "weight": 15,
+    "name": "Responsible Use, Data Protection, and Governance",
+    "weight": 17,
     "questions": 71,
     "objectives": [
      "Identify and classify sensitive data types that require masking, removal, or careful handling before use with Claude.",
@@ -80,20 +88,6 @@
      "Apply data privacy protection measures including de-identification and removal of personally identifiable information from datasets before Claude processing.",
      "Determine appropriate levels of human oversight and decision-making authority when integrating Claude into business processes that affect compliance, HR, or financial outcomes.",
      "Communicate AI model capabilities and limitations to stakeholders to establish realistic expectations about Claude's role in organizational workflows."
-    ]
-   },
-   {
-    "name": "Troubleshooting and Optimization",
-    "weight": 10,
-    "questions": 34,
-    "objectives": [
-     "Conduct baseline assessment and performance analysis of existing Claude workflows before implementing optimization changes.",
-     "Apply systematic feedback loops and iterative refinement processes to improve Claude output quality across multiple attempts.",
-     "Execute structured troubleshooting diagnostics by developing targeted hypotheses about prompt components and testing them methodically.",
-     "Recognize diminishing returns in iterative optimization and determine when to pivot strategy or escalate for redesign.",
-     "Identify and isolate specific prompt components responsible for output deficiencies such as incomplete responses or format deviations.",
-     "Analyze multi-stage workflows to locate performance bottlenecks and determine appropriate corrective actions.",
-     "Optimize context management by filtering and prioritizing relevant information from large reference materials to improve Claude efficiency."
     ]
    }
   ]

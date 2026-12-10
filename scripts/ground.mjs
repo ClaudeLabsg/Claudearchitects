@@ -31,7 +31,7 @@ const EXAM_IDS = ["CCAO-F", "CCAR-F", "CCAR-P", "CCDV-F"];
 // taxonomy we invented earlier: the real score report is per-domain, so using
 // the vendor's own names lets a practice result map onto it directly.
 const DOMAINS = {
-  "CCAO-F": ["Prompting and Task Execution", "Output Evaluation and Validation", "Product and Model Selection", "Workflow Integration and Solution Design", "Configuration and Knowledge Management", "Governance, Risk, and Responsible Use", "Troubleshooting and Optimization"],
+  "CCAO-F": ["Task Definition and Prompting", "Output Evaluation and Quality Control", "Capability, Model, and Context Selection", "Workflow Design and Integration", "Configuration and Knowledge Management", "Responsible Use, Data Protection, and Governance"],
   "CCDV-F": ["Agents and Workflows", "Applications and Integration", "Claude Code", "Eval, Testing, and Debugging", "Model Selection and Optimization", "Prompt and Context Engineering", "Security and Safety", "Tools and MCPs"],
   "CCAR-F": ["Agentic Architecture & Orchestration", "Tool Design & MCP Integration", "Claude Code Configuration & Workflows", "Prompt Engineering & Structured Output", "Context Management & Reliability"],
   "CCAR-P": ["Solution Design & Architecture", "Claude Models, Prompting & Context Engineering", "Integration", "Evaluation, Testing & Optimization", "Governance, Safety & Risk Management", "Stakeholder Communication & Lifecycle Management", "Developer Productivity & Operational Enablement"],
