@@ -22160,7 +22160,7 @@
   "correct": [
    "C"
   ],
-  "explanation": "Haiku is purpose-built for high-volume, low-complexity tasks where speed and cost are dominant factors. For straightforward categorization at scale, Haiku delivers the right cost-performance trade-off, provided the team validates its accuracy on representative samples first. Opus is overkill for simple classification and wastes budget, Sonnet is more expensive than necessary, and random model selection introduces unpredictability and does not optimize for business goals.",
+  "explanation": "Adaptive thinking with the effort parameter is the current way to control reasoning depth: Claude decides how much to think, effort (low through max) gives the team a tuning knob, and there is no fixed token ceiling to maintain. Option A is outdated - budget_tokens is removed on the current models and returns a 400 rather than acting as a budget. Option C misdescribes a real feature: fast mode exists, but it runs the same model at up to 2.5x higher output tokens per second at premium pricing, so it buys speed at roughly double the cost; it does not reduce reasoning or token consumption. Option D does not work on current models at all - temperature is rejected outright, and even where it was accepted it only removed randomness in token selection rather than disabling reasoning.",
   "grounded": true,
   "id": "CCDV-F-0711",
   "difficulty": 2

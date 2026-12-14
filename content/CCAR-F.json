@@ -13755,7 +13755,7 @@
   "correct": [
    "B"
   ],
-  "explanation": "Option B is correct because --append-system-prompt adds your instructions to Claude Code's default system prompt, which includes guidance for file-reading and code navigation. In contrast, --system-prompt replaces the entire system prompt, stripping out the built-in directives that enable tool use. Option A's --allowedTools flag doesn't exist or doesn't override the prompt-replacement behavior. Option C removes your custom instructions unnecessarily. Option D changes the invocation mode in a way that doesn't address the core issue: the system prompt replacement.",
+  "explanation": "--append-system-prompt adds your instructions to Claude Code's default system prompt, which carries the guidance for reading files and navigating a repository. --system-prompt replaces that default outright, so the review instructions become the whole system prompt and the built-in navigation guidance is gone - exactly the reported symptom of Claude commenting only on the piped diff. Option A is the distractor worth understanding rather than dismissing: --allowedTools is a real flag, but it governs which tools are permitted, not whether the system prompt tells Claude to use them, and the pipeline already passes --dangerously-skip-permissions, so permission was never what blocked it. Option C discards the custom instructions to solve a problem --append-system-prompt solves while keeping them, and its premise that --system-prompt disables tool use is not what the flag does. Option D changes how the diff is delivered and leaves the replaced system prompt in place.",
   "grounded": true,
   "difficulty": 3
  },
