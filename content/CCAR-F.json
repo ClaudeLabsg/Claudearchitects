@@ -7318,9 +7318,9 @@
    }
   ],
   "correct": [
-   "A"
+   "D"
   ],
-  "explanation": "Option A is most effective because it acknowledges that real-world property categories are inherently open-ended and unpredictable. Converting to a free-form string with post-processing normalization allows the system to capture any category without validation failures, then normalize to standard values downstream as needed. Option B fails when truly novel categories appear that don't map well to existing enums; Option C requires constant maintenance and still rejects unmapped types; Option D merely defers the problem and still restricts flexibility.",
+  "explanation": "The service is specified to validate output against JSON schemas and to connect with downstream applications, so the fix has to leave a schema worth validating. Adding an 'unclassified' value to the enum does that: every extraction stays schema-valid, downstream consumers keep a closed set of values they can branch on, and the supplementary category_description field carries \"medical facility\" or \"mixed-use development\" through verbatim, so nothing is lost. A newly emerging category needs no code change — it arrives as 'unclassified' plus its description, and reading that field later shows which variants have earned a first-class enum value. Option A is the trap: converting the field to an open string does stop the validation failures, but only by removing the validation, which is the requirement the stem states first, and downstream then has to cope with arbitrary strings. Option B leans on Claude's judgement to force genuinely new categories into the nearest existing value, giving up the precision the stem asks for. Option C rejects every unmapped type until a human expands the enum, so with new variants emerging continuously it never catches up.",
   "grounded": true,
   "difficulty": 4
  },
