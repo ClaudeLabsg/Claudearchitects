@@ -6041,10 +6041,10 @@
    }
   ],
   "correct": [
-   "C",
+   "A",
    "E"
   ],
-  "explanation": "The question requires uniform application across three services with efficient updates (5-7 times annually). Option E is correct because invoking the same Claude Skill across all three services ensures uniform application and centralized updates. Option C is correct because maintaining the policy in a centralized knowledge base provides a single source of truth that all services can query, enabling consistent enforcement and easy updates. Option A is incorrect because while Skills can be shared, having the legal team \"directly maintain and control\" a Skill is not the typical operational model - Skills are technical implementations, not policy documents. Option B fails the efficient update requirement since hard-coded prompts would require redeployment of each service. Option D contradicts the requirement for uniform application.",
+  "explanation": "A and E are the same decision stated in two parts: build the policy as a Claude Skill the legal team owns and versions (A), then have all three services invoke that one Skill (E). Skills are packaged, versioned instructions, which is what a policy that changes five to seven times a year needs - legal updates the Skill once and every service picks up the new version without a redeployment. Option C is the plausible distractor: a knowledge base the services query at runtime is also a single source of truth, but it is a second, competing mechanism for the same job, and retrieval only puts the text in context - it does not enforce the policy the way an invoked Skill does. Pairing C with E would give the organisation two sources of truth to keep in step, which is the duplication the question asks you to avoid. Option B hard-codes the text into each service, so every legal update becomes three redeployments and the copies drift between them. Option D abandons uniform application by design.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 3
