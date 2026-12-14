@@ -4653,9 +4653,9 @@
    }
   ],
   "correct": [
-   "D"
+   "B"
   ],
-  "explanation": "Post-processing normalization is more reliable than prompt-based formatting because Claude's extraction focus remains on accuracy and completeness, while format normalization is deterministic and testable in code. Attempting to enforce format rules in the prompt can distract the model from the core extraction task and introduce inconsistencies. Separate calls (A) waste tokens and lose context; rigid schemas (B) may conflict with extraction accuracy; multiple runs (C) are inefficient and still require aggregation logic.",
+  "explanation": "The pipeline is specified to validate output against JSON schemas, and a typed schema is itself the normalisation. Declaring price as a number and feature tags as an enum array makes \"$25.99\" and a bare symbol inexpressible: the model has to emit 25.99 and a known tag, and structured outputs guarantee the response conforms. Stating the standardisation rules in the prompt alongside that schema - prices as decimal numbers without currency symbols, symbols mapped to their spelled-out tag - tells Claude how to resolve the ambiguous cases in the same pass, with no second system to keep in step. Option D is the trap: extracting \"$25.99\" verbatim means typing every field as a string, which gives up the schema validation the stem says the pipeline performs and moves the problem into code that must anticipate every format variant the catalogues happen to contain. Option A loses the surrounding context each field is read from and multiplies the call count. Option C pays for several extractions and still has to reconcile them, and a vote across runs picks the most common format rather than the correct value.",
   "grounded": true,
   "difficulty": 3
  },
