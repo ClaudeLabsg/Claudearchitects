@@ -12138,9 +12138,9 @@
    }
   ],
   "correct": [
-   "B"
+   "D"
   ],
-  "explanation": "The low cache hit rate (28%) with declining performance later in the batch indicates that caches are expiring before subsequent requests can benefit from them. Cache-warming requests with max_tokens: 0 at the start of the batch establish the cached system prompt immediately, allowing all subsequent requests to hit the warm cache without introducing processing delays. Option A introduces sequential delays which the question explicitly prohibits, Option C is incorrect because caching document content defeats the purpose (documents are unique, not shared), and Option D is wrong because Claude's prompt caching uses a fixed 5-minute TTL that cannot be modified by users.",
+  "explanation": "The default cache TTL is five minutes, measured from the start of the request that writes or reads the entry. A Message Batches job spreads 150 requests across a window far longer than that, so the entry written by the first request has expired before the later ones run — exactly the reported symptom of misses concentrated in requests processed later in the batch. Switching the marker to the extended one-hour TTL (cache_control: {\"type\": \"ephemeral\", \"ttl\": \"1h\"}) keeps the shared 7,500-token prefix alive across the whole batch window. The trade-off is that a one-hour write costs 2x base input instead of 1.25x, so it needs about three reads to pay off; at 150 requests that is met comfortably. Option A would work, but only by abandoning the parallel processing the question requires you to maintain. Option B is not available: max_tokens: 0 returns an invalid_request_error inside a Message Batches request, so it cannot be used to pre-warm a batch. Option C is counterproductive, since each document is unique and caching it yields nothing, while the shared system prompt is the correct target.",
   "grounded": true,
   "adjudicated": true,
   "difficulty": 4
