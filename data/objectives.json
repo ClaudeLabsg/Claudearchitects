@@ -508,7 +508,13 @@
      "Communicate architectural decisions and trade-offs",
      "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
      "Document architectures and provide implementation guidance",
-     "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)"
+     "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+     "Run a discovery call as structured elicitation that surfaces the undocumented assumption, without letting it turn into a design session.",
+     "Present a tradeoff so stakeholders can actually decide - what is gained, what is given up, and what reversing the choice later would cost - so the approval is an informed one.",
+     "Define an SLA in operable terms: what is measured, what counts as a breach, and what happens when one occurs.",
+     "Keep a feedback loop that closes - signals, triage, action, review - and recognise that observability alone is not that loop.",
+     "Produce documentation that carries handoff and audit, so the rationale behind a decision does not live only in the architect's head.",
+     "Choose the entry point and define the outcome document so that it measures the thing the deployment is actually accountable for."
     ],
     "official": true
    },
