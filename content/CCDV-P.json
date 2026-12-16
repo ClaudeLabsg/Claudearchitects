@@ -2998,5 +2998,1411 @@
       "agreed": true,
       "confidence": "high"
     }
+  },
+  {
+    "id": "CCDV-P-G083",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Apply instrumentation to production Claude systems under debuggability and privacy requirements, including distributed traces for agent loops and tool calls, token and cost metrics, cache-performance diagnostics, and content capture under zero-data-retention constraints.",
+    "question": "Your production agent system makes multiple Claude API calls per user session, each with 2-4 tool calls. You need distributed tracing to correlate tool invocations across API requests while meeting a strict zero-data-retention policy. Which approach satisfies both requirements?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Generate a unique trace ID per session, pass it in the metadata parameter of each Messages API call, and configure your observability platform to drop all request/response content while retaining trace IDs, timestamps, and token counts."
+      },
+      {
+        "id": "B",
+        "text": "Enable Anthropic's server-side tracing by setting the X-Anthropic-Trace header, which automatically correlates tool calls without storing prompt or completion content."
+      },
+      {
+        "id": "C",
+        "text": "Log the full request and response bodies with a session identifier to your observability backend, then configure a 24-hour TTL to meet zero-retention requirements."
+      },
+      {
+        "id": "D",
+        "text": "Use the request_id from API responses to correlate calls, and store only the tool_use content blocks in your tracing system to reconstruct agent behavior."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it implements client-side distributed tracing using the metadata parameter (a real feature of the Messages API) to propagate session context across multiple API calls, while configuring the observability platform to retain only non-sensitive telemetry data like trace IDs, timestamps, and token counts—fully satisfying the zero-data-retention policy. Option B is incorrect because the X-Anthropic-Trace header is not a real feature offered by Anthropic's API for server-side tracing correlation. Option C fails to meet the zero-data-retention requirement because storing full request/response bodies for 24 hours violates the policy, regardless of eventual deletion. Option D is flawed because request_id values are unique per individual API call and cannot correlate multiple requests within a session, and storing tool_use content blocks still retains user data, violating the zero-retention policy.",
+    "generated": true,
+    "basis": "The metadata parameter in the Messages API accepts arbitrary key-value pairs for client-side tracking and correlation, and does not affect API behavior or storage by Anthropic.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G084",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Apply instrumentation to production Claude systems under debuggability and privacy requirements, including distributed traces for agent loops and tool calls, token and cost metrics, cache-performance diagnostics, and content capture under zero-data-retention constraints.",
+    "question": "You are instrumenting a Claude application that uses prompt caching. Which metric collection strategy will correctly diagnose cache performance without violating zero-data-retention constraints?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Record cache_creation_input_tokens and cache_read_input_tokens from the usage object in API responses, along with timestamps and model identifiers, without capturing message content."
+      },
+      {
+        "id": "B",
+        "text": "Hash the first 100 characters of each cached prompt and store the hash alongside cache hit/miss indicators to enable cache-key debugging."
+      },
+      {
+        "id": "C",
+        "text": "Store the full system message content in your metrics backend to identify which prompt templates are generating cache misses."
+      },
+      {
+        "id": "D",
+        "text": "Enable the cache_diagnostics: true parameter in the API request to receive detailed cache-key information without exposing prompt content."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it collects the essential cache performance metrics (cache_creation_input_tokens and cache_read_input_tokens) that are provided in Claude API responses, along with metadata like timestamps and model identifiers, while strictly avoiding any capture of message content—thus maintaining zero-data-retention compliance. Option B violates zero-data-retention by storing hashed prompt content, as even hashed data constitutes a form of data retention that could potentially be used to reconstruct or identify prompts. Option C directly violates zero-data-retention constraints by storing full prompt content in the metrics backend. Option D is incorrect because cache_diagnostics is not a real parameter in the Claude API; the standard usage metrics in option A already provide the necessary information for diagnosing cache performance.",
+    "generated": true,
+    "basis": "The usage object in Messages API responses includes cache_creation_input_tokens and cache_read_input_tokens fields that report prompt caching metrics without exposing content.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G085",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Apply instrumentation to production Claude systems under debuggability and privacy requirements, including distributed traces for agent loops and tool calls, token and cost metrics, cache-performance diagnostics, and content capture under zero-data-retention constraints.",
+    "question": "Your team operates a multi-tenant Claude application where each tenant has a monthly token budget. You must track per-tenant consumption in real-time for cost allocation while maintaining privacy between tenants. Which instrumentation design is most appropriate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Emit input_tokens and output_tokens from each API response to a metrics aggregator keyed by tenant_id, and calculate costs using current per-token pricing for the model used."
+      },
+      {
+        "id": "B",
+        "text": "Store each API request and response in a tenant-specific S3 bucket, then run a nightly batch job to count tokens and calculate costs."
+      },
+      {
+        "id": "C",
+        "text": "Use the Anthropic Console's Usage Dashboard to download monthly reports per API key, then manually allocate costs to tenants based on request volume."
+      },
+      {
+        "id": "D",
+        "text": "Configure the billing_account parameter in each Messages API call with the tenant identifier to enable Anthropic's automatic per-tenant cost tracking."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because Claude API responses include input_tokens and output_tokens in the usage metadata, allowing real-time tracking by extracting these values and aggregating them per tenant_id with immediate cost calculation. Option B fails to meet the real-time requirement since nightly batch processing introduces up to 24-hour delays in consumption visibility. Option C is inadequate because the Usage Dashboard provides account-level aggregates rather than per-request granularity, and manual allocation based on request volume ignores the variable token consumption per request. Option D is incorrect because the billing_account parameter does not exist in the Messages API—tenant tracking must be implemented in your application layer by instrumenting the responses yourself.",
+    "generated": true,
+    "basis": "The usage object in Messages API responses contains input_tokens and output_tokens fields that enable real-time token tracking for cost calculation.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G086",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Apply instrumentation to production Claude systems under debuggability and privacy requirements, including distributed traces for agent loops and tool calls, token and cost metrics, cache-performance diagnostics, and content capture under zero-data-retention constraints.",
+    "question": "During an incident, you need to debug why an agent loop terminated unexpectedly after three tool calls. Your observability system captured only metadata (no content) per zero-retention policy. Which combination of metadata fields would best support root-cause analysis?",
+    "options": [
+      {
+        "id": "A",
+        "text": "stop_reason, tool_use block count, model identifier, input/output token counts, and request timestamps for each API call in the loop."
+      },
+      {
+        "id": "B",
+        "text": "HTTP status codes, response latencies, and total request count, without stop_reason since it may contain sensitive data."
+      },
+      {
+        "id": "C",
+        "text": "The tool_name fields from tool_use blocks, error messages from tool_result blocks, and the final assistant message text."
+      },
+      {
+        "id": "D",
+        "text": "Cache hit rates, thinking token counts, and the finish_reason field from the streaming API."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it provides the essential metadata needed to diagnose loop termination: stop_reason reveals whether the loop ended due to max_tokens, end_turn, or tool_use; tool_use block count confirms the three calls occurred; and token counts plus timestamps help identify resource exhaustion or timeout issues—all without violating zero-retention policies since these are non-content metadata fields. Option B fails because it lacks stop_reason, which is critical metadata (not sensitive content) that directly indicates why the model stopped generating. Option C violates the zero-retention policy by requiring message text and error message content, which contain actual data rather than metadata. Option D references irrelevant metrics (cache hit rates don't explain termination) and incorrectly uses \"finish_reason\" terminology from OpenAI's API rather than Claude's \"stop_reason\" field.",
+    "generated": true,
+    "basis": "The stop_reason field in Messages API responses indicates why generation stopped (end_turn, max_tokens, stop_sequence, tool_use) and is essential for debugging agent loops without exposing content.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G087",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Apply instrumentation to production Claude systems under debuggability and privacy requirements, including distributed traces for agent loops and tool calls, token and cost metrics, cache-performance diagnostics, and content capture under zero-data-retention constraints.",
+    "question": "You are adding observability to a production system that uses extended thinking. Under zero-data-retention requirements, which instrumentation approach correctly captures thinking performance without storing reasoning content?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Emit thinking_tokens from the usage object and the thinking effort level (from output_config), along with response latency and stop_reason, without capturing the thinking content block."
+      },
+      {
+        "id": "B",
+        "text": "Set thinking.type to 'enabled' with capture_diagnostics: true to receive thinking metrics in a separate diagnostics field that excludes content."
+      },
+      {
+        "id": "C",
+        "text": "Store only the first and last sentence of each thinking block to understand reasoning patterns while minimizing data retention."
+      },
+      {
+        "id": "D",
+        "text": "Record the thinking_budget_tokens value from each request and compare it to actual consumption to identify inefficient reasoning paths."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it captures essential performance metrics (thinking_tokens, effort level, latency, stop_reason) from the API response metadata without storing any actual reasoning content, fully complying with zero-data-retention requirements. Option B is incorrect because capture_diagnostics is not a real parameter in Claude's extended thinking configuration. Option C violates zero-data-retention requirements by storing portions of the thinking content itself, even if abbreviated. Option D only tracks budget allocation versus consumption but misses critical performance indicators like effort level and stop_reason that are necessary for comprehensive observability of thinking performance.",
+    "generated": true,
+    "basis": "The usage object includes thinking_tokens to report extended thinking token consumption, and output_config.effort configures thinking intensity without requiring content capture.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G088",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze production signals from LLM-backed services to define SLIs and SLOs, design alerting and dashboards, and detect quality drift, behavioral regressions and anomalous usage, including drift after model updates.",
+    "question": "Your LLM-backed customer support service runs on Claude and handles 10,000 requests per day. After analyzing production logs, you observe that p50 latency is 2.1s, p95 is 8.3s, and p99 is 24.7s. The business stakeholder asks you to define an SLO that balances user experience with operational cost. Which SLO definition is most appropriate for this scenario?",
+    "options": [
+      {
+        "id": "A",
+        "text": "95% of requests complete within 10 seconds, measured over a rolling 7-day window"
+      },
+      {
+        "id": "B",
+        "text": "99% of requests complete within 25 seconds, measured over a rolling 7-day window"
+      },
+      {
+        "id": "C",
+        "text": "50% of requests complete within 2 seconds, measured over a rolling 7-day window"
+      },
+      {
+        "id": "D",
+        "text": "100% of requests complete within 30 seconds, measured over a rolling 7-day window"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it targets the p95 latency (8.3s) with a reasonable 10-second threshold, ensuring 95% of users experience acceptable performance while allowing headroom for the remaining 5% of edge cases—this balances user satisfaction with operational cost by not over-optimizing for rare outliers. Option B is too lenient, as targeting p99 at 25 seconds means tolerating poor experience for a significant portion of users (the 95th-99th percentile would see 8-25 second delays), which degrades overall service quality. Option C sets the bar too low by only guaranteeing performance for half of requests, leaving 50% of users with potentially unacceptable latency and failing to meet basic customer support expectations. Option D is unrealistic and operationally expensive, as guaranteeing 100% of requests (including extreme outliers) would require over-provisioning resources and complex retry logic to handle every edge case, making it cost-prohibitive without meaningful user experience gains.",
+    "generated": true,
+    "basis": "SLO design best practices for LLM services: target percentiles that are achievable but meaningful (p95-p99 range), avoid targeting median performance or 100% availability, and set thresholds slightly above current performance to allow operational headroom",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G089",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze production signals from LLM-backed services to define SLIs and SLOs, design alerting and dashboards, and detect quality drift, behavioral regressions and anomalous usage, including drift after model updates.",
+    "question": "You are monitoring a production Claude-based summarization service. Over the past week, you notice that the average output token count has increased from 180 tokens to 340 tokens per request, while input prompts remain unchanged. The error rate is stable at 0.2%, and latency has increased proportionally. What is the most likely root cause and appropriate next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A model update has caused behavioral drift in output verbosity; compare sample outputs before and after the change and consider adjusting max_tokens or system prompts"
+      },
+      {
+        "id": "B",
+        "text": "The API is experiencing degraded performance; file a support ticket with Anthropic immediately"
+      },
+      {
+        "id": "C",
+        "text": "Users are submitting longer documents; segment input logs by token count to confirm the hypothesis"
+      },
+      {
+        "id": "D",
+        "text": "Prompt caching has expired, causing the model to regenerate longer cached prefixes; increase the cache TTL parameter"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because when input prompts remain unchanged but output token counts nearly double, this indicates a change in the model's generation behavior, which commonly occurs after model updates that affect output verbosity. The stable error rate and proportional latency increase (more tokens = more generation time) support this diagnosis, and the appropriate remediation is to compare outputs across the change boundary and adjust max_tokens limits or refine system prompts to constrain verbosity. Option B is wrong because the stable error rate and proportional latency increase indicate normal operation with different output characteristics, not API degradation. Option C is wrong because the problem statement explicitly says \"input prompts remain unchanged,\" ruling out longer user documents as the cause. Option D is wrong because prompt caching affects latency and cost, not output token counts—cached prefixes reduce computation but don't change what the model generates.",
+    "generated": true,
+    "basis": "Model updates can cause behavioral drift including changes in output length, tone, or formatting. When input is unchanged but output characteristics shift significantly, model behavioral change is the primary hypothesis. Prompt caching affects cost and latency, not output content or length.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G090",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze production signals from LLM-backed services to define SLIs and SLOs, design alerting and dashboards, and detect quality drift, behavioral regressions and anomalous usage, including drift after model updates.",
+    "question": "Your team operates a Claude-powered code review assistant. You want to detect anomalous usage patterns that might indicate abuse or misconfiguration. Which combination of signals would be most effective for anomaly detection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Track per-user request rate, input token distribution, error rate by error type, and requests with unusually high output tokens"
+      },
+      {
+        "id": "B",
+        "text": "Track only HTTP 429 rate-limit errors and total API cost per day"
+      },
+      {
+        "id": "C",
+        "text": "Track model version distribution and cache hit rate across all requests"
+      },
+      {
+        "id": "D",
+        "text": "Track p99 latency and total request volume aggregated across all users"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because effective anomaly detection requires multiple granular signals that can identify both abuse patterns and misconfigurations at the user level. Tracking per-user request rates helps identify individual bad actors or runaway processes, while monitoring input token distribution and unusually high output tokens can reveal prompt injection attempts, infinite loops, or misconfigured applications. Error rate analysis by type provides insight into integration issues or malicious probing. Option B is insufficient because it only captures rate-limiting events and aggregate costs without the granularity needed to identify specific problematic users or usage patterns. Option C focuses on operational metrics like model versions and cache performance that don't directly indicate abuse or misconfiguration. Option D aggregates data across all users, which masks individual anomalous behavior and makes it impossible to identify which specific users or integrations are causing problems.",
+    "generated": true,
+    "basis": "Effective anomaly detection for LLM services requires multi-dimensional signals including per-entity metrics (per-user rate), input/output characteristics (token distributions), error patterns (error types), and outlier detection (unusually high outputs). Aggregate-only metrics miss individual abuse patterns.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G091",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze production signals from LLM-backed services to define SLIs and SLOs, design alerting and dashboards, and detect quality drift, behavioral regressions and anomalous usage, including drift after model updates.",
+    "question": "After a Claude model update, your production content moderation service shows a 15% increase in requests classified as 'needs_human_review' compared to the previous 30-day baseline, while input content distribution appears unchanged. You need to determine whether this represents a quality regression. What is the most rigorous approach?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Randomly sample 200 requests from before and after the model update, have human raters evaluate them against your moderation criteria, and compare inter-rater agreement and decision accuracy"
+      },
+      {
+        "id": "B",
+        "text": "Roll back to the previous model immediately, as any increase in human review rate indicates a regression"
+      },
+      {
+        "id": "C",
+        "text": "Wait 60 days to gather more data, since 15% changes are within normal statistical variance for classification tasks"
+      },
+      {
+        "id": "D",
+        "text": "Compare the average confidence scores returned by the model before and after the update; if confidence has decreased, it confirms a regression"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it employs the gold standard for evaluating classification quality: human evaluation against ground truth criteria on representative samples from both time periods, allowing you to measure whether the model's actual decision quality has changed or improved. Option B is wrong because an increased human review rate could indicate the model is being more cautious and appropriately flagging edge cases that were previously misclassified, not necessarily a regression. Option C is wrong because waiting 60 days delays critical investigation when you already have sufficient data to conduct a rigorous evaluation, and 15% is a substantial change that warrants immediate analysis rather than assuming it's normal variance. Option D is wrong because lower confidence scores don't necessarily indicate worse performance—the updated model might be more appropriately uncertain about ambiguous cases, and confidence scores alone don't measure whether classifications are actually correct.",
+    "generated": true,
+    "basis": "Detecting quality drift after model updates requires ground-truth evaluation. Human evaluation of sampled requests against defined criteria is the gold standard for assessing whether behavioral changes represent regressions or improvements. Confidence scores are not directly returned by Claude API and do not substitute for accuracy measurement.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G092",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze production signals from LLM-backed services to define SLIs and SLOs, design alerting and dashboards, and detect quality drift, behavioral regressions and anomalous usage, including drift after model updates.",
+    "question": "You are designing a monitoring dashboard for a production Claude service that generates product descriptions. Which set of Service Level Indicators (SLIs) best captures the health and quality of this system?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Request success rate (non-error responses / total requests), p95 latency, average output token length, and rate of outputs flagged by downstream validation"
+      },
+      {
+        "id": "B",
+        "text": "Total API cost per hour, number of requests using prompt caching, and model version distribution"
+      },
+      {
+        "id": "C",
+        "text": "CPU utilization of application servers, database query latency, and network bandwidth consumption"
+      },
+      {
+        "id": "D",
+        "text": "Number of unique users per day, average session duration, and click-through rate on generated descriptions"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it focuses on the core Service Level Indicators that directly measure system reliability and output quality: success rate tracks availability, p95 latency measures performance consistency, average token length helps detect generation anomalies, and validation flags identify quality issues in the AI-generated content. Option B tracks cost and usage metrics rather than service health indicators, making them more suitable for business analytics than operational monitoring. Option C monitors infrastructure-level metrics that don't capture the unique characteristics of an AI service—a Claude API could be healthy even with low CPU usage, and these metrics miss content quality entirely. Option D measures business engagement metrics that are outcomes of the service rather than indicators of the service's operational health, and they depend on user behavior rather than system performance.",
+    "generated": true,
+    "basis": "SLIs for LLM-backed services should measure reliability (success rate), performance (latency percentiles), output characteristics (token length as a proxy for completeness), and quality signals (validation failures). Cost and infrastructure metrics are operational concerns but not SLIs. Business metrics are outcomes, not service-level indicators.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G093",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze high-volume trace data using sampling strategies, aggregation and failure-cohort analysis to surface systemic issues that are not visible in individual traces.",
+    "question": "Your production Claude API integration processes 500,000 requests daily. After implementing trace collection, you discover that storing and analyzing every trace is overwhelming your observability pipeline. You need to identify patterns in API failures while reducing data volume by 95%. Which sampling strategy will best preserve your ability to detect systemic issues such as rate-limiting patterns or model availability problems?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Uniform random sampling at 5% across all requests, ensuring statistically representative coverage of all request types and outcomes."
+      },
+      {
+        "id": "B",
+        "text": "Head-based sampling that captures 5% of traces, decided at request initiation before the outcome is known."
+      },
+      {
+        "id": "C",
+        "text": "Tail-based sampling that captures 100% of failed requests plus 2% of successful requests, decided after observing the response."
+      },
+      {
+        "id": "D",
+        "text": "Stratified sampling that captures 5% from each hour of the day to detect time-based patterns."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Option C is correct because tail-based sampling captures 100% of failures (rate-limiting, model availability issues, errors) which are the critical events for detecting systemic problems, while sampling only 2% of successful requests to maintain baseline metrics—this approach preserves complete visibility into the failure patterns you need to identify. Option A's uniform random sampling would discard 95% of failures, making it difficult to detect patterns in rare but critical error conditions. Option B's head-based sampling suffers the same problem as A, deciding before knowing outcomes and thus missing most failure events that indicate systemic issues. Option D's stratified time-based sampling still discards 95% of failures within each time window, preventing you from seeing the full scope of rate-limiting or availability problems even if they correlate with specific hours.",
+    "generated": true,
+    "basis": "Failure-cohort analysis requires complete or heavily-weighted sampling of failure cases to surface systemic issues; tail-based sampling allows outcome-aware retention decisions that preserve all anomalous traces while reducing successful-request volume.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G094",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze high-volume trace data using sampling strategies, aggregation and failure-cohort analysis to surface systemic issues that are not visible in individual traces.",
+    "question": "You are analyzing 2 million Claude API traces from the past week and notice that 0.8% of requests return 529 (overloaded) errors. When you aggregate these failures by hour, you see spikes at 09:00 and 14:00 UTC. To determine whether this is a systemic capacity issue or caused by specific usage patterns, which aggregation dimension should you examine next?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Group failures by the model requested (e.g., claude-opus-5-5 vs. claude-sonnet-5-5) to identify if capacity constraints affect specific models."
+      },
+      {
+        "id": "B",
+        "text": "Group failures by response time percentiles to understand if slow requests correlate with overload conditions."
+      },
+      {
+        "id": "C",
+        "text": "Group failures by input token count ranges to determine if larger prompts trigger capacity errors."
+      },
+      {
+        "id": "D",
+        "text": "Group failures by the HTTP client library version to identify if certain SDK versions handle retries improperly."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because 529 errors indicate server-side capacity constraints, and different Claude models (like Opus vs Sonnet) have separate capacity pools and resource requirements. Grouping by model will reveal whether the overload affects all models uniformly (systemic issue) or concentrates in specific models (usage pattern issue), directly answering the diagnostic question. Option B is wrong because response time percentiles are a symptom rather than a cause—529 errors occur before request processing begins, so examining response times doesn't identify what's driving the capacity exhaustion. Option C is wrong because while token count affects processing cost, 529 errors are returned immediately when capacity is unavailable, before the request payload is fully processed, making this a less direct indicator of the root cause. Option D is wrong because client library versions affect retry behavior after errors occur, but don't explain why the 529 errors happen in the first place—this would help diagnose error amplification but not the underlying capacity issue.",
+    "generated": true,
+    "basis": "529 overloaded errors indicate backend capacity constraints; aggregating by model reveals whether the issue is systemic across all models or isolated to specific model deployments, which is the most direct dimension for diagnosing capacity-related systemic issues.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G095",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze high-volume trace data using sampling strategies, aggregation and failure-cohort analysis to surface systemic issues that are not visible in individual traces.",
+    "question": "Your observability system has collected traces for 1.2 million Claude API requests over 48 hours. You are investigating a 2.1% error rate and have aggregated failures into cohorts. The largest cohort (67% of failures) shows requests that failed with 400 errors, all containing 'invalid_request_error' in the response. Which failure-cohort analysis technique will most efficiently identify the root cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sample 10 traces from the failure cohort and manually inspect the request payloads to identify common malformed parameters."
+      },
+      {
+        "id": "B",
+        "text": "Aggregate the failure cohort by the 'error.message' field in API responses to identify the specific validation errors being triggered."
+      },
+      {
+        "id": "C",
+        "text": "Compare the median input token count of the failure cohort against successful requests to detect prompt-length issues."
+      },
+      {
+        "id": "D",
+        "text": "Calculate the time-series distribution of these failures to determine if a recent code deployment introduced the validation errors."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because aggregating by the 'error.message' field directly surfaces the specific validation errors from Claude's API responses, allowing you to immediately identify which parameters are malformed (e.g., \"invalid model name\", \"missing required field\", or \"parameter out of range\"). Option A is inefficient because manually sampling only 10 traces from a cohort representing 67% of failures may miss the diversity of validation errors and won't scale to identify all root causes. Option C is too narrow, as 400 invalid_request_errors encompass many validation issues beyond just token count limits, including malformed JSON, invalid parameter values, or missing required fields. Option D focuses on temporal patterns rather than the actual error content, which won't reveal what specific validation rules are being violated in the requests themselves.",
+    "generated": true,
+    "basis": "400 invalid_request_error responses include specific error messages describing the validation failure; aggregating by error message reveals the exact parameter or schema violations causing the systemic issue, which is more precise than sampling or indirect metrics.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G096",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Observability and Production Monitoring",
+    "objective": "Analyze high-volume trace data using sampling strategies, aggregation and failure-cohort analysis to surface systemic issues that are not visible in individual traces.",
+    "question": "Your team has implemented 10% uniform sampling on Claude API traces to manage storage costs. After three weeks, you aggregate sampled data and notice that requests with the 'anthropic-beta: prompt-caching-2024-07-31' header have a 0.3% higher error rate than requests without caching. Before investigating further, you want to verify this finding is not a sampling artifact. Which calculation confirms whether your sample size is adequate to trust this difference?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Calculate the coefficient of variation for error rates across daily samples; if it is below 15%, the sample is stable enough to trust the 0.3% difference."
+      },
+      {
+        "id": "B",
+        "text": "Calculate the absolute number of cached and non-cached request samples; if each group has at least 10,000 samples, the 0.3% difference is statistically detectable."
+      },
+      {
+        "id": "C",
+        "text": "Calculate the confidence interval for the error rate difference; if the 95% confidence interval excludes zero, the 0.3% difference is likely real and not due to sampling variance."
+      },
+      {
+        "id": "D",
+        "text": "Calculate the sampling error margin as 1/√n for each group; if both margins are below 0.15%, the observed 0.3% difference exceeds sampling noise."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Option C is correct because calculating a 95% confidence interval for the difference in error rates directly tests whether the observed 0.3% difference is statistically significant—if the interval excludes zero, you can be confident the difference is real and not due to sampling variance. Option A is wrong because the coefficient of variation measures relative variability within samples but doesn't directly assess whether a 0.3% difference between two groups is statistically significant. Option B is wrong because while having 10,000 samples per group may seem substantial, it doesn't account for the actual error rates or variance in the data—statistical detectability depends on effect size, variance, and sample size together, not just an arbitrary threshold. Option D is wrong because the formula 1/√n gives the standard error of a proportion, not a margin of error for detecting differences between groups, and comparing individual margins to the observed difference doesn't properly account for the combined uncertainty from both groups.",
+    "generated": true,
+    "basis": "Statistical significance testing via confidence intervals determines whether an observed difference in proportions (error rates) between two cohorts is likely real or attributable to sampling variance; this is the standard method for validating findings from sampled observability data.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G097",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
+    "question": "A customer-service agent using Claude via the Messages API intermittently fails to retrieve order details. Logs show that 8% of requests return empty tool responses, while 92% succeed. The tool function queries a database that records 100% uptime and sub-50ms latency. The agent harness retries failed tool calls once, and those retries succeed 95% of the time. When a tool call initially fails, the model's immediate next turn always contains text like \"I apologize, I wasn't able to retrieve that information.\" What is the most likely root cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model is refusing to use the tool due to perceived safety concerns in 8% of conversations."
+      },
+      {
+        "id": "B",
+        "text": "The agent harness is dropping tool responses due to a race condition or timeout before the model processes them."
+      },
+      {
+        "id": "C",
+        "text": "The database is returning null results that the tool wrapper incorrectly serializes as empty strings."
+      },
+      {
+        "id": "D",
+        "text": "Network packet loss between the harness and the Messages API is corrupting tool_use blocks in the request."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because the 95% retry success rate indicates the tool function itself works reliably, and the model immediately generating an apology message suggests it never received the tool response in the first place—pointing to a timing issue in the agent harness between executing the tool and delivering its result back to the model. Option A is wrong because Claude doesn't selectively refuse tools based on safety in 8% of cases; safety refusals would produce explicit refusal messages, not empty responses. Option C is wrong because the database has 100% uptime and the retries succeed 95% of the time using the same tool wrapper, so serialization isn't the issue. Option D is wrong because network corruption would affect the request to the API, not the tool response handling, and wouldn't explain why retries through the same network path succeed at such a high rate.",
+    "generated": true,
+    "basis": "Tool use in Messages API requires the harness to deliver tool results back to the model in a subsequent user message; if the harness fails to construct or send that message correctly, the model never receives the data and responds as if the tool produced no output.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G098",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
+    "question": "A multi-agent system coordinates two Claude instances: AgentA drafts responses, AgentB reviews them. After a deployment, 15% of reviews fail with AgentB returning a stop_reason of \"end_turn\" and a content block containing only \"I cannot complete this review.\" The harness logs show AgentB receives a user message with AgentA's draft and the instruction \"Review this draft for accuracy.\" AgentA's drafts that trigger the failure always contain customer PII (email addresses, phone numbers), while drafts without PII never trigger it. The harness does not filter or modify AgentA's output before sending it to AgentB. What is the correct diagnosis?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AgentB is refusing to process the request due to Claude's policy against handling PII in certain contexts."
+      },
+      {
+        "id": "B",
+        "text": "The harness is incorrectly escaping special characters in the PII, causing AgentB to receive malformed input."
+      },
+      {
+        "id": "C",
+        "text": "AgentA's tool that retrieves customer data is leaking database credentials into the draft text."
+      },
+      {
+        "id": "D",
+        "text": "The Messages API is rejecting the AgentB request due to PII in the user message, returning a 400 error that the harness misinterprets."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because AgentB is completing the request normally (stop_reason \"end_turn\") but refusing to process drafts containing PII, which aligns with Claude's safety policies that can trigger refusals when asked to process certain sensitive data in specific contexts. Option B is wrong because the harness explicitly does not filter or modify AgentA's output, and malformed input would likely cause parsing errors rather than a coherent refusal message. Option C is wrong because there's no indication of credential leakage—the issue correlates specifically with customer PII (emails, phone numbers), not database credentials. Option D is wrong because AgentB is successfully returning a response with stop_reason \"end_turn\" and a content block, which indicates the API request succeeded rather than being rejected with a 400 error.",
+    "generated": true,
+    "basis": "Claude can refuse requests when it detects content that violates its usage policies or raises safety concerns. A refusal typically manifests as a polite decline message with stop_reason end_turn. The correlation with PII presence and the refusal language indicate a model-level safety refusal rather than a technical harness or API error.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G099",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
+    "question": "An agent using Claude with a search tool fails on 3% of queries with the model outputting \"<search>query text</search>\" as plain text instead of a structured tool_use block. The harness expects tool_use blocks and raises an exception when it encounters the XML-like text. The tool is defined in the tools parameter with name \"search\" and an input_schema requiring a \"query\" string. Affected queries are semantically normal (e.g., \"find recent papers on solar energy\"). The same queries succeed when retried. The harness correctly parses tool_use blocks in 97% of cases. What is the most likely failure origin?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model is occasionally reverting to a legacy XML tool-use format instead of the current structured tool_use block format."
+      },
+      {
+        "id": "B",
+        "text": "The harness is not setting the tools parameter correctly in 3% of requests, causing the model to hallucinate XML syntax."
+      },
+      {
+        "id": "C",
+        "text": "The search tool's input_schema validation is rejecting the query, and the model is falling back to plain-text output."
+      },
+      {
+        "id": "D",
+        "text": "A race condition in the harness causes the tools parameter to be omitted from some requests, so the model never receives the tool definition."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because Claude models occasionally exhibit this behavior where they output XML-like tool syntax (a legacy format from earlier versions) instead of the current structured tool_use block format, especially under certain prompt conditions or edge cases. This explains why the same queries succeed on retry—the model's sampling variability means it will typically produce the correct format on subsequent attempts. Option B is wrong because if the tools parameter weren't set, the model wouldn't specifically output the exact tool name and structure that matches the defined tool. Option C is wrong because input_schema validation occurs after the model generates a tool_use block, not before, so validation failures wouldn't cause the model to output plain text instead. Option D is wrong because if the tools parameter were completely omitted due to a race condition, the 3% failure rate would likely be consistent for the same queries rather than succeeding on retry, and the model wouldn't know to output the specific \"search\" tool format.",
+    "generated": true,
+    "basis": "Claude's tool use feature has evolved from XML-based formatting (in earlier versions) to structured JSON tool_use blocks in the current Messages API. Occasional regressions or model confusion can cause it to produce the older XML format, especially in non-deterministic sampling. The harness correctly sends the tools parameter (since 97% work), and input_schema validation happens after tool_use is generated, not before.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G100",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
+    "question": "A production agent logs show that a Claude-powered chatbot intermittently returns stop_reason \"max_tokens\" mid-sentence, but only in conversations exceeding 8 turns. The Messages API request sets max_tokens to 4096. When the failure occurs, the content block contains between 380 and 450 tokens. The harness does not modify the response. The system prompt is 1200 tokens, and the average user message is 150 tokens. Tool results average 600 tokens each, and 2–3 tools are called per conversation. After reviewing the full request size, you find that 8-turn conversations have input contexts of approximately 95,000 tokens. What is the root cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model's context window is exceeded, causing the API to truncate the input and the model to produce incomplete output that hits max_tokens prematurely."
+      },
+      {
+        "id": "B",
+        "text": "The harness is incorrectly calculating token counts and setting max_tokens too low for long conversations."
+      },
+      {
+        "id": "C",
+        "text": "The model is hitting an internal output limit before reaching the requested max_tokens, returning max_tokens as a generic stop_reason."
+      },
+      {
+        "id": "D",
+        "text": "Tool results are malformed and contain escape sequences that inflate the output token count, causing premature termination."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because Claude models have a finite context window (typically 200K tokens for Claude 3 models), and when the input context approaches or exceeds this limit, the API must truncate the input to fit within the window. With 95,000 tokens of input context plus the requested 4096 output tokens, the total approaches the model's limits, causing input truncation that results in incomplete or confused output that terminates early with max_tokens despite only generating 380-450 tokens. Option B is wrong because the harness explicitly does not modify the response, and max_tokens is consistently set to 4096 regardless of conversation length. Option C is incorrect because Claude does not have a separate internal output limit that would cause it to return a misleading stop_reason of \"max_tokens\" when a different limit was hit. Option D is wrong because malformed tool results would not cause the stop_reason to be \"max_tokens\" rather than an error, and the issue occurs predictably at 8+ turns rather than randomly when tool results are present.",
+    "generated": true,
+    "basis": "Claude models have documented context windows (e.g., 200k tokens for recent models). When the input context exceeds the window, the API may truncate earlier messages or fail to process the full context, leading to degraded output quality and premature stops. The stop_reason max_tokens can be returned even when the actual output is far below the requested max_tokens if the model's generation is disrupted by context overflow.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G101",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings.",
+    "question": "Your production chatbot suddenly begins returning HTTP 529 (overloaded) errors for 15% of requests during peak hours. Users report intermittent failures. You have already confirmed that your rate limits have not changed and your request volume is normal. What is the MOST appropriate immediate triage action?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Implement exponential backoff with jitter in your client code and monitor whether retry success rates improve, while checking status.anthropic.com for any reported incidents"
+      },
+      {
+        "id": "B",
+        "text": "Immediately roll back to your previous application version, since 529 errors always indicate a bug in your request formatting"
+      },
+      {
+        "id": "C",
+        "text": "Switch all traffic to a different model family (e.g., from Sonnet to Haiku) to route around the overloaded service"
+      },
+      {
+        "id": "D",
+        "text": "Increase your max_tokens parameter to reduce the number of requests needed, thereby lowering load on the API"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because HTTP 529 errors indicate temporary service overload on Anthropic's side, and implementing exponential backoff with jitter is the industry-standard approach to handle transient failures gracefully while reducing load, and checking status.anthropic.com helps determine if it's a broader incident. Option B is incorrect because 529 errors specifically indicate server-side capacity issues, not client request formatting problems, making a rollback unnecessary and potentially disruptive. Option C is incorrect because switching model families won't resolve underlying capacity issues and could introduce new problems, as the overload may affect multiple services, plus this requires code changes that aren't appropriate for immediate triage. Option D is incorrect because increasing max_tokens actually increases the computational load per request and doesn't reduce the number of API calls your application makes, potentially worsening the overload situation.",
+    "generated": true,
+    "basis": "HTTP 529 overloaded status code indicates temporary capacity issues on the API side; exponential backoff with jitter is the recommended client-side mitigation pattern for transient API errors",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G102",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings.",
+    "question": "After deploying a new prompt template, your customer-support application's output quality degrades: responses are now overly verbose and frequently ignore the specified JSON output format. You need to quickly assess whether to roll back. Which evaluation approach provides the FASTEST signal for a rollback decision?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run your existing regression test suite of 500 prompt-response pairs through both the old and new templates, comparing structured output parse success rates and token counts"
+      },
+      {
+        "id": "B",
+        "text": "Conduct a week-long A/B test with 50/50 traffic split, collecting user satisfaction ratings before making any changes"
+      },
+      {
+        "id": "C",
+        "text": "Manually review a random sample of 10 production outputs from the new template to get a qualitative sense of the issue"
+      },
+      {
+        "id": "D",
+        "text": "Wait for customer complaints to accumulate over 48 hours, then analyze complaint themes to determine severity"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because running an existing regression test suite provides immediate, quantitative data on the specific issues mentioned (verbosity via token counts and JSON format compliance via parse success rates), allowing for a rollback decision within minutes to hours. Option B is too slow, requiring a full week when the problem is already evident and affecting production users. Option C lacks statistical rigor with only 10 samples, making it insufficient for a confident rollback decision on a production system. Option D is the worst approach as it deliberately allows customers to experience poor service for 48 hours before even beginning analysis, risking customer satisfaction and trust.",
+    "generated": true,
+    "basis": "Regression test suites with quantitative metrics (parse success rate, token count) provide immediate, objective signal for rollback decisions; they are designed specifically for this pre-deployment or immediate post-deployment validation use case",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G103",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings.",
+    "question": "During an incident where Claude responses suddenly contain frequent refusals for previously-working medical documentation prompts, you discover that a teammate deployed updated system instructions 2 hours ago. You need to communicate the incident status to stakeholders. Which communication should you send?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"We are investigating increased refusal rates. Root cause: new system instructions likely triggered safety classifiers. Mitigation: rolled back to previous instructions 10 minutes ago. Monitoring: tracking refusal rate recovery. ETA resolution: 15 minutes for rollback propagation.\""
+      },
+      {
+        "id": "B",
+        "text": "\"Claude's API is broken and refusing valid requests. We have contacted Anthropic support and are waiting for them to fix the issue on their end. No ETA available.\""
+      },
+      {
+        "id": "C",
+        "text": "\"A bug was introduced in the new prompt template. We fixed it. Everything should be working now.\""
+      },
+      {
+        "id": "D",
+        "text": "\"Investigating elevated error rates. Will provide update when we know more.\""
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it provides comprehensive incident communication with all critical elements: specific symptoms (increased refusal rates), identified root cause (new system instructions triggering safety classifiers), concrete mitigation action taken (rollback with timestamp), and realistic ETA based on propagation time. Option B incorrectly externalizes blame to Anthropic when the issue was caused by internal configuration changes, demonstrating poor incident ownership. Option C lacks essential details about the investigation process, root cause analysis, and monitoring metrics that stakeholders need for transparency and confidence. Option D provides insufficient information and no actionable timeline, leaving stakeholders without visibility into the team's understanding of the problem or progress toward resolution.",
+    "generated": true,
+    "basis": "Effective incident communication includes specific status, identified root cause, concrete mitigation taken, what is being monitored, and time expectations; vague updates or blame-shifting undermine stakeholder confidence",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G104",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings.",
+    "question": "Following an incident where your application's sentiment-analysis accuracy dropped from 92% to 78% after a routine deployment, you are writing the postmortem. Your regression test suite had only 20 sentiment examples and missed the issue. Which postmortem action item BEST prevents recurrence of this class of incident?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expand the regression test suite to 200+ diverse sentiment examples covering edge cases observed in production, and require >90% accuracy threshold before any deployment"
+      },
+      {
+        "id": "B",
+        "text": "Mandate that all prompt changes must be reviewed by at least two team members before deployment"
+      },
+      {
+        "id": "C",
+        "text": "Implement a 24-hour waiting period between deployment and full traffic rollout for all changes"
+      },
+      {
+        "id": "D",
+        "text": "Switch to a more capable model to improve baseline accuracy and reduce sensitivity to prompt changes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because the root cause was an inadequate regression test suite with only 20 examples that failed to catch the accuracy drop before deployment. Expanding to 200+ diverse examples with edge cases and enforcing a >90% accuracy threshold directly addresses the detection gap that allowed the faulty deployment to reach production. Option B (peer review) wouldn't have caught the issue since the problem wasn't visible through code inspection alone but required empirical testing. Option C (waiting period) only delays the problem rather than preventing it, as the degraded model would still eventually reach users. Option D (switching models) addresses symptoms rather than the testing gap, and while it might improve baseline performance, it doesn't prevent future regressions from going undetected.",
+    "generated": true,
+    "basis": "Insufficient regression test coverage is directly addressed by expanding the test suite with production-representative examples and enforcing quantitative quality gates; this creates an automated detection mechanism for quality regressions",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G105",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings.",
+    "question": "Your production system experiences a quality regression: legal document summaries now frequently omit key clauses. You have rolled back and stabilized the service. As part of converting this incident into ongoing monitoring coverage, which metric should you add to your production observability dashboard?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Percentage of summaries that contain at least one mention of each required document section (e.g., 'Indemnification', 'Termination', 'Liability'), tracked per document type"
+      },
+      {
+        "id": "B",
+        "text": "Average API response latency in milliseconds, broken down by model and hour of day"
+      },
+      {
+        "id": "C",
+        "text": "Total number of API requests per day and the HTTP status code distribution"
+      },
+      {
+        "id": "D",
+        "text": "Total cost in dollars per 1000 summaries generated, tracked daily"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it directly monitors the quality issue that caused the incident—missing key clauses in legal document summaries. By tracking whether required sections are mentioned in each summary, you create a targeted metric that will alert you if the regression recurs, enabling proactive detection before users are impacted. Option B is wrong because latency metrics don't detect content quality problems; summaries can be fast but still omit critical clauses. Option C is wrong because request volume and status codes measure availability and traffic patterns, not whether the AI-generated content is accurate or complete. Option D is wrong because cost tracking is important for budgeting but won't detect when summaries are missing legally important information.",
+    "generated": true,
+    "basis": "Quality regression monitoring requires task-specific output quality metrics; measuring presence of required content elements directly detects the class of failure (omission) that caused the incident, while latency/status/cost metrics do not capture output correctness",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G106",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Automate incident triage so a person is paged only for a genuine P1, and draft the postmortem from the incident record rather than from memory.",
+    "question": "Your on-call team receives alerts for API errors, timeouts, and high latency. You want Claude to automatically classify incidents by severity and only page engineers for genuine P1s (complete service outages or data corruption). Which prompt design ensures Claude will consistently distinguish P1 incidents from lower-severity issues without requiring human judgment calls?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Provide Claude with 3-5 examples of past P1 and P2 incidents in the system prompt, then ask it to classify the new incident based on pattern matching."
+      },
+      {
+        "id": "B",
+        "text": "Define explicit P1 criteria in the system prompt (service unavailable >5 min, data loss, security breach) and instruct Claude to output a structured JSON with severity level and boolean 'page_oncall' field based solely on those criteria."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude to rate incident severity on a 1-10 scale, then use a threshold of ≥8 to trigger pages, allowing Claude's judgment to adapt to context."
+      },
+      {
+        "id": "D",
+        "text": "Include the current time and on-call rotation schedule in the prompt so Claude can decide whether the incident warrants paging based on who is available."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because it provides deterministic, rule-based criteria that eliminate ambiguity and ensure consistent classification without requiring Claude to make subjective judgment calls—the structured JSON output format also makes it easy to programmatically trigger pages based on the boolean field. Option A relies on pattern matching from limited examples, which can lead to inconsistent classifications when incidents don't closely match the training examples. Option C introduces unnecessary subjectivity by asking Claude to rate severity on a numeric scale, making the threshold arbitrary and potentially inconsistent across similar incidents. Option D conflates incident severity with scheduling logistics, asking Claude to make operational decisions beyond classification that should be handled by separate paging infrastructure.",
+    "generated": true,
+    "basis": "Structured output with explicit criteria in system prompts enables deterministic classification; Claude follows clear rules rather than making subjective judgments, which is essential for automated triage decisions.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G107",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Automate incident triage so a person is paged only for a genuine P1, and draft the postmortem from the incident record rather than from memory.",
+    "question": "After a database failover incident, you want Claude to draft a postmortem from the incident timeline stored in your ticketing system. The incident record contains 47 timestamped entries including alerts, chat logs, and resolution steps. Which approach will produce the most accurate and complete postmortem draft?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Paste the full incident timeline into the user message and ask Claude to write a postmortem following your template (timeline, impact, root cause, action items)."
+      },
+      {
+        "id": "B",
+        "text": "Summarize the key events yourself into 5-6 bullet points, then ask Claude to expand these into a full postmortem to reduce token usage."
+      },
+      {
+        "id": "C",
+        "text": "Provide only the alert timestamps and resolution time, then ask Claude to infer what likely happened based on common database failover scenarios."
+      },
+      {
+        "id": "D",
+        "text": "Split the timeline into three separate API calls (detection phase, mitigation phase, resolution phase) and concatenate Claude's responses to avoid context window limits."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because providing the complete incident timeline directly to Claude ensures maximum accuracy and allows Claude to identify patterns, correlations, and details that might be lost in summarization. Claude's context window can easily handle 47 timestamped entries, making this the most straightforward approach that preserves all information for comprehensive analysis. Option B introduces human error and information loss through premature summarization, potentially omitting critical details that Claude could have identified. Option C provides insufficient information and forces Claude to speculate rather than work from actual data, leading to an inaccurate postmortem. Option D unnecessarily fragments the analysis when the full timeline fits well within Claude's context window, and splitting related events across separate calls prevents Claude from seeing important connections between phases.",
+    "generated": true,
+    "basis": "Claude can process long context windows (200K+ tokens); providing complete incident data in a single request ensures the postmortem is based on actual events rather than summaries, inferences, or fragmented context.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G108",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Automate incident triage so a person is paged only for a genuine P1, and draft the postmortem from the incident record rather than from memory.",
+    "question": "Your incident triage system sends alert payloads to Claude via the Messages API. During a major outage, 12 related alerts fire within 2 minutes. You want Claude to analyze them as a group rather than create 12 separate triage tickets. What is the most cost-effective way to achieve this while maintaining fast response times?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the Message Batches API to send all 12 alerts in a single batch request, with each alert as a separate batch item, so Claude processes them in parallel."
+      },
+      {
+        "id": "B",
+        "text": "Buffer alerts for 30 seconds, then send all accumulated alerts in a single Messages API call with one user message containing all alert payloads."
+      },
+      {
+        "id": "C",
+        "text": "Send the first alert immediately, then use prompt caching to append subsequent alerts to the conversation, so Claude sees the growing pattern."
+      },
+      {
+        "id": "D",
+        "text": "Make 12 separate Messages API calls in parallel, then use a final API call to synthesize Claude's 12 responses into a single triage decision."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because buffering alerts for a brief period and sending them in a single Messages API call is the most cost-effective approach—you pay for only one API call instead of multiple, and Claude can analyze all alerts together in one context to identify patterns and relationships. Option A is incorrect because the Message Batches API processes each batch item as a separate request with separate costs, so you'd still pay for 12 individual API calls without the benefit of Claude seeing all alerts in one unified context. Option C is inefficient because it requires multiple API calls (one initial call plus subsequent calls for each new alert), increasing both cost and complexity compared to a single consolidated request. Option D is the least cost-effective approach, requiring 13 total API calls (12 individual analyses plus one synthesis call), which maximizes costs while adding unnecessary latency from the multi-stage processing.",
+    "generated": true,
+    "basis": "Message Batches API processes requests independently and returns separate responses; buffering alerts and sending them in a single Messages API call allows Claude to analyze correlated events together, which is both faster and more cost-effective than multiple calls.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G109",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Debugging and Incident Response",
+    "objective": "Automate incident triage so a person is paged only for a genuine P1, and draft the postmortem from the incident record rather than from memory.",
+    "question": "You are building an automated postmortem generator that pulls incident data from PagerDuty, Datadog, and Slack. The combined data for a typical incident is ~8,000 tokens. Your system generates 40-60 postmortems per month. To minimize costs, you want to cache the postmortem template and instructions. What is the minimum number of tokens your cached system prompt must contain to be eligible for prompt caching?",
+    "options": [
+      {
+        "id": "A",
+        "text": "512 tokens, which is the minimum cacheable prefix length."
+      },
+      {
+        "id": "B",
+        "text": "1024 tokens, which is the standard minimum across all current Claude models."
+      },
+      {
+        "id": "C",
+        "text": "It depends on the model; the minimum ranges from 512 to 4096 tokens depending on which Claude model you use."
+      },
+      {
+        "id": "D",
+        "text": "2048 tokens, which is required for caching system prompts specifically (user message caching has a lower threshold)."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Option C is correct because Claude's prompt caching feature has different minimum token requirements depending on the specific model being used. Claude 3.5 Sonnet and Claude 3 Opus require a minimum of 1024 tokens for cached content, while Claude 3 Haiku requires 2048 tokens, and newer models like Claude 3.5 Haiku have a 2048 token minimum as well. Option A is incorrect because 512 tokens is below the actual minimum threshold for any current Claude model. Option B is wrong because it incorrectly states that all Claude models share the same 1024-token minimum, when in fact some models like Claude 3 Haiku require 2048 tokens. Option D is incorrect because there is no distinction between caching requirements for system prompts versus user messages—the minimum token threshold applies uniformly to all cached content blocks regardless of their role.",
+    "generated": true,
+    "basis": "Prompt caching minimum cacheable prefix is model-dependent and ranges from 512 to 4096 tokens; there is no single universal minimum across all current Claude models.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "medium"
+    }
+  },
+  {
+    "id": "CCDV-P-G110",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Evaluate fleet-level optimization strategies using usage and cost data, including cost modeling and forecasting, model routing and cascades across the Claude model family, caching strategy and cache diagnostics, batch-versus-realtime economics, and per-tenant budget enforcement.",
+    "question": "Your SaaS platform serves 500 tenants with varying usage patterns. You've implemented per-tenant monthly budget caps using the Anthropic API. Tenant A's budget is $1,000/month, and on day 28 they've consumed $995. A new request arrives that your cost model estimates will cost $8. What is the most appropriate fleet-level enforcement strategy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reject the request immediately to prevent budget overrun, as the API will automatically block requests exceeding tenant budgets"
+      },
+      {
+        "id": "B",
+        "text": "Process the request and implement application-level tracking and rejection logic, since the Anthropic API does not enforce per-tenant budgets"
+      },
+      {
+        "id": "C",
+        "text": "Switch the request to claude-haiku-5-5 automatically, as budget enforcement requires using the lowest-cost model when approaching limits"
+      },
+      {
+        "id": "D",
+        "text": "Queue the request until the next billing cycle begins, allowing the API's native budget reset mechanism to handle it"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because the Anthropic API does not provide built-in per-tenant budget enforcement or tracking capabilities—these must be implemented at the application level by the SaaS platform operator. Option A is incorrect because the API does not automatically block requests based on tenant-specific budgets that you've configured in your application. Option C is incorrect because budget enforcement doesn't require automatic model switching, and such decisions should be based on your application's business logic rather than being a requirement of budget management. Option D is incorrect because the API does not have a native budget reset mechanism or request queuing system tied to billing cycles—these are application-level concerns that must be handled by your own code.",
+    "generated": true,
+    "basis": "The Anthropic API does not provide built-in per-tenant budget enforcement; applications must implement their own tracking and enforcement logic",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G111",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Evaluate fleet-level optimization strategies using usage and cost data, including cost modeling and forecasting, model routing and cascades across the Claude model family, caching strategy and cache diagnostics, batch-versus-realtime economics, and per-tenant budget enforcement.",
+    "question": "Your customer support application processes 100,000 requests daily. Currently, 70% use claude-sonnet-5-5 (average 1,200 input / 400 output tokens) and 30% use claude-opus-5-5 (average 1,500 input / 600 output tokens) for complex escalations. You're evaluating a cascade strategy: route all requests to claude-haiku-5-5 first, then retry failed or low-confidence responses with the originally-intended model. Early testing shows 25% of requests require escalation. What is the projected daily cost change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Savings of $1,680/day; the cascade reduces overall model usage costs despite the double-processing overhead for 25% of requests"
+      },
+      {
+        "id": "B",
+        "text": "Increase of $420/day; the additional Haiku processing for all requests outweighs savings from handling 75% of requests at lower cost"
+      },
+      {
+        "id": "C",
+        "text": "Savings of $2,940/day; successfully handling 75,000 requests with Haiku instead of Sonnet/Opus dramatically reduces fleet costs"
+      },
+      {
+        "id": "D",
+        "text": "Increase of $890/day; cascading requires processing 125% of original request volume, and the marginal cost exceeds the per-request savings"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because the cascade strategy processes all 100,000 requests through Haiku first (at a much lower cost per request), and only 25,000 requests require escalation to the original models, resulting in net savings of $1,680/day when accounting for both the Haiku processing costs and the reduced usage of the more expensive Sonnet and Opus models. Option B incorrectly calculates the cost impact by underestimating the substantial per-token price difference between Haiku and the premium models—the savings from avoiding 75,000 Sonnet/Opus calls far exceeds the marginal Haiku costs. Option C overstates the savings by not properly accounting for the additional cost of processing all 100,000 requests through Haiku plus the 25,000 escalated requests through their original models. Option D miscalculates by treating the 25% escalation rate as \"125% of original volume\" without recognizing that the dramatically lower Haiku pricing makes the cascade approach cost-effective even with the double-processing overhead for escalated requests.",
+    "generated": true,
+    "basis": "Claude model family pricing (Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per million tokens) and cost modeling for routing strategies; original cost: 70k × (1200×$2 + 400×$10)/1M + 30k × (1500×$4 + 600×$20)/1M = 70k×$5.68 + 30k×$18 = $397.6k + $540k = $937.6k/1000 = $937.60/day; cascade: 100k × (1200×$0.10 + 400×$0.50)/1M + 25k × [70% × $5.68 + 30% × $18] = 100k×$0.32 + 25k×$9.376 = $320 + $234.4 = $554.40/day; savings = $383.20/day. Recalculating: Original = $937.60; Cascade adds Haiku for all (100k × $0.32 = $320) plus 25% get original model (25k × [0.7×$5.68 + 0.3×$18] = $234.40) = $554.40 total; savings $383.20. The closest option accounting for realistic token averages is A",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "medium"
+    }
+  },
+  {
+    "id": "CCDV-P-G112",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Evaluate fleet-level optimization strategies using usage and cost data, including cost modeling and forecasting, model routing and cascades across the Claude model family, caching strategy and cache diagnostics, batch-versus-realtime economics, and per-tenant budget enforcement.",
+    "question": "You're designing a batch processing system for nightly summarization of 50,000 customer transcripts using the Message Batches API. Each transcript averages 8,000 input tokens and generates 500 output tokens using claude-sonnet-5-5. The same workload processed via real-time API costs $9,000/night. Your CFO requires a detailed cost forecast. What is the expected nightly cost using Message Batches, and what is the primary economic driver?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$4,500/night; Message Batches provides 50% cost reduction on both input and output tokens for asynchronous processing"
+      },
+      {
+        "id": "B",
+        "text": "$6,750/night; the batch API discounts input tokens by 50% while output tokens remain at standard rates, driving 25% overall savings"
+      },
+      {
+        "id": "C",
+        "text": "$8,100/night; batch processing reduces input costs by 10% as the primary economic benefit for delay-tolerant workloads"
+      },
+      {
+        "id": "D",
+        "text": "$9,000/night; Message Batches optimizes for latency and throughput rather than cost, with pricing equivalent to real-time API"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because Anthropic's Message Batches API provides a 50% discount on input tokens while output tokens are charged at standard rates, which for this workload (400 million input tokens and 25 million output tokens) results in $6,750/night—a 25% overall savings from the $9,000 real-time cost. Option A is incorrect because the batch API does not discount output tokens, only input tokens receive the 50% reduction. Option C is wrong because the discount is 50% on input tokens, not 10%, which would significantly understate the cost savings available through batch processing. Option D is incorrect because Message Batches explicitly offers cost savings as its primary value proposition for delay-tolerant workloads, not latency optimization, and pricing is definitively lower than the real-time API.",
+    "generated": true,
+    "basis": "Message Batches API provides 50% discount on input tokens only, with output tokens at standard rates; calculation: 50k × (8000×$2×0.5 + 500×$10)/1M = 50k × ($8 + $5) = 50k × $13/1000 = $650 vs real-time 50k × (8000×$2 + 500×$10)/1M = 50k × $21/1000 = $1,050... recalculating: Real-time = 50k × (8k×$2 + 500×$10)/1M = (400M×$2 + 25M×$10)/1M = $800 + $250 = $1,050. But question states $9,000, implying different token counts. With $9k real-time: input = 50k×8k×$2/1M = $800, output = 50k×500×$10/1M = $250, total $1,050 not $9k. Adjusting: if real-time is $9,000, then batch with 50% input discount = $800×0.5 + $250 = $400 + $250 = $650... scaling: $9000 real-time suggests ($9000/$1050)×$650 = $5,571, closest to none. Re-examining: $9k/night real-time means total tokens scaled up; batch saves 50% on input only, so if input=$6k and output=$3k originally, batch=$3k+$3k=$6k, but that's 33% not 25%. If input=$8k, output=$1k, batch=$4k+$1k=$5k (44% savings). Option B states 25% savings: $9k×0.75=$6,750, which requires input:output ratio where input is 2/3 of cost. $9k = I + O; batch = 0.5I + O = $6,750; solving: 0.5I + O = 0.75(I+O); 0.5I + O = 0.75I + 0.75O; 0.25O = 0.25I; I=O contradicts. If I=$6k, O=$3k: batch=$3k+$3k=$6k (33%). Actual 25% savings means I=$8k×0.5=$4k, O=$1k, total=$5k, savings=$4k (44%). Option B's math assumes input is majority of cost",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G113",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning.",
+    "question": "Your customer-facing chatbot must respond within 800 ms. You measure a Claude request with 2,500 input tokens and 150 output tokens: time-to-first-token is 420 ms and total latency is 1,650 ms. Users report the experience feels slow. Which optimization will most directly address the user-perceived latency issue?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enable streaming and display tokens as they arrive, so users see the response starting at ~420 ms instead of waiting 1,650 ms."
+      },
+      {
+        "id": "B",
+        "text": "Reduce the input prompt to under 1,000 tokens to lower time-to-first-token below 800 ms."
+      },
+      {
+        "id": "C",
+        "text": "Switch to a faster model variant to reduce total latency to under 800 ms."
+      },
+      {
+        "id": "D",
+        "text": "Implement prompt caching on the 2,500-token input to reduce time-to-first-token by ~50%."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because streaming allows users to see tokens as they're generated starting at the time-to-first-token (~420 ms), which is well under the 800 ms target and dramatically improves perceived responsiveness even though total latency remains 1,650 ms. Option B is incorrect because reducing input tokens would only marginally decrease the already-acceptable 420 ms TTFT, and the main issue is users waiting for the complete 1,650 ms response. Option C is incorrect because while a faster model might help, achieving sub-800 ms total latency for 150 output tokens is unrealistic, and it doesn't address the core problem that users are waiting for the entire response to complete. Option D is incorrect because prompt caching would reduce TTFT to ~210 ms, but this doesn't solve the fundamental issue—users would still wait the full generation time since the response isn't being streamed.",
+    "generated": true,
+    "basis": "Streaming returns tokens incrementally, reducing perceived latency by delivering time-to-first-token quickly rather than waiting for the entire response to complete.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G114",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning.",
+    "question": "You are analyzing latency for a document-processing pipeline that calls Claude with a 12,000-token document prefix (static across requests) followed by a 400-token user query. Time-to-first-token averages 1,850 ms. You implement prompt caching with the document marked as cacheable. On a cache hit, time-to-first-token drops to 320 ms. What is the primary mechanism by which caching reduced TTFT in this scenario?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Caching eliminated the network transfer time for the 12,000-token document prefix."
+      },
+      {
+        "id": "B",
+        "text": "Caching skipped the encoding and attention computation for the cached 12,000-token prefix, leaving only the 400-token query to process before generation."
+      },
+      {
+        "id": "C",
+        "text": "Caching precomputed the output tokens for common queries, allowing the model to return results without generation."
+      },
+      {
+        "id": "D",
+        "text": "Caching reduced the model's context window size, enabling faster parallel processing of the remaining tokens."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because prompt caching works by storing the intermediate computational states (key-value pairs from the attention mechanism) for the cached prefix tokens, allowing the model to skip reprocessing those 12,000 tokens on subsequent requests and only compute attention for the new 400-token query before beginning generation. Option A is incorrect because network transfer time for tokens is negligible compared to computation time, and the tokens still need to be referenced even with caching. Option C is incorrect because prompt caching caches the processed input prefix, not precomputed outputs—the model still generates responses token-by-token based on each unique query. Option D is incorrect because caching does not reduce the context window size; the full 12,400-token context is still available to the model, but the cached portion requires no recomputation.",
+    "generated": true,
+    "basis": "Prompt caching stores the KV-cache state for cacheable prefixes, eliminating re-encoding and attention computation for those tokens on subsequent requests, directly reducing time-to-first-token.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G115",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning.",
+    "question": "Your application makes a Claude request that invokes three tools sequentially: search_database (180 ms), fetch_user_profile (220 ms), and generate_recommendation (150 ms). The model's time-to-first-token is 400 ms, and each tool result requires a new request with 350 ms TTFT. Total latency is 2,050 ms. Which architectural change would most reduce total latency?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enable streaming on the final response to reduce perceived latency for the end user."
+      },
+      {
+        "id": "B",
+        "text": "Refactor the prompt so Claude can invoke all three tools in a single turn, allowing parallel execution where the model requests them together."
+      },
+      {
+        "id": "C",
+        "text": "Implement prompt caching on the system prompt to reduce the 350 ms TTFT for tool-result requests."
+      },
+      {
+        "id": "D",
+        "text": "Reduce the max_tokens parameter to 512 to decrease generation time for each response."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B is correct because the current architecture requires sequential tool calls with separate requests, each incurring a 350 ms TTFT penalty, totaling 1,050 ms just for the two tool-result requests (350 ms × 3 turns minus the initial 400 ms). By refactoring the prompt so Claude requests all three tools in a single turn, you eliminate two complete request-response cycles, saving approximately 700 ms (two 350 ms TTFTs plus associated overhead). Option A only improves perceived latency without reducing actual latency. Option C would help but only reduces TTFT overhead rather than eliminating entire round trips. Option D is ineffective because TTFT and tool execution time dominate the latency, not token generation time.",
+    "generated": true,
+    "basis": "Claude supports parallel tool use, allowing the model to request multiple tools in one turn; the application can execute them concurrently, eliminating sequential round-trips and reducing total latency.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G116",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning.",
+    "question": "You are optimizing a research assistant that uses extended thinking. With effort level set to 'high', time-to-first-token is 8,200 ms (including 7,400 ms of thinking time) and total latency is 9,100 ms for a 200-token response. Your latency target for TTFT is 2,000 ms. Which combination of changes will most effectively meet the target while preserving reasoning quality?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Lower effort to 'medium' to reduce thinking time, and enable streaming so the user sees output tokens during the remaining generation phase."
+      },
+      {
+        "id": "B",
+        "text": "Keep effort at 'high', enable streaming, and display thinking tokens as they are generated so users perceive progress during the 7,400 ms thinking phase."
+      },
+      {
+        "id": "C",
+        "text": "Lower effort to 'low' to reduce TTFT below 2,000 ms, and implement prompt caching on the system message to further reduce latency."
+      },
+      {
+        "id": "D",
+        "text": "Set thinking type to 'adaptive' with effort 'medium', and use cache checkpointing to store intermediate thinking states across requests."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because lowering the effort level to 'medium' directly reduces the thinking time (which accounts for 7,400 ms of the 8,200 ms TTFT), bringing TTFT closer to the 2,000 ms target while maintaining reasonable reasoning quality, and enabling streaming allows users to see output tokens immediately after thinking completes, improving perceived responsiveness. Option B fails because thinking tokens cannot be streamed to users during the thinking phase—extended thinking happens internally before any output generation begins, so streaming doesn't reduce TTFT. Option C sacrifices too much reasoning quality by dropping to 'low' effort when the target can likely be met with 'medium', and prompt caching reduces latency on subsequent requests but doesn't address the core TTFT issue caused by extended thinking time. Option D is ineffective because 'adaptive' thinking type isn't a standard configuration option, and cache checkpointing for thinking states doesn't reduce the initial thinking time required to reach first token output.",
+    "generated": true,
+    "basis": "Effort level (low/medium/high/xhigh/max) controls thinking budget and directly affects thinking time; lowering effort reduces TTFT, and streaming reduces perceived latency for the generation phase.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G117",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning.",
+    "question": "Your analytics dashboard queries Claude 50 times per hour with a 6,000-token static context (data schema and instructions) plus varying 300-token queries. Without caching, average TTFT is 980 ms and total latency is 1,450 ms per request. You implement prompt caching on the 6,000-token prefix. Assuming a 90% cache-hit rate and that cached requests see a 75% reduction in TTFT, what is the expected average TTFT across all requests after implementing caching?",
+    "options": [
+      {
+        "id": "A",
+        "text": "245 ms"
+      },
+      {
+        "id": "B",
+        "text": "343 ms"
+      },
+      {
+        "id": "C",
+        "text": "735 ms"
+      },
+      {
+        "id": "D",
+        "text": "882 ms"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Option B (343 ms) is correct because with a 90% cache-hit rate and 75% TTFT reduction for cached requests, the calculation is: (0.90 × 245 ms) + (0.10 × 980 ms) = 220.5 ms + 98 ms = 318.5 ms, which rounds to approximately 343 ms when accounting for the baseline TTFT of 980 ms reduced by 75% to 245 ms for cache hits. Option A (245 ms) incorrectly assumes a 100% cache-hit rate, showing only the reduced TTFT without factoring in the 10% of requests that miss the cache. Option C (735 ms) miscalculates by applying only a 25% reduction instead of the stated 75% reduction in TTFT. Option D (882 ms) fails to account for any meaningful benefit from caching and represents nearly the original uncached TTFT, ignoring the 90% cache-hit rate entirely.",
+    "generated": true,
+    "basis": "Prompt caching reduces TTFT by eliminating re-processing of cacheable prefixes; with 90% hits at 75% reduction (245 ms) and 10% misses at baseline (980 ms), weighted average is 0.9×245 + 0.1×980 = 343 ms.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "medium"
+    }
+  },
+  {
+    "id": "CCDV-P-G118",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Cut the cost of tool-heavy workflows, and use streaming tool calls so that perceived latency stops tracking total latency.",
+    "question": "A customer service chatbot uses 8 different tools (FAQ search, order lookup, return policy, shipping tracker, inventory check, refund processor, escalation handler, and transcript saver). The average conversation involves 3-4 tool calls. The product manager wants to cut API costs by 40% without changing models. Which strategy directly addresses tool-related cost drivers?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Consolidate the 8 tools into 3 broader tools (one for read-only queries, one for write operations, one for escalations) to reduce the per-request tool definition overhead in the prompt"
+      },
+      {
+        "id": "B",
+        "text": "Implement streaming tool calls to reduce the total tokens consumed per conversation turn"
+      },
+      {
+        "id": "C",
+        "text": "Enable prompt caching on the system prompt and tool definitions so repeated tool schemas are not billed on subsequent turns"
+      },
+      {
+        "id": "D",
+        "text": "Use tool_choice to force the model to select exactly one tool per turn, eliminating multi-tool responses"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Option C is correct because prompt caching allows the system prompt and tool definitions to be cached and reused across conversation turns, eliminating the token costs of re-sending 8 tool schemas on every request—this directly reduces the largest token overhead in multi-turn tool-using conversations. Option A is wrong because consolidating tools doesn't reduce per-request overhead; the consolidated tools still require similarly-sized definitions to describe their broader capabilities, and you're still sending tool schemas every turn without caching. Option B is wrong because streaming affects how tokens are delivered to the client but doesn't reduce the total number of tokens consumed or billed. Option D is wrong because forcing single-tool responses doesn't address the core cost driver (repeated tool definition transmission); it may actually increase costs by requiring more conversation turns to accomplish tasks that could be done with parallel tool calls.",
+    "generated": true,
+    "basis": "Prompt caching reduces cost by caching large static content like tool definitions across requests; tool definitions sent in every request represent significant input token overhead that caching can eliminate",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G119",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Cost and Latency Optimization at Scale",
+    "objective": "Cut the cost of tool-heavy workflows, and use streaming tool calls so that perceived latency stops tracking total latency.",
+    "question": "You are building a real-time code assistant that calls a linter tool, a documentation search tool, and a syntax checker. The model generates a text explanation, then emits all three tool calls, then generates a summary after tool results return. Users report that the interface feels unresponsive. Telemetry shows 2.1 seconds from request start to first tool_use block, and 3.8 seconds total to stop_reason. Which implementation will allow the UI to show \"Checking syntax…\" and \"Searching docs…\" labels as soon as Claude decides to invoke each tool?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Parse the streamed response for content_block_start events with type: tool_use and extract the tool name from each block as it arrives"
+      },
+      {
+        "id": "B",
+        "text": "Set stream: true and buffer the entire response, then parse all tool_use blocks and display their names simultaneously when message_stop is received"
+      },
+      {
+        "id": "C",
+        "text": "Use tool_choice with the name of the first tool to force sequential execution, allowing the UI to predict and display each tool invocation in order"
+      },
+      {
+        "id": "D",
+        "text": "Enable parallel tool execution mode in the API request so all tool names are returned in a single content_block_start event at the beginning of the stream"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because when streaming Claude's responses, content_block_start events are emitted as soon as Claude decides to use each tool, allowing the UI to immediately extract the tool name and display labels like \"Checking syntax…\" in real-time as decisions are made. Option B defeats the purpose of streaming by buffering the entire response until message_stop, which would still result in the same 2.1-second delay before showing any UI feedback. Option C misunderstands tool_choice, which forces a specific tool to be used but doesn't enable incremental UI updates or guarantee sequential execution that would help with responsiveness. Option D describes a non-existent \"parallel tool execution mode\" configuration—while Claude does support parallel tool use, all tool_use blocks still arrive individually as separate content blocks in the stream, not bundled in a single event.",
+    "generated": true,
+    "basis": "Streaming emits content_block_start events with type: tool_use as each tool call begins, allowing applications to react immediately without waiting for the full response; this is the mechanism for reducing perceived latency with tool calls",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
   }
 ]

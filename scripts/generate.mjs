@@ -84,11 +84,19 @@ const ONLY_EXAM = opt("exam", null);
 const PER = Math.max(1, parseInt(opt("per", "3"), 10));
 const LIMIT = parseInt(opt("limit", "0"), 10);
 const APPEND = flag("append");
+const FORCE_REPLACE = flag("replace-bank");
 // Target the objectives this run should cover.
 //   --new-since <git-ref>  only objectives absent from data/objectives.json at that ref
 //   --only-uncovered       only objectives no question in the bank records
 const NEW_SINCE = opt("new-since", "");
 const ONLY_UNCOVERED = flag("only-uncovered");
+// --domain <substring>  repeatable; only objectives whose domain matches.
+//   Used to deepen a thin domain: the generator works per objective, so
+//   without this the only way to add to one domain is to regenerate all.
+const DOMAINS = args.reduce(
+  (a, v, i) => (v === "--domain" ? [...a, args[i + 1].toLowerCase()] : a),
+  [],
+);
 const DRY = flag("dry");
 const CONCURRENCY = Math.max(1, parseInt(opt("concurrency", "4"), 10));
 const VERIFY = !flag("no-verify");
@@ -184,6 +192,10 @@ function planFor(examId) {
     for (const objective of domain.objectives) {
       if (skipOld && skipOld.has(objective)) { skipped++; continue; }
       if (skipCovered && skipCovered.has(objective)) { skipped++; continue; }
+      if (
+        DOMAINS.length &&
+        !DOMAINS.some((d) => domain.name.toLowerCase().includes(d))
+      ) { skipped++; continue; }
       tasks.push({ examId, level: exam.level, domain: domain.name, objective });
     }
   }
@@ -295,6 +307,27 @@ async function run() {
   });
 
   if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
+
+  // Without --append the bank is REPLACED. That silently destroyed 81 CCDV-P
+  // questions once: a targeted top-up run (--domain) rewrote the file with
+  // only the 37 it generated, and restarting the id counter made every new id
+  // collide with a discarded one. Checked BEFORE any request, so refusing
+  // costs nothing - the first version of this guard ran after generating.
+  if (!APPEND && !FORCE_REPLACE) {
+    for (const examId of list) {
+      const p = join(OUT_DIR, `${examId}.json`);
+      if (!existsSync(p)) continue;
+      const n = JSON.parse(readFileSync(p, "utf-8")).length;
+      if (n > 0) {
+        console.error(
+          `\n!! ${examId} already has ${n} questions and this run would REPLACE them.` +
+            `\n   Use --append to add to the bank, or --replace-bank to discard those ${n}.`,
+        );
+        process.exitCode = 1;
+        return;
+      }
+    }
+  }
 
   let totalKept = 0;
 
