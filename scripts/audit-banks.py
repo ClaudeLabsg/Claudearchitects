@@ -36,6 +36,16 @@ BANKS = sorted(
     if f.endswith(".json") and not f.endswith(".verification.json")
 )
 
+# Keyed options that MATCH a moved-fact pattern but state the CURRENT
+# behaviour correctly - questions ABOUT the drift, not victims of it. The
+# pattern cannot tell "temperature is now rejected" from "tune temperature",
+# so each of these was read and verified by hand on 16 Dec 2026.
+REVIEWED_KEYED_OK = {
+    "CCDV-F-0470": "keys that temperature/top_p/top_k are no longer accepted - correct",
+    "CCDV-F-0551": "keys that prefill cannot be used with extended thinking - correct",
+    "CCDV-F-0707": "keys that temperature 0 does not guarantee determinism - correct",
+}
+
 findings = defaultdict(list)
 
 
@@ -119,6 +129,7 @@ ORDER = [
     ("duplicate-question-DIFFERENT-KEYS", "same question, different answers"),
     ("key-may-violate-stem", "keyed answer appears to break a stem constraint"),
     ("stale-fact-KEYED", "a moved API fact inside the KEYED option - usually a wrong answer"),
+    ("stale-fact-KEYED-reviewed-ok", "keyed option matches a moved-fact pattern but was verified correct"),
     ("stale-fact-explanation", "a moved API fact in the explanation - needs a human to judge"),
     ("stale-fact-incidental", "a moved API fact in a distractor or the stem - usually harmless"),
     ("duplicate-question", "same question twice, same answer"),
@@ -199,7 +210,12 @@ def main():
                 # explanation that correctly says "temperature is now rejected"
                 # matches the same pattern as one that tells you to tune it.
                 # In a distractor it is harmless - a wrong answer made wronger.
-                if "KEYED OPTION" in where:
+                if "KEYED OPTION" in where and q.get("id") in REVIEWED_KEYED_OK:
+                    # Verified by hand: the keyed option states current
+                    # behaviour. Kept visible so the allowlist is auditable,
+                    # but out of the category that means "probably wrong".
+                    cat = "stale-fact-KEYED-reviewed-ok"
+                elif "KEYED OPTION" in where:
                     cat = "stale-fact-KEYED"
                 elif "explanation" in where:
                     cat = "stale-fact-explanation"
