@@ -345,7 +345,7 @@
     ]
    },
    {
-    "name": "Tools and MCPs",
+    "name": "Tools and MCP",
     "weight": 10,
     "questions": 40,
     "objectives": [
@@ -466,7 +466,7 @@
   "level": "Professional",
   "domains": [
    {
-    "name": "Solution Design & Architecture",
+    "name": "Solution Design and Architecture",
     "weight": 18,
     "questions": 54,
     "objectives": [
@@ -486,7 +486,7 @@
     "official": true
    },
    {
-    "name": "Claude Models, Prompting & Context Engineering",
+    "name": "Claude Models, Prompting, and Context Engineering",
     "weight": 13,
     "questions": 21,
     "objectives": [
@@ -519,7 +519,7 @@
     "official": true
    },
    {
-    "name": "Evaluation, Testing & Optimization",
+    "name": "Evaluation, Testing, and Optimization",
     "weight": 17,
     "questions": 83,
     "objectives": [
@@ -538,7 +538,7 @@
     "official": true
    },
    {
-    "name": "Governance, Safety & Risk Management",
+    "name": "Governance, Safety, and Risk Management",
     "weight": 16,
     "questions": 89,
     "objectives": [
@@ -558,7 +558,7 @@
     "official": true
    },
    {
-    "name": "Stakeholder Communication & Lifecycle Management",
+    "name": "Stakeholder Communication and Lifecycle Management",
     "weight": 7,
     "questions": 54,
     "objectives": [
@@ -577,7 +577,7 @@
     "official": true
    },
    {
-    "name": "Developer Productivity & Operational Enablement",
+    "name": "Developer Productivity and Operational Enablement",
     "weight": 8,
     "questions": 41,
     "objectives": [

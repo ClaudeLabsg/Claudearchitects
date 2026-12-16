@@ -17,9 +17,9 @@ const MODEL = process.env.OBJ_MODEL || "anthropic/claude-haiku-4.5";
 
 const BLUEPRINT = {
   "CCAO-F": { level: "Foundation", domains: { "Task Definition and Prompting": 15, "Output Evaluation and Quality Control": 20, "Capability, Model, and Context Selection": 15, "Workflow Design and Integration": 18, "Configuration and Knowledge Management": 15, "Responsible Use, Data Protection, and Governance": 17 } },
-  "CCDV-F": { level: "Foundation", domains: { "Agents and Workflows": 14.7, "Applications and Integration": 33.1, "Claude Code": 3.1, "Eval, Testing, and Debugging": 2.6, "Model Selection and Optimization": 16.8, "Prompt and Context Engineering": 11.0, "Security and Safety": 8.1, "Tools and MCPs": 10.6 } },
+  "CCDV-F": { level: "Foundation", domains: { "Agents and Workflows": 14.7, "Applications and Integration": 33.1, "Claude Code": 3.1, "Eval, Testing, and Debugging": 2.6, "Model Selection and Optimization": 16.8, "Prompt and Context Engineering": 11.0, "Security and Safety": 8.1, "Tools and MCP": 10.6 } },
   "CCAR-F": { level: "Foundation", domains: { "Agentic Architecture & Orchestration": 27, "Tool Design & MCP Integration": 18, "Claude Code Configuration & Workflows": 20, "Prompt Engineering & Structured Output": 20, "Context Management & Reliability": 15 } },
-  "CCAR-P": { level: "Professional", domains: { "Solution Design & Architecture": 17, "Claude Models, Prompting & Context Engineering": 13, "Integration": 19, "Evaluation, Testing & Optimization": 16, "Governance, Safety & Risk Management": 14, "Stakeholder Communication & Lifecycle Management": 14, "Developer Productivity & Operational Enablement": 7 } },
+  "CCAR-P": { level: "Professional", domains: { "Solution Design and Architecture": 17, "Claude Models, Prompting, and Context Engineering": 13, "Integration": 19, "Evaluation, Testing, and Optimization": 16, "Governance, Safety, and Risk Management": 14, "Stakeholder Communication and Lifecycle Management": 14, "Developer Productivity and Operational Enablement": 7 } },
 };
 
 const { generateObject } = await import("ai");

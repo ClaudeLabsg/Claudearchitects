@@ -146,7 +146,7 @@ export const DOMAIN_COURSES: Record<string, Record<string, Course[]>> = {
     "Model Selection and Optimization": [DEV.foundations, DEV.platform101],
     "Prompt and Context Engineering": [DEV.platform101, DEV.code101],
     "Security and Safety": [DEV.codeInAction],
-    "Tools and MCPs": [DEV.mcp, DEV.skills, DEV.platform101],
+    "Tools and MCP": [DEV.mcp, DEV.skills, DEV.platform101],
   },
   "CCAR-F": {
     "Agentic Architecture & Orchestration": [ARCH.subagents, ARCH.platform101],
@@ -156,13 +156,13 @@ export const DOMAIN_COURSES: Record<string, Record<string, Course[]>> = {
     "Context Management & Reliability": [ARCH.code101, ARCH.platform101],
   },
   "CCAR-P": {
-    "Solution Design & Architecture": [ARCH.product, ARCH.deployment],
-    "Claude Models, Prompting & Context Engineering": [ARCH.foundations, ARCH.platform101],
+    "Solution Design and Architecture": [ARCH.product, ARCH.deployment],
+    "Claude Models, Prompting, and Context Engineering": [ARCH.foundations, ARCH.platform101],
     "Integration": [ARCH.deployment],
-    "Evaluation, Testing & Optimization": [ARCH.delivery],
-    "Governance, Safety & Risk Management": [ARCH.deployment],
-    "Stakeholder Communication & Lifecycle Management": [ARCH.delivery],
-    "Developer Productivity & Operational Enablement": [ARCH.delivery, DEV.codeInAction],
+    "Evaluation, Testing, and Optimization": [ARCH.delivery],
+    "Governance, Safety, and Risk Management": [ARCH.deployment],
+    "Stakeholder Communication and Lifecycle Management": [ARCH.delivery],
+    "Developer Productivity and Operational Enablement": [ARCH.delivery, DEV.codeInAction],
   },
   // Each CCDV-P domain has its own section in the official prep path.
   "CCDV-P": {

@@ -1,0 +1,560 @@
+[
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "A financial services company needs to build a Claude-powered transaction dispute analyzer. The solution must accept dispute claims via a REST API, use Claude 3.5 Sonnet with custom risk-scoring instructions cached for efficiency, and return structured JSON responses to their internal case management system. Which mapping correctly identifies the three architectural layers?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "An e-learning platform processes 10,000 essay evaluations overnight using Claude. Essays are queued in batches, each request includes a 5,000-token rubric that should be cached, and results must be returned as structured feedback objects with scores and comments. What is the correct three-layer architecture for this solution?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "A research team is prototyping different system instructions for a literature review assistant in Claude.ai (Workbench). Once finalized, the assistant will be deployed via API to process journal abstracts in real-time, returning citations and summaries through server-sent events as they are generated. Which three-layer mapping reflects both the prototype and production phases?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "rejected",
+    "q": "Your organization is building a research assistant where Claude helps scientists analyze experimental data. Different research groups need Claude to follow their specific lab protocols, citation styles, and analysis methodologies. Each group's requirements are stable but differ significantly. You want to avoid duplicating prompts and maintain consistency within each group. Which primitive best addresses this need?",
+    "why": "key disputed — writer C, solver B (medium)"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "Your team is building a customer service application where Claude needs to check order status, process refunds, and update customer records across three different backend systems. Each operation requires specific API calls with different authentication methods and error handling. The business requires that all operations complete successfully or roll back atomically. Which primitive should you use to structure this solution?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "You are designing a code review system where Claude analyzes pull requests. The system must: (1) fetch the PR diff from GitHub, (2) run static analysis tools, (3) check against coding standards, and (4) post comments. However, steps 2 and 3 can run in parallel, and the final comment should synthesize results from both. The logic for when to escalate to human review changes weekly based on team priorities. What is the most appropriate primitive?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "rejected",
+    "q": "A financial analytics application allows users to ask questions about their portfolio performance. The system maintains a PostgreSQL database with transaction history and current holdings. A user asks: \"What was my return on investment for tech stocks last quarter, and how does that compare to the S&P 500?\" Which combination of capabilities should the architecture employ?",
+    "why": "key disputed — writer C, solver D (high)"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "A legal research platform needs to help attorneys draft contract clauses. The system has access to a database of 50,000 previously drafted clauses organized by contract type and jurisdiction. When a user requests a non-compete clause for California employment contracts, the system should provide relevant examples and then generate a customized clause. Which architectural approach best serves this requirement?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "A customer support system is being designed to handle technical troubleshooting questions about a SaaS product. The system needs to access a knowledge base of 2,000 help articles and also check the customer's current account status, subscription tier, and recent support tickets in a CRM system. When a customer asks about a feature limitation, what architectural pattern should be used for each data source?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "You are evaluating a RAG pipeline that retrieves from 50,000 technical documents. During testing with 200 queries, you observe that 15 queries return incorrect answers even though the correct source document exists in your corpus. You examine the retrieval logs and find that for these 15 queries, the correct document was ranked 18th, 22nd, and similar positions by your embedding model. Your current pipeline retrieves top-5 documents and sends them to Claude. What metric has directly identified the root cause of these failures?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "Your RAG system uses Claude 3.5 Sonnet via the Messages API. The pipeline retrieves 8 documents (averaging 800 tokens each) and constructs a prompt with retrieved context followed by the user query. Baseline Claude latency for queries without RAG is 1.2 seconds (time-to-first-token). After adding RAG, end-to-end latency increases to 3.8 seconds. Your retrieval system logs show vector search completes in 0.3 seconds. Which component is the most likely primary contributor to the added 2.6 seconds of latency?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "duplicate",
+    "q": "You are designing a RAG pipeline for a customer support system that must answer questions from a 10,000-document knowledge base. During evaluation, you test with 500 questions where the correct answer document is known. Your current embedding model achieves Recall@10 of 0.78, meaning 22% of queries fail to retrieve the correct document in the top-10. You send all top-10 retrieved documents to Claude. Management wants to improve answer accuracy. Which architectural change would most directly address the observed recall failure rate?",
+    "why": "same question as CCAR-P-G375 (judged; overlap 0.18)"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "A financial services company is building a loan approval system. The system must evaluate applications against 47 regulatory compliance rules, calculate a risk score using a proprietary formula, and generate a personalized explanation letter for each decision. The compliance rules are deterministic and auditable. The risk score calculation is mathematical. The explanation letter should be clear and empathetic. Which component should Claude own?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "A healthcare platform needs to process patient medication requests. The workflow includes: (1) parsing the physician's free-text prescription notes, (2) checking for drug-drug interactions against an FDA database, (3) calculating dosage based on patient weight and age, and (4) generating pharmacy fulfillment instructions. The team is deciding which tasks to assign to Claude versus deterministic systems. Which task assignment demonstrates proper trust boundaries?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "An e-commerce company is redesigning its product return system. When customers request returns, the system must: verify the purchase date is within the 30-day window, determine if the item is eligible based on category rules, assess the customer's explanation for reasonableness, and decide whether to approve. The company wants to reduce manual review workload. A solution architect proposes having Claude make the final approval decision for returns under $50, with deterministic systems handling date and category checks. What is the primary concern with this approach?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "Your team is designing a document analysis system that will process 50,000 legal contracts per month, each averaging 80,000 tokens. Each contract requires a detailed 2,000-token analysis report. The CFO has allocated $12,000/month for AI costs and requires detailed cost justification. Using Claude 3.5 Sonnet with prompt caching (assuming 90% cache hit rate on a 75,000-token cached prefix per document), what is the most accurate monthly cost estimate you should present, and is the solution feasible within budget?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "duplicate",
+    "q": "A healthcare startup is building a patient intake system that processes PHI (Protected Health Information) under HIPAA. They plan to use Claude via API to extract structured data from patient forms. The technical lead proposes: (1) sending full patient forms to Claude API with a BAA in place, (2) storing conversation history in their HIPAA-compliant database, and (3) enabling prompt caching for the system prompt. The compliance officer asks you to validate this architecture. What is your assessment?",
+    "why": "same question as CCAR-P-0235 (judged; overlap 0.14)"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "Your company is evaluating whether to build a real-time customer service chatbot using Claude. The requirements are: respond to customer queries within 500ms (p95), handle 1,000 concurrent conversations during peak hours, and maintain conversation context for up to 20 exchanges (approximately 15,000 tokens of history per conversation). The infrastructure team asks whether Claude API can meet these requirements. What is your recommendation?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "duplicate",
+    "q": "Your team built a proof-of-concept customer support chatbot using Claude 3.5 Sonnet that includes a 15,000-token knowledge base document in every request's system prompt. The demo worked well with 20 test users, but you're now planning to scale to 50,000 daily active users. Each user typically has 8 message exchanges per session. Without optimization, what is the most significant cost driver you should address before production deployment?",
+    "why": "same question as CCAR-P-0046 (judged; overlap 0.16)"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "During proof-of-concept testing, your document analysis application used Claude 3 Opus with a simple retry mechanism: if a request fails, wait 1 second and retry up to 3 times. This worked fine with 100 documents per day. Now you're preparing to process 500,000 documents daily across 200 concurrent workers. Which production-scale reliability concern should you prioritize addressing?"
+  },
+  {
+    "domain": "Solution Design & Architecture",
+    "outcome": "kept",
+    "q": "Your proof-of-concept legal document summarization tool processes contracts by sending the entire document (average 25,000 tokens) to Claude 3.5 Sonnet and requesting a 500-word summary. In testing with 50 documents, the average response time was 12 seconds with max_tokens set to 1024. You now need to process 100,000 documents per month while keeping costs under $15,000. Which architectural change most directly addresses the cost constraint while maintaining quality?"
+  },
+  {
+    "domain": "Claude Models, Prompting & Context Engineering",
+    "outcome": "rejected",
+    "q": "Your research team has a static 80,000-token corpus of medical literature from 2020 that will never change. Researchers ask diverse questions requiring understanding of relationships across the entire corpus, not just specific passages. The team runs approximately 200 queries per week. Which approach is most appropriate?",
+    "why": "key disputed — writer B, solver D (high)"
+  },
+  {
+    "domain": "Claude Models, Prompting & Context Engineering",
+    "outcome": "kept",
+    "q": "Your team is building a legal document analysis system that processes 500-page contracts. Users ask questions about specific clauses, and the system must retrieve relevant sections before sending them to Claude. The contracts change weekly as amendments are filed. You need to minimize latency and cost while maintaining accuracy. Which approach should you recommend?"
+  },
+  {
+    "domain": "Claude Models, Prompting & Context Engineering",
+    "outcome": "kept",
+    "q": "You are designing a customer support chatbot that answers questions using a 150,000-token product knowledge base that is updated daily with new articles and corrections. The knowledge base covers hundreds of products, but each customer query typically relates to only one or two products. Average query volume is 10,000 requests per day. Which strategy best balances cost, accuracy, and maintainability?"
+  },
+  {
+    "domain": "Claude Models, Prompting & Context Engineering",
+    "outcome": "rejected",
+    "q": "Your company has deployed Claude to generate SQL queries from natural language requests. After extensive prompt optimization including detailed schema descriptions and examples, Claude performs well on common queries but consistently uses deprecated syntax for a proprietary database dialect despite clear instructions. You've added retrieval to provide relevant schema context, but the syntax issue persists. What is the appropriate next step in the escalation path?",
+    "why": "key disputed — writer A, solver B (high)"
+  },
+  {
+    "domain": "Claude Models, Prompting & Context Engineering",
+    "outcome": "kept",
+    "q": "Your team has built a customer service chatbot using Claude that answers questions about product specifications. Users report that the bot occasionally provides outdated information about products discontinued six months ago. The current implementation uses a simple prompt with product details embedded in the system message. What is the most appropriate first step to resolve this issue following Anthropic's recommended escalation order?"
+  },
+  {
+    "domain": "Claude Models, Prompting & Context Engineering",
+    "outcome": "kept",
+    "q": "You are developing a legal document analysis application using Claude. After optimizing your prompts, the system still struggles because it needs access to case law precedents and statutes that exceed the context window even with extended context. Response accuracy is acceptable when relevant legal materials are manually included, but the volume of potentially relevant documents is too large. Following best practices, what should you do next?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "duplicate",
+    "q": "Your team has built a customer service agent that uses Claude via the Messages API. The agent currently has three tool definitions: `query_customer_database` (retrieves full customer records including SSN, payment history, and contact info), `send_email` (sends emails to any address), and `log_interaction` (writes to audit logs). During a security review, you discover that 95% of conversations only need the customer's name, account status, and last contact date. The agent never actually sends emails—it only drafts them for human review. Which change best aligns with least-privilege and minimal-footprint principles?",
+    "why": "same question as CCAR-P-0137 (judged; overlap 0.13)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "You are architecting a legal research agent that uses Claude with extended context. The agent currently uses a `search_case_database` tool that accepts a query string and returns up to 50 full case documents (averaging 8,000 tokens each). Analysis shows that Claude typically identifies the relevant case in the first 3 results and only needs the case summary, holding, and key citations—not the full text. The case database supports filtered queries. Which approach most effectively reduces footprint while maintaining functionality?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your financial analysis agent uses Claude with four tools: `get_stock_price` (real-time quotes), `execute_trade` (places buy/sell orders), `get_portfolio` (returns holdings), and `get_market_news` (fetches recent articles). A compliance audit flags that the agent has `execute_trade` permissions but 90% of user requests are analytical ('What if I sold X?') rather than transactional. The remaining 10% do require actual trades. Which configuration change best satisfies least-privilege requirements while preserving required functionality?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your team is building a customer-facing chatbot that calls the Claude API. The application server stores the Anthropic API key in an environment variable and uses it to make requests on behalf of all users. A security audit identifies that if an attacker exploits a server-side request forgery (SSRF) vulnerability, they could extract the API key and make unlimited API calls. Which mitigation best reduces the credential exposure risk while maintaining the current architecture?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "duplicate",
+    "q": "You are designing a multi-tenant SaaS application where each customer has their own Anthropic API key stored in your database. The application uses a single service account with database read access to retrieve any customer's API key and make Claude API calls. A customer requests a security review and asks about privilege escalation risk. What is the PRIMARY risk in this design and the most effective mitigation?",
+    "why": "same question as CCAR-P-0330 (judged; overlap 0.19)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your organization is integrating Claude into an internal tool where employees can query sensitive HR data. The application uses a single shared Anthropic API key with access to Claude Sonnet. A developer proposes that employees should be able to paste their own API keys into the UI to use different Claude models. From an authorization and privilege-escalation perspective, what is the most significant risk introduced by this proposal?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "rejected",
+    "q": "Your research application processes 10,000 scientific abstracts daily, each requiring Claude to extract structured data from a 25,000-token research paper. The system uses Claude 3 Opus and currently costs $4,800/day. Leadership has mandated a 60% cost reduction while maintaining current accuracy and latency. Which change would achieve the cost target with minimal risk to the other constraints?",
+    "why": "key disputed — writer D, solver A (high)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "duplicate",
+    "q": "Your production application sends Claude 50,000 customer support queries per day. Each request includes a 15,000-token knowledge base document followed by a short customer question. Average response time is 8 seconds, and your team has identified latency as the primary constraint preventing adoption by time-sensitive support agents. The application currently uses Claude 3.5 Sonnet with no caching. Which single change would most effectively reduce latency while minimizing impact on accuracy and cost?",
+    "why": "same question as CCAR-P-0042 (judged; overlap 0.18)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "You are building a legal document analysis system that must achieve 95% accuracy on clause extraction. Your current implementation uses Claude 3 Haiku with 20 retrieved document chunks (8,000 tokens total context) and achieves 89% accuracy. Latency and cost are acceptable. Which change is most likely to meet the accuracy requirement while having the least negative impact on latency and cost?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "rejected",
+    "q": "Your agentic system uses Claude with extended thinking enabled for complex analytical tasks. After deployment, you notice that 12% of requests are returning incomplete analysis, but all API calls return 200 OK with stop_reason 'end_turn'. Investigation reveals that Claude is hitting the max_tokens limit during the thinking phase, causing truncated reasoning that leads to poor final outputs. What instrumentation would have surfaced this issue before it affected output quality?",
+    "why": "key disputed — writer D, solver A (high)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your team deployed a multi-agent workflow where Agent A calls the Claude API to generate a research plan, then Agent B calls Claude API separately to execute each research step. After deployment, you discover that 15% of workflows silently fail because Agent B receives malformed JSON from Agent A and cannot proceed. Users only notice when they check back hours later. Which instrumentation gap allowed this failure mode to go undetected, and what monitoring strategy would have surfaced it?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "You built a customer support agent using Claude that routes complex queries to specialized sub-agents via tool use. After two weeks in production, you discover that 8% of tool calls to the 'escalation_handler' tool are failing with a 'tool execution timeout' error that never reaches the main agent, causing it to hallucinate responses instead of escalating. The Claude API calls themselves all returned 200 status codes. What monitoring gap allowed this, and what would have caught it?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "rejected",
+    "q": "You are designing a customer support system for a SaaS product with a knowledge base of 200 articles (approximately 500K tokens total). The system receives 5,000 queries daily with sub-3-second latency requirements. Queries are highly varied and unpredictable. The corpus is updated twice daily. Which approach best meets these requirements?",
+    "why": "key disputed — writer A, solver B (high)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "duplicate",
+    "q": "Your team is building a legal document search system with a corpus of 50,000 contracts (approximately 2 GB total). Users will perform complex natural-language queries requiring deep reasoning over retrieved content. Average query frequency is 100 requests per day, and users expect responses within 10 seconds. Budget constraints limit monthly API costs to $500. Which architecture should you recommend?",
+    "why": "same question as CCAR-P-G384 (judged; overlap 0.16)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your research platform indexes 10,000 scientific papers. Users submit exploratory queries where the relevant information may span multiple papers and require iterative refinement. Query volume is 50 per day, and users tolerate 15-30 second response times. The corpus is static. When configuring your indexing strategy, you want to maximize retrieval accuracy. How should you configure contextual retrieval?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "duplicate",
+    "q": "You are building a legal document analysis system that processes 500-page contracts. Users ask questions like 'What are the termination clauses?' and expect answers within 2 seconds. The contracts change monthly. Which context strategy best fits these requirements?",
+    "why": "same question as CCAR-P-G384 (judged; overlap 0.29)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "duplicate",
+    "q": "Your customer support system integrates Claude to answer questions about a product catalog with 10,000 items. Each item has a 200-token description. Users ask about 1-3 specific products per session, and cost optimization is the primary goal with latency tolerance of up to 8 seconds. What strategy should you choose?",
+    "why": "same question as CCAR-P-G385 (judged; overlap 0.18)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "You are building a research assistant that analyzes academic papers. Users provide a 50-page PDF and ask a single complex question requiring synthesis across the entire document. The user expects a response within 30 seconds and will not ask follow-up questions. Which approach best matches these requirements?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your production system integrates Claude via the Messages API to generate personalized email content. During a traffic spike, your monitoring shows a cluster of HTTP 429 responses with error type \"rate_limit_error\" over a 90-second window, followed by recovery. The system currently fails immediately on 429s, returning errors to users. No duplicate emails have been reported. Which reliability control should you implement first to handle future spikes without user-visible failures?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "You've built a customer support tool that uses Claude with a function-calling integration. One of the tools, \"issue_refund\", charges the customer's payment method. Your error logs show that during a recent API timeout (HTTP 408), your retry logic re-invoked the entire Messages API call, and the refund tool was executed twice, resulting in a double refund. The customer complained. What is the most appropriate solution to prevent duplicate side effects?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your batch processing pipeline uses Claude to analyze financial documents. Over the past week, your throughput monitoring shows that 15-20% of requests fail with HTTP 529 \"overloaded_error\" during peak hours (9-11 AM), while off-peak requests succeed consistently. Failed requests are currently logged and dropped. The business requires all documents to be processed within 24 hours. Which combination of reliability controls best addresses this pattern?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "rejected",
+    "q": "You are integrating Claude into a customer service platform that processes support tickets. A ticket contains: \"My account email is john.smith@example.com and my SSN is 123-45-6789. I need help resetting my password.\" Your deployment must comply with PCI DSS and your company's data governance policy prohibits sending SSNs to third-party APIs. What is the most appropriate way to use Claude for this ticket?",
+    "why": "key disputed — writer C, solver B (high)"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your healthcare application needs to analyze patient feedback for sentiment trends. The application runs in a HIPAA-compliant environment where all protected health information (PHI) must remain within your secure infrastructure. A user submits: \"Dr. Sarah Johnson at Memorial Hospital was very helpful with my diabetes treatment.\" Which approach correctly handles this data when calling Claude via API?"
+  },
+  {
+    "domain": "Integration",
+    "outcome": "kept",
+    "q": "Your financial services company is building a document summarization tool using Claude. The compliance team has specified that customer names, account numbers, and addresses must never be transmitted outside your AWS VPC. You have access to both the standard Claude API and AWS Bedrock with Claude models. Which deployment approach best satisfies this constraint?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "Your team is deploying a Claude-powered customer support bot that must escalate sensitive complaints (legal threats, safety concerns, executive escalations) to human agents. You've built a prototype that works well in demos. Which evaluation suite should you establish as the deployment acceptance criterion?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "You're launching a Claude-based legal document summarizer that extracts key dates, parties, and obligations from contracts. Regulatory compliance requires that no material clause be omitted. Your current system prompt achieves 94% accuracy on a general summarization benchmark. What should be your deployment acceptance criteria?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "Your fintech startup is building a Claude-powered chatbot to answer questions about investment accounts. The critical failure mode is providing incorrect account balance information or making unauthorized transaction suggestions. You have three eval options prepared. Which should be the mandatory acceptance criterion before deployment?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "rejected",
+    "q": "You are testing two different system prompts for a customer service chatbot using Claude 3.5 Sonnet. After running 45 user sessions, Prompt A achieved a 73% satisfaction rating (33/45 sessions) while Prompt B achieved 64% (29/45 sessions). The stakeholder wants to immediately deploy Prompt A to all users. What is the most appropriate response?",
+    "why": "key disputed — writer B, solver D (high)"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "Your team is A/B testing two versions of a prompt for Claude 3 Opus to generate product descriptions. After 80 API calls per variant, Version X has an average response time of 3.2 seconds with 2 timeout errors, while Version Y has 3.8 seconds with 0 timeouts. Version X also scores slightly higher on a quality rubric (7.8/10 vs 7.5/10). Your manager wants to roll out Version X to production immediately. What is the primary statistical concern?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "You are comparing two different temperature settings (0.7 vs 1.0) for Claude 3.5 Sonnet in a creative writing application. After 60 user interactions per variant, the higher temperature shows a 12% increase in user engagement time and 8% more positive reactions. However, your statistical test yields p=0.18. The product manager argues that the directional improvement is clear and wants to proceed. What is the most rigorous evaluation approach?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "Your production API integration with Claude has been experiencing intermittent failures where some responses appear truncated. To diagnose whether these failures are due to token limits being reached versus other stop reasons, which combination of fields from your request logs is MOST critical to capture?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "You are implementing a production logging system for your Claude API application. A product manager asks why you need to log both the prompt identifier and the session identifier. What is the BEST justification for capturing both fields?"
+  },
+  {
+    "domain": "Evaluation, Testing & Optimization",
+    "outcome": "kept",
+    "q": "During a post-incident review, you discover that some Claude API requests experienced unexpectedly high latency yesterday. Your team needs to determine whether prompt caching was functioning correctly during that period. Which THREE fields from your production logs are essential to investigate this hypothesis?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your team is deploying a customer service chatbot using Claude 3.5 Sonnet via the Messages API. A product manager proposes: \"We don't need to implement any content filtering or moderation logic in our application layer because Claude is already trained to refuse harmful requests.\" As the technical lead, what is the most appropriate response?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "You are conducting a risk assessment for a legal research application that uses Claude via the API. During testing, you notice that Claude sometimes declines to answer questions about creating certain legal documents, citing potential misuse concerns. Your security architect suggests: \"We can rely on these refusals as our primary control to prevent generation of problematic legal advice.\" What is the key flaw in this approach?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your financial services company is implementing a document analysis system using Claude 3 Opus. The compliance team asks you to ensure the system never processes or generates content related to money laundering schemes. You observe that Claude typically refuses such requests during testing. Which implementation approach best aligns with defense-in-depth principles?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your team is building a customer service chatbot using Claude that processes user queries about account information. The current architecture sends all user messages directly to Claude, then applies a post-processing filter to redact any sensitive data (SSNs, credit card numbers) from Claude's responses before displaying them to users. During a security review, you identify that this approach has vulnerabilities. Which architectural change best implements defense-in-depth for this system?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "You are designing a content moderation pipeline for a creative writing application that uses Claude to help users draft stories. The application must prevent generation of content violating your acceptable use policy. Your junior developer proposes this architecture: (1) User submits prompt → (2) Claude generates content → (3) Content moderation API checks output → (4) If approved, display to user. What is the primary risk this architecture fails to address?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "duplicate",
+    "q": "Your organization is implementing a document analysis system where users upload PDFs, your application extracts text, sends it to Claude for analysis via the Messages API, and returns structured insights. During threat modeling, you identify that malicious users might upload documents containing prompt injection attempts. Where should you implement screening controls to follow defense-in-depth principles?",
+    "why": "same question as CCAR-P-0121 (judged; overlap 0.14)"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your healthcare organization has deployed a Claude-powered triage assistant across three regional clinics. After six months, an internal audit reveals that patients from Clinic A (serving a predominantly Spanish-speaking community) receive appointment referrals 40% less frequently than patients from Clinics B and C, despite similar symptom presentations. The prompts are identical across all clinics, and Claude's responses show consistent quality. What is the most appropriate characterization of this fairness issue?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "A financial services company uses Claude via the Messages API to generate loan application summaries that human underwriters review. An external consultant's analysis shows that applications from zip codes with median incomes below $45,000 are summarized with an average of 23% fewer positive financial indicators mentioned compared to higher-income zip codes, even when applicants have similar credit profiles. The company's VP of AI argues this is Anthropic's responsibility to fix. As the governance lead, what is your most appropriate response?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your e-commerce company deployed a Claude-based customer service chatbot that handles refund requests. After three months, data shows that requests written in non-standard English dialects have a 15% lower approval rate compared to standard English requests with equivalent purchase histories and return reasons. Your team has verified that Claude's classification accuracy is consistent across language varieties. Where should your fairness investigation focus?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your team is building a loan approval system using Claude via the Messages API. The compliance department requires that for any loan application flagged by your post-processing rules, you must be able to retrieve the exact prompt, model response, and all API parameters used in the decision six months later. Which approach best satisfies this requirement?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "You are implementing decision logging for a content moderation system that uses Claude to classify user-generated posts. Your system must support audits where regulators can trace why specific posts were flagged. You capture the API request and response for each decision. Which additional information is MOST critical to include in your decision log to ensure full traceability?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "duplicate",
+    "q": "Your organization uses Claude via AWS Bedrock for automated customer service escalation decisions. After a customer complaint, you need to retrieve the exact decision trace from three months ago. You have the customer ticket ID and timestamp. Your current logging system captures the prompt template name and the final classification but not the full prompt or response. What is the PRIMARY gap in your decision logging that prevents full traceability?",
+    "why": "same question as CCAR-P-G419 (judged; overlap 0.14)"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your team is building a Claude-powered legal document summarization system that processes contracts ranging from simple NDAs to complex merger agreements worth millions of dollars. The system extracts key terms and obligations. You need to implement a human review process. Which approach best aligns with risk-based routing principles?"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "duplicate",
+    "q": "You are deploying a Claude-based customer service system that handles product inquiries, refund requests, and account modifications. The system can process refunds up to $500 automatically and can change user preferences, passwords, and subscription tiers. Which routing strategy best implements stakes-and-reversibility-based review?",
+    "why": "same question as CCAR-P-G420 (judged; overlap 0.15)"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "duplicate",
+    "q": "Your healthcare organization uses Claude to draft patient education materials about medications and treatment options. The materials are reviewed by medical professionals before publication. Due to review bottlenecks, you need to optimize which drafts require review. What approach best applies stakes-and-reversibility principles?",
+    "why": "same question as CCAR-P-0354 (judged; overlap 0.14)"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "rejected",
+    "q": "Your financial services company must comply with regulations requiring that all AI-generated advice be traceable to specific model versions and input parameters for audit purposes. You are building a wealth management assistant using Claude 3.5 Sonnet via the Messages API. Which control at which entry point best satisfies this traceability requirement?",
+    "why": "key disputed — writer A, solver B (high)"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "rejected",
+    "q": "Your healthcare application must comply with a policy that prohibits sending protected health information (PHI) to any external service unless the data is processed exclusively within a certified secure environment and is never logged or retained by the service provider. Your team wants to use Claude for clinical note summarization. Which control and entry point combination discharges this obligation?",
+    "why": "key disputed — writer A, solver B (high)"
+  },
+  {
+    "domain": "Governance, Safety & Risk Management",
+    "outcome": "kept",
+    "q": "Your organization's data protection policy requires that all personally identifiable information (PII) submitted to third-party AI services must be automatically deleted within 30 days and must not be used for model training. You are integrating Claude via the Anthropic API for a customer service application that will process support tickets containing customer names, email addresses, and account numbers. Which control best discharges this compliance obligation?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "You're conducting a discovery call with a marketing team that wants Claude to \"write better email campaigns.\" Ten minutes in, they're debating whether to use Claude 3.5 Sonnet or Opus and asking you which model has the highest output token limit. What is the BEST response to redirect this into effective elicitation without becoming a design session?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "During a discovery call, a legal team explains they need Claude to review contracts for compliance issues. You ask what happens after Claude identifies an issue, and they respond: \"It flags it, obviously. Isn't that what AI does?\" This likely indicates an undocumented assumption. What is your BEST next question to surface it without proposing solutions?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "duplicate",
+    "q": "You're meeting with a customer support team that wants Claude to \"handle ticket responses.\" You ask how they'll know if Claude's response is ready to send, and the manager says, \"We'll just review them quickly—it's faster than writing from scratch.\" You suspect an undocumented assumption about review effort. Which follow-up question BEST surfaces this assumption while maintaining elicitation focus?",
+    "why": "same question as CCAR-P-G423 (judged; overlap 0.15)"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your team is considering switching from Claude 3.5 Sonnet to Claude 3 Haiku for a customer service chatbot that handles 2 million requests per month. The VP asks you to present the tradeoff for approval. Which presentation of the tradeoff is most complete and actionable for informed decision-making?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "You're proposing to implement prompt caching for a legal document analysis application that processes 500 documents daily, each requiring a 50,000-token regulatory framework as context. Your CFO needs to approve the architecture change. Which tradeoff presentation enables an informed approval decision?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "duplicate",
+    "q": "Your data science team wants to switch from synchronous API calls to the Message Batches API for processing 100,000 nightly research summarization tasks. The CTO asks you to present the tradeoff for a go/no-go decision. Which presentation provides the necessary information for informed approval?",
+    "why": "same question as CCAR-P-G425 (judged; overlap 0.18)"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your team is deploying a customer-facing chatbot using Claude via the Anthropic API. The product manager asks you to draft an SLA that guarantees 99.9% uptime and commits to a specific response time. When defining what counts as a breach, which metric should you measure to align with Anthropic's API service guarantees?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "duplicate",
+    "q": "You are preparing an internal SLA document for your organization's use of Claude API in a content moderation pipeline. The document states: 'If monthly uptime falls below 99.5%, the vendor will provide service credits equal to 10% of monthly fees.' Your manager asks what actually happens when Anthropic's API experiences a breach of their published SLA. What should you tell them?",
+    "why": "same question as CCAR-P-G426 (judged; overlap 0.18)"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "duplicate",
+    "q": "Your organization is negotiating an enterprise contract with Anthropic for Claude API access. The legal team wants to understand what constitutes 'downtime' in Anthropic's SLA measurement. You need to clarify which scenarios would and would not count toward an SLA breach. Which statement accurately reflects how Anthropic measures uptime for SLA purposes?",
+    "why": "same question as CCAR-P-G426 (judged; overlap 0.14)"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your team has implemented comprehensive logging of all Claude API calls, including token counts, latency, and error rates, displayed on a real-time dashboard. Users occasionally report that Claude's responses seem 'off-topic' or 'miss the point.' Your dashboard shows no errors and 99.8% success rates. What is the most critical gap in your current approach?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "After deploying a Claude-powered customer service assistant, you've set up CloudWatch alarms that trigger when API error rates exceed 2%. Last week, three customers escalated complaints about receiving legally incorrect advice, but no alarms fired. Your incident retrospective identifies that the system captured the user dissatisfaction signals but took no further action. Which component of a closed feedback loop was missing?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your organization uses Claude via API and has implemented: (1) a feedback button on every response; (2) a weekly report showing thumbs-down counts by category; (3) a Slack channel where the report is posted. Response quality issues persist across sprints. During a review, you discover that while 23% of users submit negative feedback, no one is assigned to act on it. What is the most accurate characterization of this situation?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your team has built a Claude-powered content moderation system that flags user-generated posts. After six months, a new engineer asks why certain edge cases (e.g., satirical content) are handled differently than straightforward violations. The original architect has left the company. Which documentation practice would have best preserved the rationale for these design decisions?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "You are conducting a quarterly audit of your organization's Claude implementation for a legal compliance review. The audit team needs to understand why your customer service application uses Claude 3 Opus for certain queries but Claude 3 Haiku for others. What documentation artifact would best support this audit requirement?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your team is handing off a Claude-based document analysis system to a new product owner who was not involved in its development. The system uses a multi-turn conversation pattern with specific prompt structures. Which combination of documentation elements would best enable the new owner to understand and defend the design choices to executive stakeholders?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "rejected",
+    "q": "You are building a customer support automation that uses Claude to draft email responses. The workflow is: (1) a ticket classifier routes tickets to Claude, (2) Claude generates a draft response, (3) a human agent reviews and edits the draft, (4) the agent sends the final email. Management wants to track 'resolution quality' for this deployment. Which entry point and outcome pairing correctly reflects what this deployment is accountable for?",
+    "why": "key disputed — writer D, solver C (high)"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your team is deploying a Claude-based content moderation system that reviews user-submitted posts and returns structured JSON indicating whether content should be approved, flagged for review, or rejected. The system uses a multi-step workflow: first Claude analyzes the content, then a deterministic rules engine applies business logic to the analysis, and finally a notification service alerts moderators. When defining success metrics for this deployment, which component's output should be measured to assess what the deployment is actually accountable for?"
+  },
+  {
+    "domain": "Stakeholder Communication & Lifecycle Management",
+    "outcome": "kept",
+    "q": "Your organization deploys Claude via the Messages API to extract structured data from medical documents. The system receives PDFs, converts them to text using OCR, sends the text to Claude with a schema-enforcing prompt, receives JSON output, validates it against a schema, and stores valid records in a database. A stakeholder asks you to define 'extraction accuracy' for quarterly reviews. Which outcome definition most appropriately measures what this deployment is accountable for?"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "rejected",
+    "q": "Your organization has a proven Claude Code workflow with five skills, two hooks (pre-execution validation and post-execution logging), and MCP configuration for three internal services. You need to package this for 20 teams with varying maturity levels. Some teams want to extend the skills; all teams must maintain the logging hook for compliance. What is the most appropriate packaging strategy?",
+    "why": "key disputed — writer A, solver D (high)"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "kept",
+    "q": "Your team has developed a Claude Code workflow that automates incident response documentation using custom skills, hooks, and an MCP server for ticket integration. You are packaging this for enterprise-wide deployment. The workflow includes a skill that queries production databases and a hook that auto-commits documentation to repositories. Which approach best balances safety for unattended operation while allowing team flexibility?"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "duplicate",
+    "q": "You are deploying a Claude Code workflow package that includes three custom commands, two MCP servers (one for CRM data, one for deployment tools), and a subagent for code review. Security policy requires that production deployments must be approved, but teams need autonomy for their development workflows. How should you structure the package?",
+    "why": "same question as CCAR-P-G435 (judged; overlap 0.13)"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "kept",
+    "q": "Your team has implemented a CI/CD pipeline that uses Claude to generate code review comments. The security policy requires that no interactive prompts or confirmations can appear during automated runs, and all API calls must complete without human intervention. Which configuration approach ensures compliance when integrating the Claude API into your headless CI environment?"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "kept",
+    "q": "You are configuring a subagent system where a primary Claude instance delegates specialized tasks to domain-specific agents. Your organization's guardrails mandate that all subagent outputs must be logged separately and that subagents cannot make external API calls beyond the approved Anthropic endpoints. How should you architect this system using the Claude API?"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "kept",
+    "q": "Your development team wants to use Claude with tool use (function calling) in a production environment. The safety policy requires that Claude can only invoke pre-approved tools and that any tool requiring file system write access must receive explicit confirmation from a human operator before execution. Which implementation pattern best satisfies these requirements?"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "kept",
+    "q": "Your team has adopted Claude to generate unit tests for a microservices platform. A developer submits a pull request containing 400 lines of AI-generated test code. The team lead asks you to design a verification checklist to maintain human accountability. Which item is MOST critical to include in this checklist?"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "duplicate",
+    "q": "A software team uses Claude to accelerate API endpoint development. To preserve human accountability, the team implements a mandatory code review process. Which control BEST ensures that reviewers maintain responsibility for AI-generated code merged into production?",
+    "why": "same question as CCAR-P-0365 (judged; overlap 0.19)"
+  },
+  {
+    "domain": "Developer Productivity & Operational Enablement",
+    "outcome": "duplicate",
+    "q": "Your organization's AI governance policy requires a verification checklist for all Claude-generated database migration scripts before production deployment. A senior engineer proposes the following four-point checklist. Which item does NOT effectively contribute to maintaining human accountability?",
+    "why": "same question as CCAR-P-G439 (judged; overlap 0.14)"
+  }
+]

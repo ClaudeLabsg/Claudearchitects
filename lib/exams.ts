@@ -203,7 +203,7 @@ export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
     { domain: "Model Selection and Optimization", weight: 12 },
     { domain: "Prompt and Context Engineering", weight: 15 },
     { domain: "Security and Safety", weight: 8 },
-    { domain: "Tools and MCPs", weight: 10 },
+    { domain: "Tools and MCP", weight: 10 },
   ],
   "CCAR-F": [
     { domain: "Agentic Architecture & Orchestration", weight: 27 },
@@ -223,12 +223,12 @@ export const BLUEPRINT: Record<ExamId, { domain: string; weight: number }[]> = {
     { domain: "Agent Fleet Operations for Software Delivery", weight: 10 },
   ],
   "CCAR-P": [
-    { domain: "Solution Design & Architecture", weight: 18 },
-    { domain: "Claude Models, Prompting & Context Engineering", weight: 13 },
+    { domain: "Solution Design and Architecture", weight: 18 },
+    { domain: "Claude Models, Prompting, and Context Engineering", weight: 13 },
     { domain: "Integration", weight: 21 },
-    { domain: "Evaluation, Testing & Optimization", weight: 17 },
-    { domain: "Governance, Safety & Risk Management", weight: 16 },
-    { domain: "Stakeholder Communication & Lifecycle Management", weight: 7 },
-    { domain: "Developer Productivity & Operational Enablement", weight: 8 },
+    { domain: "Evaluation, Testing, and Optimization", weight: 17 },
+    { domain: "Governance, Safety, and Risk Management", weight: 16 },
+    { domain: "Stakeholder Communication and Lifecycle Management", weight: 7 },
+    { domain: "Developer Productivity and Operational Enablement", weight: 8 },
   ],
 };

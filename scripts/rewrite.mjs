@@ -47,7 +47,7 @@ const DOMAINS = {
     "Review, Extraction & Evaluation",
   ],
   "CCAR-P": [
-    "Solution Design & Architecture",
+    "Solution Design and Architecture",
     "Models, Prompting & Configuration",
     "Security, Compliance & Governance",
     "Safety & Risk",
