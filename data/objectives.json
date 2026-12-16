@@ -489,7 +489,13 @@
      "Identify risks, limitations, and failure modes of LLM systems",
      "Apply human-in-the-loop validation strategies",
      "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
-     "Address ethical AI considerations (bias, fairness, transparency)"
+     "Address ethical AI considerations (bias, fairness, transparency)",
+     "Separate the safety the model brings from its own training from the safety your layer must add, and avoid relying on trained refusals as a control you own.",
+     "Place screening and authorisation at the right points in the pipeline rather than trusting a single filter on the output.",
+     "Identify where unequal outcomes enter a deployment, and treat fairness as the deploying organisation's responsibility rather than the vendor's.",
+     "Design decision logging so the full trace behind any flagged decision can be retrieved after the fact.",
+     "Route decisions to human review by stakes and reversibility, instead of sending everything to review or nothing.",
+     "Map a stated compliance obligation to the specific control that discharges it, the entry point chosen included, and justify why that control is the one that meets it."
     ],
     "official": true
    },
