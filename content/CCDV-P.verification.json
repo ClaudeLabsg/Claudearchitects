@@ -1,0 +1,23 @@
+[
+  {
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "outcome": "kept",
+    "q": "You are building a production multi-agent system where a supervisor agent delegates research tasks to three specialized worker agents (legal, financial, and technical). Each worker agent makes independent Claude API calls and can take 30-90 seconds to complete. During testing, you observe that when the financial worker encounters an API error (e.g., overloaded_error), the entire orchestration fails and no results are returned from any worker. Which architectural pattern would best ensure partial results are still surfaced to users even when individual workers fail?"
+  },
+  {
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "outcome": "kept",
+    "q": "Your team has deployed a multi-agent content moderation system where Agent A (classifier) analyzes user-submitted content and passes its assessment to Agent B (decision-maker). You discover that Agent B is occasionally making incorrect decisions because it has access to Agent A's full conversation history, including internal reasoning that contains biased patterns from the training process. To enforce proper context isolation between agents, which approach correctly implements context boundaries?"
+  },
+  {
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "outcome": "rejected",
+    "q": "Your agent orchestrates a week-long data analysis pipeline that makes 200+ API calls to Claude, processing financial reports in stages (extraction → validation → synthesis → reporting). The pipeline must survive server restarts and handle rate limit delays. After a restart, you need to resume from the last completed stage without reprocessing. Which checkpointing strategy provides the most reliable resumability?",
+    "why": "key disputed — writer B, solver C (high)"
+  },
+  {
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "outcome": "kept",
+    "q": "You are building a multi-day research assistant that processes large document collections and must maintain conversation context across sessions. Users may close their browser and return days later, and the agent should resume seamlessly. The agent uses Claude 3.5 Sonnet and relies on a 50,000-token system prompt containing document embeddings and analysis guidelines. Which architectural approach best ensures cost-effective resumability while handling potential model version updates?"
+  }
+]

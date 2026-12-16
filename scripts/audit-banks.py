@@ -28,7 +28,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CONTENT = os.path.join(ROOT, "content")
 REPORT = os.path.join(ROOT, "reports", "bank-audit.md")
-BANKS = ["CCAO-F", "CCAR-F", "CCAR-P", "CCDV-F"]
+# Discovered from content/, not hardcoded: a hardcoded list silently excluded
+# CCDV-P from every check here once its bank was generated.
+BANKS = sorted(
+    f[:-5]
+    for f in os.listdir(CONTENT)
+    if f.endswith(".json") and not f.endswith(".verification.json")
+)
 
 findings = defaultdict(list)
 

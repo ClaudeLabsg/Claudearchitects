@@ -1,0 +1,113 @@
+[
+  {
+    "id": "CCDV-P-G001",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "question": "You are building a production multi-agent system where a supervisor agent delegates research tasks to three specialized worker agents (legal, financial, and technical). Each worker agent makes independent Claude API calls and can take 30-90 seconds to complete. During testing, you observe that when the financial worker encounters an API error (e.g., overloaded_error), the entire orchestration fails and no results are returned from any worker. Which architectural pattern would best ensure partial results are still surfaced to users even when individual workers fail?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Implement parallel dispatch with individual try-catch blocks around each worker's API call, aggregate successful responses, and return partial results with explicit indicators of which workers failed."
+      },
+      {
+        "id": "B",
+        "text": "Switch to a sequential supervisor/worker hierarchy where the supervisor calls each worker synchronously and can skip failed workers while continuing to the next one."
+      },
+      {
+        "id": "C",
+        "text": "Use Claude's built-in multi-agent error recovery by setting the 'partial_completion': true parameter in the API request to automatically return results from successful agents."
+      },
+      {
+        "id": "D",
+        "text": "Increase the max_tokens parameter for each worker agent to reduce the likelihood of API errors and ensure all three workers complete successfully."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because implementing parallel dispatch with individual try-catch blocks around each worker's API call allows the system to handle failures gracefully at the worker level, enabling successful workers to return their results while failed workers are explicitly marked. This pattern ensures fault isolation and maximizes the value delivered to users even during partial system failures. Option B is inefficient because sequential processing would significantly increase total latency (90-270 seconds worst case vs. 90 seconds parallel) and doesn't fundamentally solve the error handling problem. Option C is incorrect because 'partial_completion' is not an actual Claude API parameter—proper error handling must be implemented at the application orchestration layer. Option D is wrong because increasing max_tokens doesn't address API errors like overloaded_error, which are service-level issues unrelated to token limits, and this approach fails to implement any actual error recovery mechanism.",
+    "generated": true,
+    "basis": "Parallel agent dispatch patterns with proper error handling allow graceful degradation when individual agents fail, as documented in production multi-agent orchestration best practices. Claude API does not have a 'partial_completion' parameter.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G002",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "question": "Your team has deployed a multi-agent content moderation system where Agent A (classifier) analyzes user-submitted content and passes its assessment to Agent B (decision-maker). You discover that Agent B is occasionally making incorrect decisions because it has access to Agent A's full conversation history, including internal reasoning that contains biased patterns from the training process. To enforce proper context isolation between agents, which approach correctly implements context boundaries?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use separate API calls for each agent and explicitly construct Agent B's messages array to include only the final classification output from Agent A, excluding Agent A's internal chain-of-thought reasoning."
+      },
+      {
+        "id": "B",
+        "text": "Set the 'context_isolation': 'strict' parameter when calling Agent B to prevent it from accessing Agent A's conversation history."
+      },
+      {
+        "id": "C",
+        "text": "Use the same conversation thread for both agents but add a system message before Agent B's turn that instructs it to ignore Agent A's reasoning and focus only on the classification."
+      },
+      {
+        "id": "D",
+        "text": "Enable the 'memory_partition' feature in the Messages API to automatically create separate context boundaries between agent invocations."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it implements proper context isolation through explicit message construction—the only reliable method to control what information Agent B receives. By manually building Agent B's messages array to include only Agent A's final classification output, you ensure Agent B cannot access the biased internal reasoning from Agent A's conversation history. Option B is incorrect because there is no 'context_isolation' parameter in the Claude API. Option C is incorrect because using the same conversation thread means Agent B still has access to Agent A's full history in its context, and system messages instructing the model to ignore information are unreliable compared to actually removing that information from the context. Option D is incorrect because there is no 'memory_partition' feature in the Messages API that automatically creates context boundaries.",
+    "generated": true,
+    "basis": "Context isolation in multi-agent systems requires explicit control of the messages array passed to each API call. Claude API does not have 'context_isolation' or 'memory_partition' parameters; developers must manually construct message histories to enforce boundaries.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "CCDV-P-G003",
+    "exam": "CCDV-P",
+    "type": "single",
+    "domain": "Advanced Agent Architecture and Orchestration",
+    "question": "You are building a multi-day research assistant that processes large document collections and must maintain conversation context across sessions. Users may close their browser and return days later, and the agent should resume seamlessly. The agent uses Claude 3.5 Sonnet and relies on a 50,000-token system prompt containing document embeddings and analysis guidelines. Which architectural approach best ensures cost-effective resumability while handling potential model version updates?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Store the full conversation history in a database and replay all messages on each resumption, using prompt caching on the system prompt to reduce costs. Implement version detection to clear the cache when the model updates."
+      },
+      {
+        "id": "B",
+        "text": "Serialize the conversation state including all messages and use Claude's built-in session persistence API to automatically restore context across interruptions and model versions."
+      },
+      {
+        "id": "C",
+        "text": "Store only the most recent 10 conversation turns in the database and reconstruct context by summarizing older messages into the system prompt, avoiding prompt caching to ensure compatibility across model versions."
+      },
+      {
+        "id": "D",
+        "text": "Maintain conversation history externally and include the model version identifier in cache keys, automatically invalidating cached content when switching between model versions to prevent cache mismatches."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Option A is correct because it leverages prompt caching on the large 50,000-token system prompt to significantly reduce costs on resumption while storing the complete conversation history for full context restoration, and includes version detection to properly handle cache invalidation when Claude models update. Option B is incorrect because Claude does not provide a built-in session persistence API for automatic state restoration. Option C is wrong because discarding older conversation turns and avoiding prompt caching sacrifices both context quality and cost-efficiency, making it unsuitable for a research assistant that needs full historical context. Option D is flawed because while it attempts to handle version changes, manually including version identifiers in cache keys is unnecessary since prompt caching already handles version transitions appropriately, and this approach adds complexity without the cost benefits of caching the large system prompt as in option A.",
+    "generated": true,
+    "basis": "Prompt caching persists for 5 minutes and reduces costs for repeated content; cache is automatically invalidated when the model version changes, requiring explicit cache management strategies for version transitions.",
+    "keyVerified": true,
+    "verifier": {
+      "model": "anthropic/claude-sonnet-4.5",
+      "agreed": true,
+      "confidence": "high"
+    }
+  }
+]
