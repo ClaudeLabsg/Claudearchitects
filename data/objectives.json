@@ -143,7 +143,10 @@
      "Route documents to specialized extraction workflows based on content classification and integrate validated results with downstream business systems.",
      "Handle errors and unexpected outputs in extraction systems by implementing validation logic that ensures data quality before passing results to backend applications.",
      "Decide how an application reaches Claude - an official SDK or raw REST - and whether a given request should be synchronous, streamed, or handled by an asynchronous pattern suited to high-volume work.",
-     "Handle a streamed response through its event sequence without acting on a partial block, and recover from a stream that stops early without committing a half-written tool call to the conversation history."
+     "Handle a streamed response through its event sequence without acting on a partial block, and recover from a stream that stops early without committing a half-written tool call to the conversation history.",
+     "Decide whether a failure is retriable or terminal before writing a retry path, and establish what the SDK already retries before adding your own.",
+     "Return tool errors to Claude explicitly rather than dropping them, so the model can respond to the failure.",
+     "Handle rate limiting with backoff so that a single throttled response does not take the whole request down."
     ],
     "skills": [
      {
@@ -208,7 +211,12 @@
      "Construct multi-agent architectures that route tasks to specialized Claude agents and aggregate their outputs while maintaining consistency and quality.",
      "Identify and address systematic gaps in AI-generated code by analyzing reviewer feedback, test failures, and domain-specific requirements to improve generation quality.",
      "Integrate Claude into CI/CD pipelines and automated workflows using the Claude Agent SDK, including session management and tool integration for code generation and review tasks.",
-     "Account for sampling and non-determinism when testing: explain why one prompt can return different answers on different runs, and design evals that stay meaningful in spite of it."
+     "Account for sampling and non-determinism when testing: explain why one prompt can return different answers on different runs, and design evals that stay meaningful in spite of it.",
+     "Match the grading method to the shape of the output being graded.",
+     "Build and calibrate a model judge so that its scores are defensible rather than merely available.",
+     "Favour coverage over perfection when assembling an eval set, and recognise a feature that passed every check it had and still produced the wrong value.",
+     "Decide which test level a failure belongs to - unit, functional or end-to-end - and recognise a failure at the seam between components that each passed alone.",
+     "Trace a failure to its source instead of re-running the whole pipeline, and route between tracing and iteration so you pay for iteration only when it is needed."
     ],
     "skills": [
      {
@@ -233,7 +241,10 @@
      "Reason in tokens as the unit of input, output and cost, and treat the context window as a fixed budget that must hold the entire request at once.",
      "Turn extended thinking on and calibrate the effort level where the reasoning earns its cost, and leave it off where it does not.",
      "Return thinking blocks to the API unchanged on subsequent requests, and recognise what breaks when they are edited or dropped.",
-     "Keep a multi-turn session inside its context budget using prompt caching, token counting and compaction, and know what a summariser preserves and what it discards."
+     "Keep a multi-turn session inside its context budget using prompt caching, token counting and compaction, and know what a summariser preserves and what it discards.",
+     "Route with a default model plus an override triggered by a task signal, and judge when to step up a tier and when to step down.",
+     "Reuse the work already done on a stable prefix with prompt caching, and trade latency for a lower bill with the Batches API.",
+     "Treat reliability as a floor that cost is tuned within, and recognise a parallel fan-out multiplying the bill."
     ],
     "skills": [
      {
@@ -296,7 +307,12 @@
      "Configure agents to detect and handle discrepancies, conflicts, and anomalies in data before taking autonomous action, with escalation when confidence thresholds are not met.",
      "Establish audit logging and monitoring for all agent tool calls and decisions to enable post-incident analysis and compliance verification of autonomous system behavior.",
      "Manage a secret after authentication - storage, rotation, and separation from configuration - so that a key never travels with a config file into a repository.",
-     "Choose the authentication pattern that fits the service being integrated, and diagnose a credential flow that works in staging and fails in production."
+     "Choose the authentication pattern that fits the service being integrated, and diagnose a credential flow that works in staging and fails in production.",
+     "Treat prompt injection as the core threat to any agent that reads content it did not write, and design the integration so fetched content cannot issue instructions.",
+     "Distinguish a jailbreak from a prompt injection while recognising that the defence against both takes the same shape.",
+     "Apply least privilege and scoped secrets as a design property of the integration rather than a later hardening step.",
+     "Enforce guardrails with hooks, so a rule is enforcement rather than convention.",
+     "Use OS-level sandboxing as the residual control that remains once identity, scoping and guardrails are in place."
     ],
     "skills": [
      {
