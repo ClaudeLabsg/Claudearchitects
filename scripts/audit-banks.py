@@ -46,6 +46,23 @@ REVIEWED_KEYED_OK = {
     "CCDV-F-0707": "keys that temperature 0 does not guarantee determinism - correct",
 }
 
+# Explanations that MATCH a moved-fact pattern but are not defects, each read
+# by hand on 16 Dec 2026. Two kinds: the explanation states the current
+# behaviour correctly, or the number is a premise the scenario itself sets
+# (a 200K window is still real - Claude Haiku 4.5 has one) and the keyed
+# answer does not depend on it being the current maximum.
+REVIEWED_EXPLANATION_OK = {
+    "CCDV-F-0427": "correctly says budget_tokens is removed and returns 400",
+    "CCDV-F-0711": "correctly says budget_tokens is removed and returns 400",
+    "CCDV-F-0472": "dismisses prefill as insufficient - not recommending it",
+    "CCDV-F-0432": "correctly says sampling parameters are rejected",
+    "CCDV-F-0676": "keys that sampling parameters were removed - correct",
+    "CCDV-F-G780": "rewritten 16 Dec: says the parameters are no longer accepted while keying that sampling itself causes the variation",
+    "CCAR-F-0062": "200K is the scenario's own budget; the key is that tool schemas consume input context, true at any window size",
+    "CCAR-F-0366": "same - the key is context competition, not the number",
+    "CCDV-F-0708": "stem states a 200K window as its premise; the key is that input and output share one budget",
+}
+
 findings = defaultdict(list)
 
 
@@ -131,6 +148,8 @@ ORDER = [
     ("stale-fact-KEYED", "a moved API fact inside the KEYED option - usually a wrong answer"),
     ("stale-fact-KEYED-reviewed-ok", "keyed option matches a moved-fact pattern but was verified correct"),
     ("stale-fact-explanation", "a moved API fact in the explanation - needs a human to judge"),
+    ("stale-fact-explanation-reviewed-ok", "explanation matches a moved-fact pattern but was verified correct"),
+    ("stale-fact-explanation-dismissing-distractor", "the fact sits in a wrong option the explanation is rejecting - usually fine"),
     ("stale-fact-incidental", "a moved API fact in a distractor or the stem - usually harmless"),
     ("duplicate-question", "same question twice, same answer"),
     ("no-explanation", "nothing to learn from"),
@@ -217,6 +236,16 @@ def main():
                     cat = "stale-fact-KEYED-reviewed-ok"
                 elif "KEYED OPTION" in where:
                     cat = "stale-fact-KEYED"
+                elif "explanation" in where and q.get("id") in REVIEWED_EXPLANATION_OK:
+                    cat = "stale-fact-explanation-reviewed-ok"
+                elif "explanation" in where and "distractor" in where:
+                    # The fact is in a WRONG option and the explanation is
+                    # saying why that option fails. "Lowering temperature
+                    # does not find the root cause" reads the same to the
+                    # pattern as "lower the temperature", but it is not a
+                    # defect - it is MORE true now that the parameter is
+                    # gone. 79 of the 83 sampling-parameter hits were this.
+                    cat = "stale-fact-explanation-dismissing-distractor"
                 elif "explanation" in where:
                     cat = "stale-fact-explanation"
                 else:

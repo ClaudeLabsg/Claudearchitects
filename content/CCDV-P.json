@@ -152,7 +152,7 @@
     "exam": "CCDV-P",
     "type": "single",
     "domain": "Advanced Agent Architecture and Orchestration",
-    "question": "Your team runs a customer support system using Claude 3.5 Sonnet that processes 2 million queries per month. The current workflow pattern uses a deterministic decision tree with 4 sequential Claude API calls per query (classification → retrieval → response generation → quality check). Average latency is 8 seconds and the system achieves 94% resolution accuracy. A team member proposes switching to an agentic pattern where Claude autonomously decides which tools to call and when to stop. Production data shows the workflow pattern costs $0.12 per query. Initial agentic prototypes average 6.5 tool calls per query with similar per-call costs but achieve 96% accuracy. What is the most important factor to evaluate before making this architectural change?",
+    "question": "Your team runs a customer support system using Claude Sonnet 5.5 that processes 2 million queries per month. The current workflow pattern uses a deterministic decision tree with 4 sequential Claude API calls per query (classification → retrieval → response generation → quality check). Average latency is 8 seconds and the system achieves 94% resolution accuracy. A team member proposes switching to an agentic pattern where Claude autonomously decides which tools to call and when to stop. Production data shows the workflow pattern costs $0.12 per query. Initial agentic prototypes average 6.5 tool calls per query with similar per-call costs but achieve 96% accuracy. What is the most important factor to evaluate before making this architectural change?",
     "options": [
       {
         "id": "A",
@@ -174,7 +174,7 @@
     "correct": [
       "B"
     ],
-    "explanation": "Option B is correct because the fundamental architectural shift from deterministic workflows to non-deterministic agentic patterns creates significant operational challenges in observability, debugging, and incident response—without proper monitoring infrastructure, you cannot effectively troubleshoot failures or optimize performance when execution paths vary unpredictably across queries. Option A incorrectly assumes cost is the primary concern when the question states both patterns have \"similar per-call costs,\" making the cost increase calculable and manageable rather than a critical evaluation factor. Option C is wrong because Claude 3.5 Sonnet already supports the 200K token context window needed for agentic patterns, and context management is a solved technical requirement rather than an evaluation factor. Option D misidentifies latency as the key concern when the prototype data isn't provided about timing, and modern agentic implementations can actually reduce latency through parallel tool calls and eliminating unnecessary sequential steps—the real risk is operational complexity, not performance degradation.",
+    "explanation": "Option B is correct because the fundamental architectural shift from deterministic workflows to non-deterministic agentic patterns creates significant operational challenges in observability, debugging, and incident response—without proper monitoring infrastructure, you cannot effectively troubleshoot failures or optimize performance when execution paths vary unpredictably across queries. Option A incorrectly assumes cost is the primary concern when the question states both patterns have \"similar per-call costs,\" making the cost increase calculable and manageable rather than a critical evaluation factor. Option C is wrong because Claude Sonnet 5.5 already supports the 1M token context window needed for agentic patterns, and context management is a solved technical requirement rather than an evaluation factor. Option D misidentifies latency as the key concern when the prototype data isn't provided about timing, and modern agentic implementations can actually reduce latency through parallel tool calls and eliminating unnecessary sequential steps—the real risk is operational complexity, not performance degradation.",
     "generated": true,
     "basis": "Agentic patterns with tool use produce non-deterministic execution where Claude decides which tools to call and in what order, making observability and debugging critical architectural concerns when evolving from deterministic workflows",
     "keyVerified": true,
@@ -3646,44 +3646,6 @@
     }
   },
   {
-    "id": "CCDV-P-G100",
-    "exam": "CCDV-P",
-    "type": "single",
-    "domain": "Advanced Debugging and Incident Response",
-    "objective": "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
-    "question": "A production agent logs show that a Claude-powered chatbot intermittently returns stop_reason \"max_tokens\" mid-sentence, but only in conversations exceeding 8 turns. The Messages API request sets max_tokens to 4096. When the failure occurs, the content block contains between 380 and 450 tokens. The harness does not modify the response. The system prompt is 1200 tokens, and the average user message is 150 tokens. Tool results average 600 tokens each, and 2–3 tools are called per conversation. After reviewing the full request size, you find that 8-turn conversations have input contexts of approximately 95,000 tokens. What is the root cause?",
-    "options": [
-      {
-        "id": "A",
-        "text": "The model's context window is exceeded, causing the API to truncate the input and the model to produce incomplete output that hits max_tokens prematurely."
-      },
-      {
-        "id": "B",
-        "text": "The harness is incorrectly calculating token counts and setting max_tokens too low for long conversations."
-      },
-      {
-        "id": "C",
-        "text": "The model is hitting an internal output limit before reaching the requested max_tokens, returning max_tokens as a generic stop_reason."
-      },
-      {
-        "id": "D",
-        "text": "Tool results are malformed and contain escape sequences that inflate the output token count, causing premature termination."
-      }
-    ],
-    "correct": [
-      "A"
-    ],
-    "explanation": "Option A is correct because Claude models have a finite context window (typically 200K tokens for Claude 3 models), and when the input context approaches or exceeds this limit, the API must truncate the input to fit within the window. With 95,000 tokens of input context plus the requested 4096 output tokens, the total approaches the model's limits, causing input truncation that results in incomplete or confused output that terminates early with max_tokens despite only generating 380-450 tokens. Option B is wrong because the harness explicitly does not modify the response, and max_tokens is consistently set to 4096 regardless of conversation length. Option C is incorrect because Claude does not have a separate internal output limit that would cause it to return a misleading stop_reason of \"max_tokens\" when a different limit was hit. Option D is wrong because malformed tool results would not cause the stop_reason to be \"max_tokens\" rather than an error, and the issue occurs predictably at 8+ turns rather than randomly when tool results are present.",
-    "generated": true,
-    "basis": "Claude models have documented context windows (e.g., 200k tokens for recent models). When the input context exceeds the window, the API may truncate earlier messages or fail to process the full context, leading to degraded output quality and premature stops. The stop_reason max_tokens can be returned even when the actual output is far below the requested max_tokens if the model's generation is disrupted by context overflow.",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "high"
-    }
-  },
-  {
     "id": "CCDV-P-G101",
     "exam": "CCDV-P",
     "type": "single",
@@ -4015,7 +3977,7 @@
     "correct": [
       "C"
     ],
-    "explanation": "Option C is correct because Claude's prompt caching feature has different minimum token requirements depending on the specific model being used. Claude 3.5 Sonnet and Claude 3 Opus require a minimum of 1024 tokens for cached content, while Claude 3 Haiku requires 2048 tokens, and newer models like Claude 3.5 Haiku have a 2048 token minimum as well. Option A is incorrect because 512 tokens is below the actual minimum threshold for any current Claude model. Option B is wrong because it incorrectly states that all Claude models share the same 1024-token minimum, when in fact some models like Claude 3 Haiku require 2048 tokens. Option D is incorrect because there is no distinction between caching requirements for system prompts versus user messages—the minimum token threshold applies uniformly to all cached content blocks regardless of their role.",
+    "explanation": "Option C is correct because the minimum cacheable prefix is model-dependent, ranging from 512 to 4096 tokens - there is no single threshold that holds across the range of Claude models, so the only safe answer is to check the minimum for the model you are actually calling. A prefix shorter than that model's minimum is silently not cached: the request succeeds and you simply never see a cache hit, which is why this is worth confirming rather than assuming. Option A is wrong not because 512 never applies - it is the low end of the range - but because it states 512 as a single fixed minimum. Option B is wrong for the same reason, fixing on 1024. Option D is wrong on both counts: 2048 is not a universal requirement, and there is no separate threshold for caching a system prompt as opposed to a user message. At ~8,000 tokens the template here clears every model's minimum.",
     "generated": true,
     "basis": "Prompt caching minimum cacheable prefix is model-dependent and ranges from 512 to 4096 tokens; there is no single universal minimum across all current Claude models.",
     "keyVerified": true,
