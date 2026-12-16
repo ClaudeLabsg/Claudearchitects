@@ -446,7 +446,14 @@
     "weight": 21,
     "questions": 25,
     "objectives": [
-     "Evaluate connection protocols and select the appropriate integration mechanism"
+     "Evaluate connection protocols and select the appropriate integration mechanism",
+     "Evaluate an agent or subagent tool configuration against least-privilege and minimal-footprint principles, and decide which connections to remove, scope down, or replace with a context-efficient access pattern.",
+     "Analyse an integration design's authentication and authorisation posture for credential exposure and privilege-escalation risk, and specify the mitigation for each.",
+     "For a system whose dominant constraint is accuracy or latency, choose among retrieval depth, model tier, caching and call pattern the change that relieves the binding constraint at least cost to the other.",
+     "Locate the instrumentation gap that let a described failure go undetected in a scaled agentic architecture, and choose the monitoring strategy that would have surfaced it.",
+     "Select among a pre-built RAG pipeline, agentic search with tools and full-corpus context on corpus characteristics, query pattern and latency and cost limits, and where indexing is chosen, specify the contextual-retrieval and fallback configuration.",
+     "Weigh progressive discovery against loading everything into context up front, and pick the strategy whose context economics fit the task's stated demands and latency tolerance.",
+     "Diagnose the failure pattern in a production integration's error traces or throughput data and specify the reliability control - rate-limit handling, retry and backoff, idempotency for side-effecting tools, or fallback routing - that addresses it without introducing duplicate effects."
     ],
     "official": true
    },
