@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BLUEPRINT, examStats } from "@/lib/exams";
+import { BLUEPRINT, examStats, GUIDE, BANK_REVIEWED } from "@/lib/exams";
 import type { ExamId, ExamMeta } from "@/lib/types";
 
 /**
@@ -75,6 +75,12 @@ export default function ExamOverview({
               The official blueprint. Full mock exams on this page are sampled
               to these weights, so a practice paper carries the same mix of
               topics as the real one.
+            </p>
+            <p className="mt-1.5 text-sm text-[var(--muted)]">
+              Blueprint from the {exam.code} exam guide, version{" "}
+              {GUIDE[exam.id as ExamId].version}, effective{" "}
+              {GUIDE[exam.id as ExamId].effective}. Objectives and answer
+              keys last checked against it on {BANK_REVIEWED}.
             </p>
             <ul className="mt-4 space-y-2.5">
               {[...blueprint]

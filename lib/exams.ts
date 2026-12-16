@@ -149,6 +149,24 @@ export const PRACTICE_EXAMS: ExamMeta[] = EXAMS.filter(
   (e) => (BANKS[e.id]?.length ?? 0) > 0,
 );
 
+/**
+ * The guide each exam's blueprint was read from. Read the EFFECTIVE DATE, not
+ * the version number: CCAO-F, CCDV-F and CCAR-P are "Version 1.1 · Effective
+ * December 7, 2026", while CCAR-F is a DIFFERENT Version 1.1 effective
+ * November 2026 and was not part of that update. Two exams sharing a version
+ * number does not mean they share a blueprint.
+ */
+export const GUIDE: Record<ExamId, { version: string; effective: string }> = {
+  "CCAO-F": { version: "1.1", effective: "7 December 2026" },
+  "CCDV-F": { version: "1.1", effective: "7 December 2026" },
+  "CCAR-P": { version: "1.1", effective: "7 December 2026" },
+  "CCAR-F": { version: "1.1", effective: "November 2026" },
+  "CCDV-P": { version: "1.0", effective: "November 2026" },
+};
+
+/** When the banks were last checked against the guides. Update with the work. */
+export const BANK_REVIEWED = "16 December 2026";
+
 export function getExam(id: string): ExamMeta | undefined {
   return EXAMS.find((e) => e.id === id);
 }
