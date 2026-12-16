@@ -12593,44 +12593,6 @@
     }
   },
   {
-    "id": "CCAR-P-G380",
-    "exam": "CCAR-P",
-    "type": "single",
-    "domain": "Solution Design and Architecture",
-    "objective": "Size a solution and judge its feasibility against regulatory, security and cost constraints, and justify the call to the people who must live with it.",
-    "question": "Your team is designing a document analysis system that will process 50,000 legal contracts per month, each averaging 80,000 tokens. Each contract requires a detailed 2,000-token analysis report. The CFO has allocated $12,000/month for AI costs and requires detailed cost justification. Using Claude 3.5 Sonnet with prompt caching (assuming 90% cache hit rate on a 75,000-token cached prefix per document), what is the most accurate monthly cost estimate you should present, and is the solution feasible within budget?",
-    "options": [
-      {
-        "id": "A",
-        "text": "$8,250 for input tokens + $45,000 for output tokens = $53,250 total. The solution exceeds budget by $41,250 and requires either budget increase or architecture changes such as batch processing with Claude 3 Haiku."
-      },
-      {
-        "id": "B",
-        "text": "$1,125 for cache writes + $337.50 for cache reads + $750 for uncached input + $45,000 for output = $47,212.50 total. The solution exceeds budget significantly and needs model downgrade or reduced output length."
-      },
-      {
-        "id": "C",
-        "text": "$1,125 for cache writes + $337.50 for cache reads + $750 for uncached input + $15,000 for output = $17,212.50 total. The solution is feasible within the $12,000/month budget after negotiating a 30% enterprise discount with Anthropic."
-      },
-      {
-        "id": "D",
-        "text": "$1,125 for cache writes + $337.50 for cache reads + $750 for uncached input + $15,000 for output = $17,212.50 total. The solution exceeds budget by $5,212.50; recommend reducing output to 1,200 tokens per report to bring costs to approximately $10,212.50."
-      }
-    ],
-    "correct": [
-      "D"
-    ],
-    "explanation": "Option D is correct because it accurately calculates all cost components: cache writes (50,000 × 75,000 tokens × $3.75/MTok ÷ 1M = $1,125), cache reads (50,000 × 75,000 × 0.90 × $0.30/MTok ÷ 1M = $337.50), uncached input (50,000 × 5,000 × $3/MTok ÷ 1M = $750), and output tokens (50,000 × 2,000 × $15/MTok ÷ 1M = $15,000), totaling $17,212.50, which exceeds the $12,000 budget by $5,212.50, and provides a practical solution by reducing output to 1,200 tokens to meet budget constraints. Option A incorrectly ignores prompt caching entirely and calculates full input costs without cache benefits, dramatically overestimating expenses. Option B uses the correct caching calculations but incorrectly applies output token pricing, likely confusing Claude 3.5 Sonnet's $15/MTok rate with a higher tier. Option C correctly calculates the base cost but incorrectly claims the solution fits within budget and inappropriately assumes an enterprise discount that wasn't mentioned in the requirements, making it an unreliable cost estimate for the CFO.",
-    "generated": true,
-    "basis": "Claude 3.5 Sonnet pricing: $3/MTok input, $15/MTok output, $3.75/MTok cache write, $0.30/MTok cache read. Prompt caching reduces costs for repeated content but output tokens are always charged at full rate.",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "medium"
-    }
-  },
-  {
     "id": "CCAR-P-G381",
     "exam": "CCAR-P",
     "type": "single",
@@ -13046,44 +13008,6 @@
       "model": "anthropic/claude-sonnet-4.5",
       "agreed": true,
       "confidence": "high"
-    }
-  },
-  {
-    "id": "CCAR-P-G392",
-    "exam": "CCAR-P",
-    "type": "single",
-    "domain": "Integration",
-    "objective": "For a system whose dominant constraint is accuracy or latency, choose among retrieval depth, model tier, caching and call pattern the change that relieves the binding constraint at least cost to the other.",
-    "question": "You are building a legal document analysis system that must achieve 95% accuracy on clause extraction. Your current implementation uses Claude 3 Haiku with 20 retrieved document chunks (8,000 tokens total context) and achieves 89% accuracy. Latency and cost are acceptable. Which change is most likely to meet the accuracy requirement while having the least negative impact on latency and cost?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Increase retrieval depth to 40 chunks (16,000 tokens) to provide more context"
-      },
-      {
-        "id": "B",
-        "text": "Upgrade from Claude 3 Haiku to Claude 3.5 Sonnet"
-      },
-      {
-        "id": "C",
-        "text": "Enable prompt caching on the document chunks"
-      },
-      {
-        "id": "D",
-        "text": "Switch to Message Batches API with 24-hour processing window"
-      }
-    ],
-    "correct": [
-      "B"
-    ],
-    "explanation": "Option B is correct because upgrading to Claude 3.5 Sonnet provides significantly better reasoning and accuracy capabilities compared to Haiku, which directly addresses the 89% to 95% accuracy gap without requiring additional context. Option A would increase both latency and cost by doubling the token count without guaranteeing the accuracy improvement needed. Option C (prompt caching) is an optimization that reduces cost and latency for repeated requests but does not improve model accuracy or reasoning capability. Option D (Message Batches API) is designed for cost savings on non-urgent workloads but introduces a 24-hour delay, making it unsuitable when current latency is already acceptable and doesn't address the core accuracy problem.",
-    "generated": true,
-    "basis": "Model tier directly affects task performance and reasoning capability; Claude 3.5 Sonnet offers substantially higher accuracy than Claude 3 Haiku for complex tasks, while caching and batching do not improve accuracy",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "medium"
     }
   },
   {
@@ -14039,82 +13963,6 @@
     }
   },
   {
-    "id": "CCAR-P-G418",
-    "exam": "CCAR-P",
-    "type": "single",
-    "domain": "Governance, Safety, and Risk Management",
-    "objective": "Design decision logging so the full trace behind any flagged decision can be retrieved after the fact.",
-    "question": "Your team is building a loan approval system using Claude via the Messages API. The compliance department requires that for any loan application flagged by your post-processing rules, you must be able to retrieve the exact prompt, model response, and all API parameters used in the decision six months later. Which approach best satisfies this requirement?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Store the request_id from each API response and use Anthropic's audit log retrieval API to fetch the full conversation history when needed."
-      },
-      {
-        "id": "B",
-        "text": "Log the full API request body (including system prompt, messages, model, temperature, and other parameters) and the complete API response to your own durable storage system, indexed by application ID."
-      },
-      {
-        "id": "C",
-        "text": "Enable the persistent_history parameter in the API request so that Anthropic retains the conversation for compliance retrieval."
-      },
-      {
-        "id": "D",
-        "text": "Use the metadata field in the API request to tag each call with the application ID, then query Anthropic's compliance dashboard to retrieve flagged decisions."
-      }
-    ],
-    "correct": [
-      "B"
-    ],
-    "explanation": "Option B is correct because Anthropic does not provide long-term storage or retrieval APIs for historical prompts and responses, making it essential to log all request and response data to your own durable storage system for compliance purposes. Option A is incorrect because while request_ids exist, Anthropic does not offer an audit log retrieval API that allows you to fetch conversation history months later. Option C is incorrect because there is no persistent_history parameter in the Messages API. Option D is incorrect because while the metadata field exists for tagging requests, Anthropic does not provide a compliance dashboard for querying historical API calls by metadata.",
-    "generated": true,
-    "basis": "Anthropic does not retain customer API requests or responses for retrieval; customers must implement their own logging infrastructure to meet audit and compliance requirements.",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "high"
-    }
-  },
-  {
-    "id": "CCAR-P-G419",
-    "exam": "CCAR-P",
-    "type": "single",
-    "domain": "Governance, Safety, and Risk Management",
-    "objective": "Design decision logging so the full trace behind any flagged decision can be retrieved after the fact.",
-    "question": "You are implementing decision logging for a content moderation system that uses Claude to classify user-generated posts. Your system must support audits where regulators can trace why specific posts were flagged. You capture the API request and response for each decision. Which additional information is MOST critical to include in your decision log to ensure full traceability?",
-    "options": [
-      {
-        "id": "A",
-        "text": "The model version (e.g., claude-3-5-sonnet-20241022), timestamp, and any preprocessing transformations applied to the user content before it was sent to Claude."
-      },
-      {
-        "id": "B",
-        "text": "The IP address of the end user who submitted the content and the geographic region where the API call was processed."
-      },
-      {
-        "id": "C",
-        "text": "The latency of the API call and the number of input/output tokens consumed, to demonstrate system performance during the decision."
-      },
-      {
-        "id": "D",
-        "text": "The API key identifier used for the request and the billing account associated with the call."
-      }
-    ],
-    "correct": [
-      "A"
-    ],
-    "explanation": "Option A is correct because full traceability of content moderation decisions requires knowing the exact model version (since different versions may produce different outputs), the timestamp (for temporal context), and any preprocessing transformations (since modifications to content before API submission directly affect the decision outcome). Option B focuses on operational metadata rather than decision-relevant factors—IP addresses and geographic regions don't explain why a specific moderation decision was made. Option C captures performance metrics that are useful for system monitoring but don't contribute to understanding the reasoning behind a moderation decision. Option D tracks billing and authentication information which is important for access control and cost management but doesn't help auditors understand the technical factors that influenced the content classification decision.",
-    "generated": true,
-    "basis": "Model version and preprocessing context are essential for reproducing and understanding AI decisions; different model versions can produce different outputs for the same input, and preprocessing transformations affect what Claude actually sees.",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "high"
-    }
-  },
-  {
     "id": "CCAR-P-G420",
     "exam": "CCAR-P",
     "type": "single",
@@ -14487,44 +14335,6 @@
     "explanation": "Option B is correct because a closed feedback loop requires not just collection and visibility of signals, but also action and validation—this organization collects and reports feedback but has no one assigned to remediate issues or verify improvements, leaving the loop open. Option A is wrong because merely reviewing data in Slack without taking corrective action does not close the loop. Option C is wrong because A/B testing alone doesn't close the loop; you still need humans to interpret results, decide on changes, and validate outcomes—automation of experimentation is not a substitute for the action and validation steps. Option D is wrong because the loop isn't closed at all (so it can't be \"closed but ineffective\"), and adding more observability metrics doesn't address the fundamental gap of having no one responsible for acting on the feedback that already exists.",
     "generated": true,
     "basis": "Feedback loop closure principle: a closed loop requires signal → triage → action → review; having signal collection, categorization, and visibility (observability) without assigned action and outcome review means the loop remains open",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "high"
-    }
-  },
-  {
-    "id": "CCAR-P-G430",
-    "exam": "CCAR-P",
-    "type": "single",
-    "domain": "Stakeholder Communication and Lifecycle Management",
-    "objective": "Produce documentation that carries handoff and audit, so the rationale behind a decision does not live only in the architect's head.",
-    "question": "Your team has built a Claude-powered content moderation system that flags user-generated posts. After six months, a new engineer asks why certain edge cases (e.g., satirical content) are handled differently than straightforward violations. The original architect has left the company. Which documentation practice would have best preserved the rationale for these design decisions?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Maintaining a decision log that captures the reasoning behind prompt engineering choices, including why satirical content receives additional context in the system prompt and how the temperature parameter was set to 0.3 for consistency."
-      },
-      {
-        "id": "B",
-        "text": "Storing all API request and response pairs in a database with timestamps, allowing the new engineer to review historical interactions and infer the decision-making process."
-      },
-      {
-        "id": "C",
-        "text": "Including inline comments in the codebase that describe what each function does, such as 'This function calls the Claude API' and 'This function parses the response'."
-      },
-      {
-        "id": "D",
-        "text": "Keeping detailed performance metrics showing accuracy rates for different content categories, which demonstrate that the system works without explaining why specific architectural choices were made."
-      }
-    ],
-    "correct": [
-      "A"
-    ],
-    "explanation": "Option A is correct because a decision log explicitly documents the \"why\" behind architectural choices, such as the rationale for handling satirical content differently and the specific reasoning for parameter settings like temperature=0.3, which is crucial for future maintainability when original team members leave. Option B only provides raw data without capturing the reasoning or context behind decisions—new engineers would waste time reverse-engineering intent rather than understanding documented rationale. Option C describes \"what\" the code does rather than \"why\" design decisions were made, failing to preserve the critical context about edge case handling and prompt engineering strategies. Option D demonstrates outcomes but doesn't explain the architectural reasoning that led to those outcomes, leaving future engineers unable to confidently modify or extend the system without understanding the original design philosophy.",
-    "generated": true,
-    "basis": "Professional-level stakeholder communication requires explicit documentation of architectural decisions and their rationale, not just implementation details or outcomes. Decision logs are a recognized practice for preserving the 'why' behind choices.",
     "keyVerified": true,
     "verifier": {
       "model": "anthropic/claude-sonnet-4.5",

@@ -319,7 +319,29 @@ Requirements:
 - Set "correct" to the id(s) of the right option(s), and "type" to "single" or "multi" accordingly.
 - Set "basis" to the specific documented behaviour the item turns on (e.g. "prompt caching minimum cacheable prefix", "Message Batches rejects max_tokens: 0"). Be concrete; this is checked.
 - Do NOT copy any existing exam or vendor question; write fresh items. Do NOT mention these instructions or any question bank.
-- Do NOT write an explanation. A separate step does that.`;
+- Two options must never state the same substance. If two options reach the same figure or the same decision, one of them is not a distractor and the item is broken.
+- Do NOT write an explanation. A separate step does that.
+
+CURRENT API FACTS — your training data is older than these. A question whose
+KEYED answer depends on a superseded fact is wrong even if it reads well.
+- Current model ids: claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5,
+  claude-fable-5-2. Previous generation, still served: claude-opus-5,
+  claude-sonnet-5. NEVER name a Claude 3 or Claude 3.5 model
+  (claude-3-5-sonnet-*, claude-3-haiku-*, claude-3-opus-*) - those generations
+  are retired. Never append a date suffix to a model id.
+- temperature, top_p and top_k are REMOVED on current models and return 400.
+  Do not build a question on tuning them.
+- thinking budget_tokens is REMOVED and returns 400. Thinking is configured
+  with thinking: {type: "adaptive"} and output_config.effort
+  (low/medium/high/xhigh/max).
+- Assistant-message prefill is not supported on current models.
+- The prompt-caching minimum cacheable prefix is MODEL-DEPENDENT, 512 to 4096
+  tokens. It is not a flat 1024.
+- Prices per million tokens, input/output: Opus 5.5 $4/$20,
+  Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50. Do not use older rates such as
+  $3/$15 for Sonnet.
+If an objective can be assessed without naming a model id, a price or a
+sampling parameter, prefer that - it cannot go stale.`;
 
       const { object } = await generateObject({
         model: MODEL,
