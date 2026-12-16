@@ -1,0 +1,84 @@
+[
+  {
+    "domain": "Capability, Model, and Context Selection",
+    "outcome": "rejected",
+    "q": "A market researcher needs Claude to investigate a complex competitive landscape by synthesizing information from multiple industry reports, news sources, and market analyses to produce a comprehensive strategic brief with citations. Which entry point provides the capabilities best suited for this task?",
+    "why": "key disputed — writer C, solver B (high)"
+  },
+  {
+    "domain": "Capability, Model, and Context Selection",
+    "outcome": "kept",
+    "q": "A software team needs to collaboratively develop a comprehensive API documentation site over the next two weeks. The project will involve multiple iterations, feedback from stakeholders, and integration of code examples, architecture diagrams, and usage guides. Which Claude entry point should they select to maximize the quality of their output?"
+  },
+  {
+    "domain": "Capability, Model, and Context Selection",
+    "outcome": "duplicate",
+    "q": "A data analyst needs to quickly ask Claude to explain the difference between two SQL join types during a meeting. The question is straightforward and requires a brief explanation that will be used immediately. Which entry point should they choose?",
+    "why": "same question as CCAO-F-G377 (judged; overlap 0.13)"
+  },
+  {
+    "domain": "Capability, Model, and Context Selection",
+    "outcome": "duplicate",
+    "q": "A customer service team wants to give Claude access to their company's product catalog, warranty policies, and troubleshooting guides so that it can answer support questions consistently. The documentation is stable and will be referenced across thousands of customer conversations. Which capability layer is most appropriate for providing this information to Claude?",
+    "why": "same question as CCAO-F-0099 (judged; overlap 0.21)"
+  },
+  {
+    "domain": "Capability, Model, and Context Selection",
+    "outcome": "duplicate",
+    "q": "You are building a data analysis application where Claude needs to perform statistical calculations on user-provided datasets and ensure the mathematical results are accurate before presenting them. Which capability layer should you use to verify the computational accuracy of these calculations?",
+    "why": "same question as CCAO-F-0188 (judged; overlap 0.22)"
+  },
+  {
+    "domain": "Capability, Model, and Context Selection",
+    "outcome": "kept",
+    "q": "A financial advisory application needs Claude to follow a specific multi-step process for evaluating investment portfolios: first assess risk tolerance, then analyze asset allocation, and finally generate recommendations following regulatory compliance rules. Which capability layer is designed to define this type of structured procedure?"
+  },
+  {
+    "domain": "Configuration and Knowledge Management",
+    "outcome": "rejected",
+    "q": "You are configuring a Project that will answer questions about internal HR policies stored in Google Drive. The policies are static and change only once per quarter. You want Claude's responses to include citations showing which specific document each piece of information came from. What is the most appropriate knowledge source configuration?",
+    "why": "key disputed — writer A, solver C (medium)"
+  },
+  {
+    "domain": "Configuration and Knowledge Management",
+    "outcome": "duplicate",
+    "q": "Your team is building a customer support assistant that needs access to your company's product documentation, which is updated weekly on an external content management system. The documentation consists of 50 markdown files totaling 200KB. You need to ensure Claude always has access to the most current version without manual intervention. Which knowledge source should you choose?",
+    "why": "same question as CCAO-F-0357 (judged; overlap 0.16)"
+  },
+  {
+    "domain": "Configuration and Knowledge Management",
+    "outcome": "kept",
+    "q": "Your organization has a 15MB PDF compliance manual that was finalized last year and will not change. You need Claude to reference this manual when answering compliance questions in a Project. The manual must remain accessible for the next two years. Which approach should you take?"
+  },
+  {
+    "domain": "Responsible Use, Data Protection, and Governance",
+    "outcome": "kept",
+    "q": "Your team is evaluating a third-party Skill called \"DataEnricher\" that promises to enhance customer records by cross-referencing external databases. The Skill's description states it can access conversation history and user-provided files. Before enabling this Skill in your Claude workspace, what is the MOST important risk factor to assess first?"
+  },
+  {
+    "domain": "Responsible Use, Data Protection, and Governance",
+    "outcome": "kept",
+    "q": "You are reviewing a Skill named \"ReportGenerator\" for potential use in your finance department. The Skill's permission manifest shows it requests access to: (1) the current conversation, (2) uploaded files, and (3) the ability to make external API calls to an analytics service. The Skill author is listed as \"FinTools Inc.\" but you are unfamiliar with this organization. What should you do before enabling this Skill?"
+  },
+  {
+    "domain": "Responsible Use, Data Protection, and Governance",
+    "outcome": "duplicate",
+    "q": "Your organization's data governance policy prohibits sharing customer PII with third-party services. You are evaluating a Skill called \"SentimentAnalyzer\" that analyzes customer feedback. The Skill's documentation states it sends conversation text to an external sentiment analysis API operated by the Skill author. Based on this information, what is the appropriate action?",
+    "why": "same question as CCAO-F-G380 (judged; overlap 0.16)"
+  },
+  {
+    "domain": "Responsible Use, Data Protection, and Governance",
+    "outcome": "kept",
+    "q": "Your marketing team wants to use Claude to generate personalized email content based on customer purchase history. Your company's data governance policy explicitly permits using customer transaction data for marketing purposes with proper consent. However, you notice that the proposed implementation would send detailed customer financial information to Claude without any preprocessing or anonymization. What should be your primary concern?"
+  },
+  {
+    "domain": "Responsible Use, Data Protection, and Governance",
+    "outcome": "kept",
+    "q": "A healthcare startup has received legal approval from their compliance team to use Claude for triaging patient symptom descriptions and suggesting which medical specialty the patient should consult. The legal team confirmed this falls within their telemedicine license. As the AI implementation lead, what is the most important ethical consideration you should evaluate separately from the legal approval?"
+  },
+  {
+    "domain": "Responsible Use, Data Protection, and Governance",
+    "outcome": "kept",
+    "q": "Your organization's AI policy allows using Claude for any internal business process that doesn't involve customer data. Your HR department proposes using Claude to analyze employee performance review text and generate numerical performance scores that will directly determine bonus allocations. This use case is within policy. What ethical concern should you raise?"
+  }
+]

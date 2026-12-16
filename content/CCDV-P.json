@@ -1415,7 +1415,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Use prompt caching by placing the incident record in a cache_control block in the system parameter, ensuring it exceeds the 1024-token minimum for caching."
+        "text": "Use prompt caching by placing the incident record in a cache_control block in the system parameter, checking that the cached prefix meets the minimum cacheable length for the model in use."
       },
       {
         "id": "B",
@@ -1436,43 +1436,6 @@
     "explanation": "Option A is correct because prompt caching allows you to cache the large 45,000-token incident record that remains mostly unchanged across the three API calls, dramatically reducing both cost (up to 90% savings on cached tokens) and latency for subsequent requests. By placing the incident record in a cache_control block in the system parameter, it will be cached after the first call and reused in the second and third calls, while only the new engineer-added details need to be processed as fresh tokens. Option B is incorrect because the Message Batches API is designed for processing independent requests in bulk, but here you need sequential calls where each revision builds on the previous one with new engineer input. Option C is wrong because summarizing before each call would lose critical incident details needed for accurate postmortem generation and would actually increase costs by requiring additional API calls. Option D is incorrect because splitting the incident record would fragment the context, preventing Claude from understanding the full incident timeline and relationships between events, resulting in incoherent postmortem sections.",
     "generated": true,
     "basis": "Prompt caching allows reuse of cached prompt prefixes across multiple requests when the prefix exceeds 1024 tokens, significantly reducing cost and latency for repeated large context.",
-    "keyVerified": true,
-    "verifier": {
-      "model": "anthropic/claude-sonnet-4.5",
-      "agreed": true,
-      "confidence": "high"
-    }
-  },
-  {
-    "id": "CCDV-P-G040",
-    "exam": "CCDV-P",
-    "type": "single",
-    "domain": "Advanced Debugging and Incident Response",
-    "question": "Your incident response system uses Claude to analyze logs and determine if an alert represents a genuine P1 incident. The system must respond within 10 seconds to meet SLA requirements. Initial testing shows that Claude's analysis of the full log context (12,000 tokens) plus generation takes 18 seconds on average. The log structure is consistent: the most recent 2,000 tokens contain critical error details, while earlier tokens provide historical context. Which optimization will most effectively reduce response time while maintaining triage accuracy?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Switch from claude-3-5-sonnet-20241022 to claude-3-haiku-20240307 to reduce processing time for the full 12,000-token context."
-      },
-      {
-        "id": "B",
-        "text": "Implement prompt caching for the log context and reuse it across multiple triage requests to reduce per-request latency."
-      },
-      {
-        "id": "C",
-        "text": "Restructure your prompt to place the most recent 2,000 tokens of logs first, then add historical context, allowing Claude to make faster decisions with early critical information."
-      },
-      {
-        "id": "D",
-        "text": "Use extended thinking by setting the thinking budget parameter to prioritize speed over reasoning depth for time-sensitive triage."
-      }
-    ],
-    "correct": [
-      "A"
-    ],
-    "explanation": "Option A is correct because switching to Claude 3 Haiku provides significantly faster processing speeds while maintaining strong performance for structured tasks like log analysis, making it ideal for meeting the 10-second SLA requirement with the full 12,000-token context. Option B is incorrect because prompt caching reduces costs and speeds up subsequent requests, but it doesn't help with the initial request latency that must meet the SLA, and each new incident likely has unique log content. Option C is incorrect because restructuring prompt order doesn't reduce the actual processing time—Claude still needs to process all 12,000 tokens regardless of their arrangement, and response generation only begins after the full prompt is processed. Option D is incorrect because extended thinking actually increases latency by adding an internal reasoning step before generating the response, which would make the system even slower and further exceed the 10-second requirement.",
-    "generated": true,
-    "basis": "Claude 3 Haiku is optimized for speed and lower latency compared to Claude 3.5 Sonnet, making it suitable for time-sensitive applications where response time is critical.",
     "keyVerified": true,
     "verifier": {
       "model": "anthropic/claude-sonnet-4.5",
