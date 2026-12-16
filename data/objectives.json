@@ -182,7 +182,13 @@
      "Configure Claude Code with custom commands and CLAUDE.md settings to enforce team-specific patterns for testing, error handling, module organization, and code review workflows.",
      "Implement agents that perform code analysis and debugging by correlating production errors with source code to identify root causes in complex systems.",
      "Generate structured code review outputs including severity levels, affected line numbers, remediation guidance, and deployment impact assessments in JSON format.",
-     "Develop refactoring agents that identify outdated patterns, suggest modernization replacements, and generate implementation code while managing dependencies across multiple services."
+     "Develop refactoring agents that identify outdated patterns, suggest modernization replacements, and generate implementation code while managing dependencies across multiple services.",
+     "Work with Claude Code's permission modes - approvals, gates and constraints - and state what bypass mode removes and when losing that prompt is unacceptable.",
+     "Place the human review gate at the point where the worst-case cost of an unreviewed action justifies it.",
+     "Assemble Claude Code configuration knowing where each settings file lives and who it applies to.",
+     "Carry durable project context with CLAUDE.md and rules files scoped to where they apply, and recognise a CLAUDE.md that has grown so large the rules stop landing.",
+     "Run your own scripts at fixed points in the agent lifecycle with hooks, and delegate work to a subagent in an isolated context.",
+     "Package a workflow as a plugin - skills, custom commands, marketplace install - give it an explicit entry point, and apply the portability rules that keep it working on someone else's machine."
     ],
     "skills": [
      {
@@ -288,7 +294,9 @@
      "Validate and sanitize all inputs and outputs in agent workflows to prevent injection attacks, data leakage, and misuse of tool results across agent handoffs.",
      "Implement human escalation checkpoints and approval workflows for high-risk agent actions such as financial transactions, refunds, and account modifications.",
      "Configure agents to detect and handle discrepancies, conflicts, and anomalies in data before taking autonomous action, with escalation when confidence thresholds are not met.",
-     "Establish audit logging and monitoring for all agent tool calls and decisions to enable post-incident analysis and compliance verification of autonomous system behavior."
+     "Establish audit logging and monitoring for all agent tool calls and decisions to enable post-incident analysis and compliance verification of autonomous system behavior.",
+     "Manage a secret after authentication - storage, rotation, and separation from configuration - so that a key never travels with a config file into a repository.",
+     "Choose the authentication pattern that fits the service being integrated, and diagnose a credential flow that works in staging and fails in production."
     ],
     "skills": [
      {
@@ -322,7 +330,11 @@
      "Integrate Claude agents with code analysis and repository navigation tools via MCP to enable automated code review, architecture understanding, and template generation.",
      "Trace the tool-use loop and the message block structure of a tool-use conversation, and say what each turn must contain.",
      "Write tool schemas and descriptions that Claude selects correctly, and diagnose a wrong-tool selection caused by the description rather than the model.",
-     "Use MCP as an alternative to authoring tool schemas by hand, and place it correctly within the tool-use loop."
+     "Use MCP as an alternative to authoring tool schemas by hand, and place it correctly within the tool-use loop.",
+     "Distinguish an MCP server from wiring a tool directly, including the resources and prompts a server exposes alongside its tools.",
+     "Choose the transport and the configuration scope for an MCP server, deciding who loads it.",
+     "Write permission rules that target a single MCP tool rather than the whole server.",
+     "Account for the context cost an MCP server adds, and use prompt caching for the part of the request that repeats."
     ],
     "skills": [
      {
