@@ -525,7 +525,10 @@
     "objectives": [
      "Configure Claude tools and environments for teams (e.g., Claude Code)",
      "Improve developer workflows using AI-assisted tooling",
-     "Support debugging and operational issue resolution"
+     "Support debugging and operational issue resolution",
+     "Package a Claude Code workflow proven on one team for the whole organisation - plugin contents (skills, hooks, subagents, commands, MCP configuration), marketplace and managed settings - and decide which controls are enforced centrally and which are left to teams, so it stays safe running unattended.",
+     "Configure the Claude Agent SDK or Claude Code - permission modes, hooks, subagent definitions, headless or CI operation - within the safety and automation guardrails a team has stated.",
+     "Define the verification checklist that keeps human accountability for AI-generated code, and identify the control in a team's review process that preserves it."
     ],
     "official": true
    }
