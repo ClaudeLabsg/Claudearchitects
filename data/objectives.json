@@ -110,7 +110,11 @@
      "Configure specialized subagents to perform domain-specific analysis tasks such as document review, data auditing, research synthesis, or code examination.",
      "Integrate MCP tools and backend service connections into agents to enable access to external systems, databases, and APIs required for task execution.",
      "Develop coordination logic that aggregates, synthesizes, or processes outputs from multiple subagents to produce final results or recommendations.",
-     "Build multi-tier agent hierarchies where a primary coordinator validates inputs, distributes work to specialized subagents, and manages task dependencies."
+     "Build multi-tier agent hierarchies where a primary coordinator validates inputs, distributes work to specialized subagents, and manages task dependencies.",
+     "Decide whether a problem calls for a workflow or an agent before writing the implementation, and justify the choice.",
+     "Choose the wiring path for an agent - who runs the loop, the application or a managed service - and state what that choice stops you owning and what it hands you instead.",
+     "Place human-in-the-loop checkpoints at the points in an agent's run where they actually change the outcome.",
+     "Recognise over-tooling and under-tooling in an agent's tool set, and correct the balance."
     ],
     "skills": [
      {
@@ -138,7 +142,8 @@
      "Design document processing pipelines that extract structured data from unstructured documents using Claude and validate outputs against JSON schemas.",
      "Route documents to specialized extraction workflows based on content classification and integrate validated results with downstream business systems.",
      "Handle errors and unexpected outputs in extraction systems by implementing validation logic that ensures data quality before passing results to backend applications.",
-     "Decide how an application reaches Claude - an official SDK or raw REST - and whether a given request should be synchronous, streamed, or handled by an asynchronous pattern suited to high-volume work."
+     "Decide how an application reaches Claude - an official SDK or raw REST - and whether a given request should be synchronous, streamed, or handled by an asynchronous pattern suited to high-volume work.",
+     "Handle a streamed response through its event sequence without acting on a partial block, and recover from a stream that stops early without committing a half-written tool call to the conversation history."
     ],
     "skills": [
      {
@@ -219,7 +224,10 @@
      "Diagnose model behavior changes and performance degradation by distinguishing between model updates, configuration drift, and prompt/data variations.",
      "Match document processing workflows to appropriate Claude capabilities (extraction, structured output, batch processing) based on latency, accuracy, and volume requirements.",
      "Treat the reasoning mode as a setting separate from the choice of model, and pick the two as composable levers rather than as one decision.",
-     "Reason in tokens as the unit of input, output and cost, and treat the context window as a fixed budget that must hold the entire request at once."
+     "Reason in tokens as the unit of input, output and cost, and treat the context window as a fixed budget that must hold the entire request at once.",
+     "Turn extended thinking on and calibrate the effort level where the reasoning earns its cost, and leave it off where it does not.",
+     "Return thinking blocks to the API unchanged on subsequent requests, and recognise what breaks when they are edited or dropped.",
+     "Keep a multi-turn session inside its context budget using prompt caching, token counting and compaction, and know what a summariser preserves and what it discards."
     ],
     "skills": [
      {
@@ -250,7 +258,10 @@
      "Construct system prompts and context windows that balance comprehensive instruction coverage with token efficiency and clarity.",
      "Craft prompts for code review systems that deliver specific, actionable feedback on code quality, security, and test coverage.",
      "Build extraction pipelines that consolidate information from multiple source documents into unified, validated structured outputs.",
-     "Choose between zero-shot, one-shot and multi-shot prompting on the cost and quality trade-off, recognising that the choice interacts with which model is used."
+     "Choose between zero-shot, one-shot and multi-shot prompting on the cost and quality trade-off, recognising that the choice interacts with which model is used.",
+     "Give Claude a reliable output shape with system prompts, XML structure, few-shot examples and output constraints, and judge which of the four a given failure calls for.",
+     "Diagnose why a prompt produced the wrong output shape before re-prompting, rather than lengthening the prompt on each pass.",
+     "Move output control out of the prompt and into the API with structured outputs where the guarantee belongs there."
     ],
     "skills": [
      {
@@ -308,7 +319,10 @@
      "Implement error handling and fallback strategies when MCP tools return incomplete or unreliable data in production agent systems.",
      "Build multi-agent systems using the Claude Agent SDK where specialized sub-agents delegate tasks to a coordinator agent and integrate with MCP servers.",
      "Develop agent-based solutions that decompose complex customer service requests into independent sub-tasks and route them to appropriate MCP tools.",
-     "Integrate Claude agents with code analysis and repository navigation tools via MCP to enable automated code review, architecture understanding, and template generation."
+     "Integrate Claude agents with code analysis and repository navigation tools via MCP to enable automated code review, architecture understanding, and template generation.",
+     "Trace the tool-use loop and the message block structure of a tool-use conversation, and say what each turn must contain.",
+     "Write tool schemas and descriptions that Claude selects correctly, and diagnose a wrong-tool selection caused by the description rather than the model.",
+     "Use MCP as an alternative to authoring tool schemas by hand, and place it correctly within the tool-use loop."
     ],
     "skills": [
      {
