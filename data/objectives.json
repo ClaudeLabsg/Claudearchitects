@@ -599,7 +599,10 @@
      "Evaluate orchestration patterns for production multi-agent designs and inter-agent failures, including supervisor/worker hierarchies, parallel subagent dispatch, context-isolation boundaries, and human-in-the-loop approval flows.",
      "Apply session persistence, checkpointing, resumability and memory architecture to long-running agents that must survive interruption, restart and model version change.",
      "Evaluate production cost, reliability and quality data to decide whether to evolve a running system between workflow and agentic patterns, and select the agent harness and framework standards a team should adopt.",
-     "Evaluate context-policy options for agents approaching context limits or cost ceilings, including compaction and editing, persistent memory, cache-safe mid-conversation instruction changes, and keeping large tool catalogs out of the context window."
+     "Evaluate context-policy options for agents approaching context limits or cost ceilings, including compaction and editing, persistent memory, cache-safe mid-conversation instruction changes, and keeping large tool catalogs out of the context window.",
+     "Build on Claude Managed Agents, where Anthropic hosts the loop and a per-session sandbox, and judge when a managed agent is the right harness for a production workload rather than one the team runs itself.",
+     "Delegate to a subagent in an isolated context and design what its summary returns, accepting that the parent thread loses sight of how the conclusion was reached.",
+     "Share Skills across a team: validate a skill for plugin distribution and treat skills as institutional knowledge rather than personal shortcuts."
     ]
    },
    {
