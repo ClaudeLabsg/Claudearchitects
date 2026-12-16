@@ -114,7 +114,8 @@
      "Decide whether a problem calls for a workflow or an agent before writing the implementation, and justify the choice.",
      "Choose the wiring path for an agent - who runs the loop, the application or a managed service - and state what that choice stops you owning and what it hands you instead.",
      "Place human-in-the-loop checkpoints at the points in an agent's run where they actually change the outcome.",
-     "Recognise over-tooling and under-tooling in an agent's tool set, and correct the balance."
+     "Recognise over-tooling and under-tooling in an agent's tool set, and correct the balance.",
+     "Apply the systems lifecycle phases to a Claude application and gate the work between them."
     ],
     "skills": [
      {
@@ -146,7 +147,11 @@
      "Handle a streamed response through its event sequence without acting on a partial block, and recover from a stream that stops early without committing a half-written tool call to the conversation history.",
      "Decide whether a failure is retriable or terminal before writing a retry path, and establish what the SDK already retries before adding your own.",
      "Return tool errors to Claude explicitly rather than dropping them, so the model can respond to the failure.",
-     "Handle rate limiting with backoff so that a single throttled response does not take the whole request down."
+     "Handle rate limiting with backoff so that a single throttled response does not take the whole request down.",
+     "Choose the deployment surface - the Claude API, Amazon Bedrock, Google Vertex AI or Microsoft Foundry - from the customer's cloud, identity and data-residency obligations rather than from familiarity.",
+     "Compare deployment platforms on latency measured from the customer's region, on the compliance regime, and on what drives total cost beyond the per-token rate.",
+     "Map which component does what before connecting them, and place the trust boundary where data actually moves.",
+     "Derive functional and then infrastructure requirements from a business problem, and document them so the decision can be defended later."
     ],
     "skills": [
      {
@@ -191,7 +196,8 @@
      "Assemble Claude Code configuration knowing where each settings file lives and who it applies to.",
      "Carry durable project context with CLAUDE.md and rules files scoped to where they apply, and recognise a CLAUDE.md that has grown so large the rules stop landing.",
      "Run your own scripts at fixed points in the agent lifecycle with hooks, and delegate work to a subagent in an isolated context.",
-     "Package a workflow as a plugin - skills, custom commands, marketplace install - give it an explicit entry point, and apply the portability rules that keep it working on someone else's machine."
+     "Package a workflow as a plugin - skills, custom commands, marketplace install - give it an explicit entry point, and apply the portability rules that keep it working on someone else's machine.",
+     "Package a working build as a reusable accelerator - keeping the reusable parts, documenting the assumptions as well as the code, bundling the audit log - and ready a contribution with rights and attribution settled before technical review."
     ],
     "skills": [
      {
@@ -244,7 +250,8 @@
      "Keep a multi-turn session inside its context budget using prompt caching, token counting and compaction, and know what a summariser preserves and what it discards.",
      "Route with a default model plus an override triggered by a task signal, and judge when to step up a tier and when to step down.",
      "Reuse the work already done on a stable prefix with prompt caching, and trade latency for a lower bill with the Batches API.",
-     "Treat reliability as a floor that cost is tuned within, and recognise a parallel fan-out multiplying the bill."
+     "Treat reliability as a floor that cost is tuned within, and recognise a parallel fan-out multiplying the bill.",
+     "Pin the model version so an upstream change is not a silent production change, promote a new version through the eval before it ships, and keep a rollback path."
     ],
     "skills": [
      {
