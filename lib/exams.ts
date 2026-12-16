@@ -4,6 +4,7 @@ import ccaof from "@/content/CCAO-F.json";
 import ccarf from "@/content/CCAR-F.json";
 import ccarp from "@/content/CCAR-P.json";
 import ccdvf from "@/content/CCDV-F.json";
+import ccdvp from "@/content/CCDV-P.json";
 
 // Ordered easiest → hardest.
 export const EXAMS: ExamMeta[] = [
@@ -95,7 +96,7 @@ export const EXAMS: ExamMeta[] = [
     priceUsd: "$175 USD",
     delivery: "Pearson VUE (proctored)",
     validity: "~12 months",
-    note: "Blueprint and exam facts only — this site has no practice bank for CCDV-P yet.",
+    note: "Practice bank written from the Version 1.0 guide effective November 2026.",
   },
   {
     id: "CCAR-P",
@@ -132,6 +133,7 @@ const BANKS: Partial<Record<ExamId, Question[]>> = {
   "CCAR-F": ccarf as Question[],
   "CCAR-P": ccarp as Question[],
   "CCDV-F": ccdvf as Question[],
+  "CCDV-P": ccdvp as Question[],
 };
 
 /**
@@ -139,7 +141,9 @@ const BANKS: Partial<Record<ExamId, Question[]>> = {
  * programme, including credentials we have not written questions for; anything
  * that renders a quiz, a mock paper or a per-exam route must use this instead,
  * or it will offer an empty paper. Derived from the banks rather than a flag,
- * so adding content/<id>.json is all it takes to turn an exam on.
+ * so an exam turns on as soon as it has BOTH an import above and an entry
+ * in BANKS. Writing content/<id>.json alone is NOT enough - CCDV-P had 81
+ * questions and still rendered "No practice bank yet" until it was added here.
  */
 export const PRACTICE_EXAMS: ExamMeta[] = EXAMS.filter(
   (e) => (BANKS[e.id]?.length ?? 0) > 0,
