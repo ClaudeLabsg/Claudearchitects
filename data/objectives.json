@@ -421,7 +421,9 @@
      "Select the right primitive for the job from the architect's inventory: tools, subagents, hooks, skills, agent teams, and dynamic workflows.",
      "Choose a reference architecture for the problem, and distinguish a need served by retrieval from one served by a tool call.",
      "Design a RAG pipeline and judge it on retrieval quality and added latency, including recall failures where the right document never reaches the top-k.",
-     "Decide what Claude is trusted to own by weighing reversibility, stakes and accountability, and assign the rest to deterministic systems or to people."
+     "Decide what Claude is trusted to own by weighing reversibility, stakes and accountability, and assign the rest to deterministic systems or to people.",
+     "Size a solution and judge its feasibility against regulatory, security and cost constraints, and justify the call to the people who must live with it.",
+     "Plan the move from proof of concept to production, identifying where demo-time cost and reliability assumptions break at production scale."
     ],
     "official": true
    },
@@ -453,7 +455,8 @@
      "Locate the instrumentation gap that let a described failure go undetected in a scaled agentic architecture, and choose the monitoring strategy that would have surfaced it.",
      "Select among a pre-built RAG pipeline, agentic search with tools and full-corpus context on corpus characteristics, query pattern and latency and cost limits, and where indexing is chosen, specify the contextual-retrieval and fallback configuration.",
      "Weigh progressive discovery against loading everything into context up front, and pick the strategy whose context economics fit the task's stated demands and latency tolerance.",
-     "Diagnose the failure pattern in a production integration's error traces or throughput data and specify the reliability control - rate-limit handling, retry and backoff, idempotency for side-effecting tools, or fallback routing - that addresses it without introducing duplicate effects."
+     "Diagnose the failure pattern in a production integration's error traces or throughput data and specify the reliability control - rate-limit handling, retry and backoff, idempotency for side-effecting tools, or fallback routing - that addresses it without introducing duplicate effects.",
+     "Keep personally identifiable information out of prompts and integration payloads, and choose the handling that meets the data constraints the deployment is under."
     ],
     "official": true
    },
@@ -469,7 +472,10 @@
      "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
      "Optimize token usage, latency, and cost-performance trade-offs",
      "Monitor system performance using logging and observability tools",
-     "Define evaluation metrics (accuracy, latency, cost, safety, security)"
+     "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+     "Set evals as the acceptance criteria a deployment must pass, and choose the eval suite that matches the failure modes actually at stake rather than a generic one.",
+     "Judge whether an A/B result is strong enough to act on, rather than declaring a winner from too few sessions.",
+     "Specify what a production request log must capture - model version, input and output token counts, prompt identifier, latency, stop reason, session, user role and whether caching applied - so a failure can be diagnosed after the fact."
     ],
     "official": true
    },
