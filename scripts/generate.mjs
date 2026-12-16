@@ -64,6 +64,7 @@
 // Auth:  set AI_GATEWAY_API_KEY (Vercel AI Gateway) or ANTHROPIC_API_KEY.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -83,6 +84,11 @@ const ONLY_EXAM = opt("exam", null);
 const PER = Math.max(1, parseInt(opt("per", "3"), 10));
 const LIMIT = parseInt(opt("limit", "0"), 10);
 const APPEND = flag("append");
+// Target the objectives this run should cover.
+//   --new-since <git-ref>  only objectives absent from data/objectives.json at that ref
+//   --only-uncovered       only objectives no question in the bank records
+const NEW_SINCE = opt("new-since", "");
+const ONLY_UNCOVERED = flag("only-uncovered");
 const DRY = flag("dry");
 const CONCURRENCY = Math.max(1, parseInt(opt("concurrency", "4"), 10));
 const VERIFY = !flag("no-verify");
@@ -134,13 +140,55 @@ function jaccard(a, b) {
 }
 
 // ---------- plan ----------
+// Objectives already covered by a question in the bank, and (with --new-since)
+// objectives that already existed at a git ref. Questions written before this
+// flag existed carry no "objective" field, so coverage is only known for items
+// this script wrote — which is why --new-since exists as well.
+function coveredObjectives(examId) {
+  const covered = new Set();
+  try {
+    const p = join(OUT_DIR, `${examId}.json`);
+    if (!existsSync(p)) return covered;
+    const raw = JSON.parse(readFileSync(p, "utf-8"));
+    const qs = Array.isArray(raw) ? raw : raw.questions;
+    for (const q of qs) if (q.objective) covered.add(q.objective);
+  } catch {}
+  return covered;
+}
+
+function objectivesAtRef(examId, ref) {
+  const out = new Set();
+  try {
+    const txt = execFileSync("git", ["show", `${ref}:data/objectives.json`], {
+      cwd: ROOT,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    for (const d of JSON.parse(txt)[examId]?.domains || []) {
+      for (const o of d.objectives) out.add(o);
+    }
+  } catch (e) {
+    console.error(`  !! could not read objectives.json at "${ref}": ${e.message}`);
+    process.exit(1);
+  }
+  return out;
+}
+
 function planFor(examId) {
   const exam = objectives[examId];
+  const skipOld = NEW_SINCE ? objectivesAtRef(examId, NEW_SINCE) : null;
+  const skipCovered = ONLY_UNCOVERED ? coveredObjectives(examId) : null;
   let tasks = [];
+  let skipped = 0;
   for (const domain of exam.domains) {
     for (const objective of domain.objectives) {
+      if (skipOld && skipOld.has(objective)) { skipped++; continue; }
+      if (skipCovered && skipCovered.has(objective)) { skipped++; continue; }
       tasks.push({ examId, level: exam.level, domain: domain.name, objective });
     }
+  }
+  if (skipped) {
+    console.log(`  ${examId}: skipping ${skipped} objective(s) already accounted for`);
   }
   if (LIMIT > 0) tasks = tasks.slice(0, LIMIT);
   return tasks;
@@ -530,6 +578,9 @@ If it duplicates one of them, set "same" true and give its id in "which".`;
           exam: examId,
           type: item.key.length > 1 ? "multi" : "single",
           domain: r.task.domain,
+          // Recorded so a later run can target objectives with no coverage
+          // without diffing data/objectives.json against git history.
+          objective: r.task.objective,
           question: q.question.trim(),
           options: q.options.map((o) => ({ id: o.id, text: o.text.trim() })),
           correct: item.key,
