@@ -416,7 +416,12 @@
      "Design end-to-end architectures (input → processing → output → feedback loops)",
      "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
      "Design multi-agent systems and orchestration strategies",
-     "Align solutions to business value pillars (efficiency, transformation, productivity, cost, SLAs)"
+     "Align solutions to business value pillars (efficiency, transformation, productivity, cost, SLAs)",
+     "Map a solution across the platform's three layers - entry point, build-time interface, and delivery route - keeping the three decisions distinct.",
+     "Select the right primitive for the job from the architect's inventory: tools, subagents, hooks, skills, agent teams, and dynamic workflows.",
+     "Choose a reference architecture for the problem, and distinguish a need served by retrieval from one served by a tool call.",
+     "Design a RAG pipeline and judge it on retrieval quality and added latency, including recall failures where the right document never reaches the top-k.",
+     "Decide what Claude is trusted to own by weighing reversibility, stakes and accountability, and assign the rest to deterministic systems or to people."
     ],
     "official": true
    },
@@ -430,7 +435,9 @@
      "Evaluate tool/agent configuration for capability bloat",
      "Apply decomposition techniques for complex problem solving",
      "Design system prompts, templates, and guardrails",
-     "Implement prompt reuse strategies (e.g., caching, modular prompts)"
+     "Implement prompt reuse strategies (e.g., caching, modular prompts)",
+     "Choose between long context, retrieval and compaction for a given workload, recognising that compaction is largely one-way.",
+     "Escalate in order - optimise the prompt, then add tool use or retrieval, and only then consider fine-tuning."
     ],
     "official": true
    },
