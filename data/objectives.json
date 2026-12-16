@@ -43,7 +43,9 @@
      "Characterize the three Claude model tiers accurately in terms of their capabilities, performance characteristics, and appropriate use cases.",
      "Determine prerequisite activities and foundational work required before benchmarking and evaluating Claude models for critical applications.",
      "Match model selection to operational requirements including response latency, throughput, and reasoning complexity for specific workflows.",
-     "Optimize context management by filtering and prioritizing relevant information from large reference materials to improve Claude efficiency."
+     "Optimize context management by filtering and prioritizing relevant information from large reference materials to improve Claude efficiency.",
+     "Select the entry point for a task - Chat, Projects, Artifacts, or Research - before writing the prompt, recognising that this choice sets the quality ceiling for everything that follows.",
+     "Distinguish the capability layers available to a task - Projects carrying context, Skills defining procedures, Code Execution verifying computation, and Memory persisting continuity - and choose the layer that matches the problem."
     ]
    },
    {
@@ -74,7 +76,8 @@
      "Integrate Skills with Projects to enhance workflow effectiveness and support ongoing operational processes.",
      "Select and configure appropriate Project components—including custom instructions, documents, and Skills—to address specific business requirements.",
      "Utilize Project Memory to maintain context and configuration across multiple conversations without requiring reconfiguration.",
-     "Diagnose a Project whose output quality has drifted from current standards by attributing the change to its instructions, knowledge sources, or accumulated memory, and restore it."
+     "Diagnose a Project whose output quality has drifted from current standards by attributing the change to its instructions, knowledge sources, or accumulated memory, and restore it.",
+     "Choose between connectors and uploaded documents as a Project's knowledge source, and configure the chosen source so that retrieval stays current and attributable."
     ]
    },
    {
@@ -87,7 +90,9 @@
      "Assess Claude implementation configurations for security, privacy, and responsible use alignment with organizational standards.",
      "Apply data privacy protection measures including de-identification and removal of personally identifiable information from datasets before Claude processing.",
      "Determine appropriate levels of human oversight and decision-making authority when integrating Claude into business processes that affect compliance, HR, or financial outcomes.",
-     "Communicate AI model capabilities and limitations to stakeholders to establish realistic expectations about Claude's role in organizational workflows."
+     "Communicate AI model capabilities and limitations to stakeholders to establish realistic expectations about Claude's role in organizational workflows.",
+     "Assess the trust and feature-level risk of a Skill before enabling it, including what it can access and who authored it.",
+     "Weigh the ethical implications of a proposed Claude use case separately from whether organisational policy permits it."
     ]
    }
   ]
