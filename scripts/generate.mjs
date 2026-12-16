@@ -296,6 +296,8 @@ async function run() {
 
   if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
 
+  let totalKept = 0;
+
   for (const examId of list) {
     const tasks = planFor(examId);
     const level = objectives[examId].level;
@@ -597,6 +599,7 @@ If it duplicates one of them, set "same" true and give its id in "which".`;
       }
     }
 
+    totalKept += kept;
     writeFileSync(outPath, JSON.stringify(bank, null, 2), "utf-8");
     console.log(
       `    wrote ${outPath} — ${kept} kept, ${disputed} rejected on the key, ${duped} duplicates, ${malformed} malformed, ${bank.length} total`,
@@ -608,6 +611,20 @@ If it duplicates one of them, set "same" true and give its id in "which".`;
     }
   }
 
+  // A run where every request failed - an exhausted gateway balance, a bad key,
+  // a network outage - otherwise prints "0 kept" and exits 0, which reads as a
+  // clean run that happened to produce nothing. Fail loudly instead.
+  if (totalKept === 0) {
+    console.error(
+      "\n!! Nothing was generated. Every candidate failed or was rejected.",
+    );
+    console.error(
+      "   If the messages above mention a credit balance or an API key, this is",
+      "\n   a billing or auth failure, not a question-quality result.",
+    );
+    process.exitCode = 1;
+    return;
+  }
   console.log("\nDone. Run `npm run audit` then `npm run dev`.");
 }
 
