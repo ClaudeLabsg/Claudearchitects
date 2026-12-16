@@ -137,7 +137,8 @@
      "Use the Message Batches API to process multiple code review tasks efficiently while handling custom tool calls for validation and analysis.",
      "Design document processing pipelines that extract structured data from unstructured documents using Claude and validate outputs against JSON schemas.",
      "Route documents to specialized extraction workflows based on content classification and integrate validated results with downstream business systems.",
-     "Handle errors and unexpected outputs in extraction systems by implementing validation logic that ensures data quality before passing results to backend applications."
+     "Handle errors and unexpected outputs in extraction systems by implementing validation logic that ensures data quality before passing results to backend applications.",
+     "Decide how an application reaches Claude - an official SDK or raw REST - and whether a given request should be synchronous, streamed, or handled by an asynchronous pattern suited to high-volume work."
     ],
     "skills": [
      {
@@ -195,7 +196,8 @@
      "Build error handling and graceful degradation mechanisms that allow systems to process incomplete or malformed inputs without failing entirely.",
      "Construct multi-agent architectures that route tasks to specialized Claude agents and aggregate their outputs while maintaining consistency and quality.",
      "Identify and address systematic gaps in AI-generated code by analyzing reviewer feedback, test failures, and domain-specific requirements to improve generation quality.",
-     "Integrate Claude into CI/CD pipelines and automated workflows using the Claude Agent SDK, including session management and tool integration for code generation and review tasks."
+     "Integrate Claude into CI/CD pipelines and automated workflows using the Claude Agent SDK, including session management and tool integration for code generation and review tasks.",
+     "Account for sampling and non-determinism when testing: explain why one prompt can return different answers on different runs, and design evals that stay meaningful in spite of it."
     ],
     "skills": [
      {
@@ -215,7 +217,9 @@
      "Implement asynchronous processing patterns (batching, streaming, or deferred execution) to meet throughput and cost requirements when latency constraints permit.",
      "Configure conditional feature usage (extended thinking, code execution, agentic loops) based on task characteristics to optimize latency and cost trade-offs.",
      "Diagnose model behavior changes and performance degradation by distinguishing between model updates, configuration drift, and prompt/data variations.",
-     "Match document processing workflows to appropriate Claude capabilities (extraction, structured output, batch processing) based on latency, accuracy, and volume requirements."
+     "Match document processing workflows to appropriate Claude capabilities (extraction, structured output, batch processing) based on latency, accuracy, and volume requirements.",
+     "Treat the reasoning mode as a setting separate from the choice of model, and pick the two as composable levers rather than as one decision.",
+     "Reason in tokens as the unit of input, output and cost, and treat the context window as a fixed budget that must hold the entire request at once."
     ],
     "skills": [
      {
@@ -245,7 +249,8 @@
      "Implement multi-turn agent workflows that coordinate specialized subagents to handle complex, multi-part user requests.",
      "Construct system prompts and context windows that balance comprehensive instruction coverage with token efficiency and clarity.",
      "Craft prompts for code review systems that deliver specific, actionable feedback on code quality, security, and test coverage.",
-     "Build extraction pipelines that consolidate information from multiple source documents into unified, validated structured outputs."
+     "Build extraction pipelines that consolidate information from multiple source documents into unified, validated structured outputs.",
+     "Choose between zero-shot, one-shot and multi-shot prompting on the cost and quality trade-off, recognising that the choice interacts with which model is used."
     ],
     "skills": [
      {
