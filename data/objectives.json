@@ -613,7 +613,8 @@
      "Evaluate resilience patterns for production Claude integrations, including retry and backoff design, circuit breakers, graceful degradation, and cross-model, cross-region and cross-platform fallbacks that distinguish rate limits from safety refusals from context-window stops.",
      "Analyze rate-limit strategy, queueing and backpressure, batch pipeline design, multi-tenant quota and isolation, and capacity planning, and identify whether rate limits, token throughput or batch economics is the binding constraint.",
      "Apply production MCP operation and change-management practice to server deployments, model version migrations and prompt updates, including remote MCP authentication, tool and schema versioning, and progressive rollout with rollback.",
-     "Evaluate retrieval architecture for knowledge-grounded applications, including agentic search versus RAG trade-offs, chunking and embedding strategy, hybrid search and reranking, and design grounding practices such as source citation and uncertainty declaration."
+     "Evaluate retrieval architecture for knowledge-grounded applications, including agentic search versus RAG trade-offs, chunking and embedding strategy, hybrid search and reranking, and design grounding practices such as source citation and uncertainty declaration.",
+     "Ground answers with the hosted web search tool restricted to the domains the organisation trusts, and judge when searching the web beats retrieving from an indexed corpus."
     ]
    },
    {
@@ -632,7 +633,8 @@
     "questions": 0,
     "objectives": [
      "Analyze evidence from multi-turn, multi-agent and non-deterministic production failures to isolate the problem origin among model output, agent harness, tools and data, including model refusals as a failure class.",
-     "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings."
+     "Evaluate triage, mitigation, rollback and communication options during an LLM-system outage or quality regression, and convert the incident into regression evaluations, monitoring coverage and postmortem findings.",
+     "Automate incident triage so a person is paged only for a genuine P1, and draft the postmortem from the incident record rather than from memory."
     ]
    },
    {
@@ -651,7 +653,8 @@
     "questions": 0,
     "objectives": [
      "Evaluate fleet-level optimization strategies using usage and cost data, including cost modeling and forecasting, model routing and cascades across the Claude model family, caching strategy and cache diagnostics, batch-versus-realtime economics, and per-tenant budget enforcement.",
-     "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning."
+     "Analyze the latency profile of a Claude application against a latency target, distinguishing time-to-first-token from total latency, and apply streaming, parallel tool execution, cache checkpointing and effort-level tuning.",
+     "Cut the cost of tool-heavy workflows, and use streaming tool calls so that perceived latency stops tracking total latency."
     ]
    },
    {
@@ -661,7 +664,10 @@
     "objectives": [
      "Evaluate layered guardrail architectures against a production agent's risk profile, including input/output filtering, PII redaction, hook-based policy enforcement, destructive-action prevention, sandboxing, approval gates, deterministic enforcement for irreversible actions, and false-positive tuning.",
      "Analyze the attack surface of tool-using agents that process untrusted content, including prompt injection, tool and memory poisoning, data exfiltration paths, and the high-risk combination of private data access, untrusted input and external communication, drawing on the OWASP Top 10 for LLM Applications and the NIST AI Risk Management Framework.",
-     "Apply enterprise identity and secrets practice to production deployments, including agent identity, workload identity federation replacing static API keys, least-privilege tool permissioning, and audit logging of security-relevant agent actions."
+     "Apply enterprise identity and secrets practice to production deployments, including agent identity, workload identity federation replacing static API keys, least-privilege tool permissioning, and audit logging of security-relevant agent actions.",
+     "Choose the permission mode a production run operates under, and place hooks as approval gates where a step must not proceed unattended.",
+     "Verify an unsupervised run after the fact, establishing what evidence shows it did only what it was permitted to do.",
+     "Assess what access a connector carries before enabling it in a production workspace."
     ]
    },
    {
@@ -672,7 +678,9 @@
      "Evaluate parallel fan-out patterns for large engineering tasks, including parallel agents on isolated worktrees, task decomposition, and merge and conflict strategy, and diagnose fleet-level failure modes from fleet telemetry.",
      "Analyze verification operations in delivery pipelines where generation outpaces review, including AI code review introduced in shadow mode, calibration against human review before merge gating, and human oversight design.",
      "Apply unattended-operation patterns to goal- or schedule-driven engineering tasks, including event-driven responders such as CI/CD incident first response, with checkpointing, notification and escalation design.",
-     "Apply enterprise configuration for organizations adopting coding agents, including managed settings and policies, MCP allowlists, telemetry, gateway routing, and governance for sharing prompts, Skills and MCP servers across teams."
+     "Apply enterprise configuration for organizations adopting coding agents, including managed settings and policies, MCP allowlists, telemetry, gateway routing, and governance for sharing prompts, Skills and MCP servers across teams.",
+     "Operate agents headlessly and on a schedule for recurring engineering work, and steer a long-running session before it drifts off task.",
+     "Run AI review inside the pull-request loop through CI such as GitHub Actions, and govern the customisations teams add on top."
     ]
    }
   ]
