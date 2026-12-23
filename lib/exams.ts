@@ -91,8 +91,12 @@ export const EXAMS: ExamMeta[] = [
     accent: "from-[#065f46] to-[#047857]",
     neon: "#34d399",
     deep: "#065f46",
-    // We hold no badge asset for this credential.
-    badge: null,
+    // Built the same way as the Architect Professional stand-in: the arc word
+    // is transplanted from that badge onto the Developer Foundations artwork.
+    // The two share the arc pixel for pixel, so this is the real lettering, not
+    // redrawn. Still a stand-in - the official Professional badge is a shield,
+    // not a decagon - so replace it when the official file is available.
+    badge: "/badges/claude-certified-developer-professional.webp",
     priceUsd: "$175 USD",
     delivery: "Pearson VUE (proctored)",
     validity: "~12 months",
